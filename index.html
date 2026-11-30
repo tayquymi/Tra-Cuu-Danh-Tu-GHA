@@ -1,0 +1,1245 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GHA · TÀNG DANH NHÃ TẬP — Tra cứu & Đăng ký Danh tự</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --paper-bg: #f6efe2;
+      --paper-card: #fbf6ec;
+      --paper-warm: #efe4ce;
+      --paper-border: #d8c39e;
+      --ink-main: #2a1d17;
+      --ink-muted: #695446;
+      --crimson: #8f1d1d;
+      --crimson-dark: #631111;
+      --gold: #b88a2d;
+      --gold-soft: #ead49e;
+      --jade: #1e6b52;
+      --jade-bg: #e3f2ed;
+      --amber: #9a5b13;
+      --amber-bg: #fdf1df;
+      --rose-bg: #fdeaea;
+      --shadow-card: 0 10px 28px rgba(56, 30, 16, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      color: var(--ink-main);
+      background-color: var(--paper-bg);
+      background-image:
+        radial-gradient(circle at 12% 10%, rgba(143, 29, 29, 0.06), transparent 32%),
+        radial-gradient(circle at 88% 14%, rgba(184, 138, 45, 0.09), transparent 36%),
+        repeating-linear-gradient(
+          0deg,
+          rgba(120, 86, 52, 0.025) 0px,
+          rgba(120, 86, 52, 0.025) 1px,
+          transparent 1px,
+          transparent 28px
+        );
+      padding-bottom: 56px;
+    }
+
+    /* Họa tiết hồi văn viền trên */
+    .top-fretwork {
+      height: 12px;
+      background:
+        repeating-linear-gradient(
+          90deg,
+          var(--crimson) 0px,
+          var(--crimson) 18px,
+          var(--gold) 18px,
+          var(--gold) 22px,
+          var(--crimson-dark) 22px,
+          var(--crimson-dark) 40px,
+          var(--gold) 40px,
+          var(--gold) 44px
+        );
+      border-bottom: 2px solid var(--gold);
+    }
+
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 18px 16px 0;
+    }
+
+    /* Banner mái ngói cung đình SVG trang trí nhẹ */
+    .palace-roof-wrap {
+      width: 100%;
+      max-width: 780px;
+      margin: 0 auto -6px;
+      line-height: 0;
+      opacity: 0.95;
+    }
+
+    .palace-roof-wrap svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* Khung tiêu đề chính */
+    .hero-frame {
+      position: relative;
+      background: var(--paper-card);
+      border: 2px solid var(--crimson);
+      outline: 4px solid var(--gold-soft);
+      outline-offset: -7px;
+      border-radius: 14px;
+      padding: 24px 22px 22px;
+      box-shadow: var(--shadow-card);
+      text-align: center;
+    }
+
+    .hero-top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      margin-bottom: 10px;
+    }
+
+    .seal-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 1.5px solid var(--crimson);
+      color: var(--crimson);
+      font-family: 'Noto Serif SC', serif;
+      font-weight: 700;
+      font-size: 13px;
+      padding: 3px 9px;
+      border-radius: 6px;
+      background: rgba(143, 29, 29, 0.05);
+    }
+
+    .config-btn {
+      background: var(--paper-warm);
+      border: 1px solid var(--paper-border);
+      color: var(--ink-main);
+      padding: 5px 11px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .config-btn:hover {
+      background: var(--crimson);
+      color: #fff;
+      border-color: var(--crimson);
+    }
+
+    .ornament-divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      color: var(--gold);
+      font-size: 14px;
+      margin: 4px 0 8px;
+    }
+
+    .ornament-divider::before,
+    .ornament-divider::after {
+      content: "";
+      flex: 1;
+      max-width: 140px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    }
+
+    .hero-title {
+      margin: 0;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(28px, 5vw, 42px);
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: var(--crimson-dark);
+      line-height: 1.15;
+    }
+
+    .hero-hanzi {
+      font-family: 'Noto Serif SC', serif;
+      font-size: clamp(20px, 3.2vw, 26px);
+      color: var(--gold);
+      margin: 4px 0 6px;
+      letter-spacing: 0.16em;
+    }
+
+    .hero-sub {
+      margin: 0 auto 12px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--crimson);
+      max-width: 680px;
+    }
+
+    .crimson-rule {
+      width: 120px;
+      height: 2.5px;
+      background: linear-gradient(90deg, transparent, var(--crimson), transparent);
+      margin: 0 auto 12px;
+    }
+
+    .hero-desc {
+      margin: 0 auto;
+      max-width: 640px;
+      font-size: 14px;
+      line-height: 1.6;
+      color: var(--ink-muted);
+    }
+
+    /* 3 thẻ chỉ số */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    .stat-card {
+      background: var(--paper-card);
+      border: 1px solid var(--paper-border);
+      border-radius: 12px;
+      padding: 14px 12px;
+      text-align: center;
+      box-shadow: 0 4px 14px rgba(56, 30, 16, 0.04);
+    }
+
+    .stat-value {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--crimson);
+      line-height: 1.1;
+    }
+
+    .stat-label {
+      margin-top: 4px;
+      font-size: 12.5px;
+      color: var(--ink-muted);
+      line-height: 1.35;
+    }
+
+    /* Thanh trạng thái đồng bộ & cache */
+    .sync-bar {
+      margin-top: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      background: rgba(239, 228, 206, 0.65);
+      border: 1px dashed var(--paper-border);
+      border-radius: 10px;
+      padding: 8px 14px;
+      font-size: 12.5px;
+      color: var(--ink-muted);
+    }
+
+    .sync-status-dot {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--jade);
+      margin-right: 6px;
+    }
+
+    .sync-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .mini-btn {
+      background: var(--paper-card);
+      border: 1px solid var(--paper-border);
+      color: var(--ink-main);
+      padding: 4px 10px;
+      border-radius: 7px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .mini-btn:hover {
+      border-color: var(--crimson);
+      color: var(--crimson);
+    }
+
+    /* Thanh chuyển Tab */
+    .tabs-nav {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 18px;
+      background: var(--paper-warm);
+      padding: 6px;
+      border-radius: 12px;
+      border: 1px solid var(--paper-border);
+    }
+
+    .tab-btn {
+      border: none;
+      background: transparent;
+      color: var(--ink-muted);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 700;
+      font-size: 13.5px;
+      padding: 10px 12px;
+      border-radius: 9px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .tab-btn.active {
+      background: var(--crimson);
+      color: #fff8eb;
+      box-shadow: 0 3px 10px rgba(143, 29, 29, 0.25);
+    }
+
+    /* Khối nội dung chính */
+    .panel {
+      display: none;
+      margin-top: 16px;
+      background: var(--paper-card);
+      border: 1px solid var(--paper-border);
+      border-radius: 14px;
+      padding: 20px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .panel.active {
+      display: block;
+    }
+
+    .section-head {
+      margin-bottom: 16px;
+    }
+
+    .section-hanzi {
+      font-family: 'Noto Serif SC', serif;
+      color: var(--crimson);
+      font-size: 20px;
+      margin-right: 6px;
+    }
+
+    .section-title {
+      margin: 0;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 26px;
+      font-weight: 700;
+      color: var(--ink-main);
+      display: inline;
+    }
+
+    .section-sub {
+      margin: 4px 0 0;
+      font-size: 13.5px;
+      color: var(--ink-muted);
+    }
+
+    /* Form & Input */
+    .field-group {
+      margin-bottom: 14px;
+    }
+
+    .field-label {
+      display: block;
+      font-size: 13.5px;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: var(--ink-main);
+    }
+
+    .req {
+      color: var(--crimson);
+    }
+
+    .input-control,
+    .textarea-control,
+    .select-control {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 10px;
+      border: 1.5px solid var(--paper-border);
+      background: #fffdf9;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 14.5px;
+      color: var(--ink-main);
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .input-control:focus,
+    .textarea-control:focus,
+    .select-control:focus {
+      outline: none;
+      border-color: var(--crimson);
+      box-shadow: 0 0 0 3px rgba(143, 29, 29, 0.1);
+    }
+
+    .textarea-control {
+      min-height: 86px;
+      resize: vertical;
+    }
+
+    .primary-btn {
+      width: 100%;
+      padding: 12px 16px;
+      border: none;
+      border-radius: 11px;
+      background: linear-gradient(135deg, var(--crimson), var(--crimson-dark));
+      color: #fff9ee;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 14.5px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(143, 29, 29, 0.22);
+      transition: transform 0.12s ease, opacity 0.15s ease;
+    }
+
+    .primary-btn:hover {
+      opacity: 0.95;
+    }
+
+    .primary-btn:active {
+      transform: scale(0.99);
+    }
+
+    /* Hộp quy chuẩn 5 mức độ */
+    .rules-box {
+      margin-top: 18px;
+      background: var(--paper-warm);
+      border: 1px solid var(--paper-border);
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+
+    .rules-title {
+      margin: 0 0 10px;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--crimson-dark);
+    }
+
+    .rule-item {
+      display: flex;
+      gap: 10px;
+      align-items: baseline;
+      font-size: 13px;
+      line-height: 1.45;
+      margin-bottom: 6px;
+    }
+
+    .rule-badge {
+      flex-shrink: 0;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: var(--crimson);
+      color: #fff;
+    }
+
+    /* Kết quả tra cứu */
+    .result-section {
+      margin-top: 18px;
+    }
+
+    .level-group {
+      border: 1px solid var(--paper-border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 12px;
+      background: #fffdf9;
+    }
+
+    .level-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    .match-card {
+      border-top: 1px dashed var(--paper-border);
+      padding: 9px 0;
+      font-size: 13.5px;
+      line-height: 1.5;
+    }
+
+    .match-card:first-of-type {
+      border-top: none;
+      padding-top: 2px;
+    }
+
+    .pill {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .pill-ok {
+      background: var(--jade-bg);
+      color: var(--jade);
+    }
+
+    .pill-warn {
+      background: var(--amber-bg);
+      color: var(--amber);
+    }
+
+    .pill-alert {
+      background: var(--rose-bg);
+      color: var(--crimson);
+    }
+
+    /* Danh sách Tàng danh lục */
+    .filter-row {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .catalog-item {
+      border: 1px solid var(--paper-border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 10px;
+      background: #fffdf9;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .catalog-code {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--gold);
+      letter-spacing: 0.06em;
+    }
+
+    .catalog-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--ink-main);
+      margin: 2px 0;
+    }
+
+    .calligraphy-preview {
+      font-family: 'Ma Shan Zheng', cursive;
+      font-size: 24px;
+      color: var(--crimson-dark);
+      margin-left: 8px;
+    }
+
+    .catalog-hanzi {
+      font-family: 'Noto Serif SC', serif;
+      font-size: 15px;
+      color: var(--crimson);
+    }
+
+    .catalog-meta {
+      font-size: 13px;
+      color: var(--ink-muted);
+      margin-top: 4px;
+    }
+
+    .fb-link {
+      color: var(--crimson);
+      font-weight: 600;
+      text-decoration: underline;
+    }
+
+    .load-more-wrap {
+      margin-top: 14px;
+      text-align: center;
+    }
+
+    .load-more-btn {
+      background: var(--paper-warm);
+      border: 1.5px solid var(--crimson);
+      color: var(--crimson-dark);
+      font-weight: 700;
+      font-size: 13.5px;
+      padding: 10px 20px;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+
+    .load-more-btn:hover {
+      background: var(--crimson);
+      color: #fff;
+    }
+
+    /* Công cụ dữ liệu lớn & sao lưu */
+    .tools-box {
+      margin-top: 22px;
+      padding-top: 16px;
+      border-top: 1px dashed var(--paper-border);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    /* Footer */
+    .site-footer {
+      margin-top: 26px;
+      text-align: center;
+      color: var(--ink-muted);
+    }
+
+    .footer-brand {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--crimson-dark);
+    }
+
+    .footer-slogan {
+      font-size: 13px;
+      margin-top: 2px;
+    }
+
+    /* Modal cấu hình Sheets */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(34, 18, 10, 0.55);
+      z-index: 99;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      background: var(--paper-card);
+      border: 2px solid var(--crimson);
+      border-radius: 14px;
+      max-width: 520px;
+      width: 100%;
+      padding: 20px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.25);
+    }
+
+    @media (max-width: 640px) {
+      .stats-grid {
+        grid-template-columns: 1fr;
+      }
+      .tabs-nav {
+        grid-template-columns: 1fr;
+      }
+      .filter-row {
+        grid-template-columns: 1fr;
+      }
+      .catalog-item {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="top-fretwork"></div>
+
+  <div class="container">
+    <!-- Mái ngói cung đình trang trí -->
+    <div class="palace-roof-wrap" aria-hidden="true">
+      <svg viewBox="0 0 800 92" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M40 78C130 74 200 50 255 24H545C600 50 670 74 760 78L775 86H25L40 78Z" fill="#8f1d1d" stroke="#b88a2d" stroke-width="2"/>
+        <path d="M235 24C295 20 350 12 400 6C450 12 505 20 565 24H235Z" fill="#631111" stroke="#d4a843" stroke-width="2"/>
+        <circle cx="400" cy="6" r="5" fill="#d4a843"/>
+        <path d="M25 86C18 76 16 68 22 62C28 68 34 74 40 78" stroke="#b88a2d" stroke-width="2.5" stroke-linecap="round"/>
+        <path d="M775 86C782 76 784 68 778 62C772 68 766 74 760 78" stroke="#b88a2d" stroke-width="2.5" stroke-linecap="round"/>
+      </svg>
+    </div>
+
+    <!-- Khung tiêu đề -->
+    <header class="hero-frame">
+      <div class="hero-top-bar">
+        <span class="seal-badge">典藏 · 藏名雅集</span>
+        <span>GHA · TÀNG DANH NHÃ TẬP</span>
+        <button type="button" class="config-btn" id="openConfigBtn">⚙ Cấu hình Sheets</button>
+      </div>
+
+      <div class="ornament-divider">✦ 名 籍 ✦</div>
+      <h1 class="hero-title">TRA CỨU DANH TỰ GHA</h1>
+      <div class="hero-hanzi">藏 名 雅 集</div>
+      <p class="hero-sub">Tàng danh lưu tự · Tra cứu hữu danh · Minh định chủ danh</p>
+      <div class="crimson-rule"></div>
+      <p class="hero-desc">
+        Nơi lưu danh tự, ghi nhận chủ danh và tra cứu những danh xưng đã được đăng ký — hỗ trợ đối chiếu trùng lặp 5 mức độ và lưu đệm mượt mà trên trình duyệt.
+      </p>
+    </header>
+
+    <!-- 3 thẻ chỉ số -->
+    <section class="stats-grid" aria-label="Thống kê tàng danh">
+      <div class="stat-card">
+        <div class="stat-value" id="statTotalCount">0</div>
+        <div class="stat-label">Danh tự ghi nhận</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value">GHA</div>
+        <div class="stat-label">Tàng danh các</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value">∞</div>
+        <div class="stat-label">Lưu danh lâu dài</div>
+      </div>
+    </section>
+
+    <!-- Thanh trạng thái đồng bộ & cache -->
+    <div class="sync-bar">
+      <div>
+        <span class="sync-status-dot" id="syncDot"></span>
+        <span id="syncText">Đang khởi tạo kho danh tự...</span>
+      </div>
+      <div class="sync-actions">
+        <button type="button" class="mini-btn" id="refreshSheetsBtn">↻ Đồng bộ Sheets</button>
+        <button type="button" class="mini-btn" id="clearCacheBtn">🗑 Xóa Cache</button>
+      </div>
+    </div>
+
+    <!-- Điều hướng 3 tab -->
+    <nav class="tabs-nav" aria-label="Chức năng chính">
+      <button type="button" class="tab-btn active" data-tab="search">Tra cứu danh tự</button>
+      <button type="button" class="tab-btn" data-tab="register">Đăng ký danh tự</button>
+      <button type="button" class="tab-btn" data-tab="catalog">Tàng danh lục</button>
+    </nav>
+
+    <!-- TAB 1: TRA CỨU DANH TỰ & CHỦ DANH -->
+    <section class="panel active" id="panel-search">
+      <div class="section-head">
+        <span class="section-hanzi">寻 名 ·</span>
+        <h2 class="section-title">Tìm kiếm danh tự &amp; chủ danh</h2>
+        <p class="section-sub">Nhập danh tự Hán Việt, chữ Hán hoặc tên chủ danh để đối chiếu trùng lặp theo 5 mức độ quy chuẩn.</p>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label" for="searchInput">Danh tự hoặc chủ danh cần tra cứu</label>
+        <input
+          type="text"
+          id="searchInput"
+          class="input-control"
+          placeholder="Ví dụ: Hoài Ngọc Mai, Tây Quý Mi, Cẩm Thừa..."
+        />
+      </div>
+
+      <button type="button" class="primary-btn" id="searchBtn">🔍 Tra cứu danh tự ngay</button>
+
+      <div id="searchResults" class="result-section"></div>
+
+      <!-- Quy chuẩn phân loại 5 mức độ -->
+      <div class="rules-box">
+        <h3 class="rules-title">Quy chuẩn phân loại trùng lặp (5 mức độ)</h3>
+        <div class="rule-item"><span class="rule-badge">Mức 1</span><span><strong>Trùng hoàn toàn:</strong> Cùng toàn bộ thành tố và thứ tự sắp xếp (2/2, 3/3, 4/4).</span></div>
+        <div class="rule-item"><span class="rule-badge">Mức 2</span><span><strong>Đảo vị trí:</strong> Trùng trọn vẹn các thành tố nhưng đảo thứ tự (ví dụ: <em>Hoài Ngọc Mai</em> ↔ <em>Miễn Mai Hoài</em>).</span></div>
+        <div class="rule-item"><span class="rule-badge">Mức 3</span><span><strong>Trùng một phần lớn:</strong> Trùng 2/3 hoặc 3/4 thành tố.</span></div>
+        <div class="rule-item"><span class="rule-badge">Mức 4</span><span><strong>Trùng cụm 2/2 trong tên dài hơn:</strong> Chứa trọn cụm 2 thành tố của một danh tự khác.</span></div>
+        <div class="rule-item"><span class="rule-badge">Mức 5</span><span><strong>Luyến láy / Tương cận âm vận:</strong> Luyến vần, luyến thanh điệu hoặc đồng âm khác chữ / đọc gần giống.</span></div>
+      </div>
+    </section>
+
+    <!-- TAB 2: ĐĂNG KÝ DANH TỰ -->
+    <section class="panel" id="panel-register">
+      <div class="section-head">
+        <span class="section-hanzi">录 名 ·</span>
+        <h2 class="section-title">Đăng ký danh tự</h2>
+        <p class="section-sub">Lập hồ sơ lưu danh tự, kiểm tra cảnh báo trùng lặp tự động và gửi lên Google Sheets.</p>
+      </div>
+
+      <form id="registerForm">
+        <div class="field-group">
+          <label class="field-label" for="regName">Danh tự Hán Việt <span class="req">*</span></label>
+          <input type="text" id="regName" class="input-control" placeholder="Ví dụ: Tây Quý Mi" required />
+          <div id="liveConflictBox" style="margin-top: 8px;"></div>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="regHanzi">Hán tự <span class="req">*</span></label>
+          <input type="text" id="regHanzi" class="input-control" placeholder="Ví dụ: 西貴麋" required />
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="regOwner">Chủ danh <span class="req">*</span></label>
+          <input type="text" id="regOwner" class="input-control" placeholder="Tên hoặc bút danh chủ sở hữu" required />
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="regFb">Link Facebook chủ danh</label>
+          <input type="url" id="regFb" class="input-control" placeholder="https://facebook.com/..." />
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="regExclusive">Trạng thái độc quyền</label>
+          <select id="regExclusive" class="select-control">
+            <option value="Chưa độc quyền">Chưa độc quyền</option>
+            <option value="Đã độc quyền">Đã độc quyền</option>
+          </select>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="regNote">Ghi chú / xuất xứ danh tự</label>
+          <textarea id="regNote" class="textarea-control" placeholder="Ý nghĩa, nguồn gốc, ngày độc quyền hoặc ghi chú tặng/chuyển nhượng..."></textarea>
+        </div>
+
+        <button type="submit" class="primary-btn" id="submitRegBtn">📜 Lập hồ sơ lưu danh</button>
+      </form>
+
+      <div id="registerFeedback" style="margin-top: 12px;"></div>
+    </section>
+
+    <!-- TAB 3: TÀNG DANH LỤC (PHÂN TRANG 30 MỤC + XEM THÊM) -->
+    <section class="panel" id="panel-catalog">
+      <div class="section-head">
+        <span class="section-hanzi">名 籍 ·</span>
+        <h2 class="section-title">Tàng danh lục</h2>
+        <p class="section-sub">Danh sách danh tự đã ghi nhận — hiển thị 30 mục mỗi đợt để giữ trình duyệt luôn mượt mà.</p>
+      </div>
+
+      <div class="filter-row">
+        <input type="text" id="catalogFilterInput" class="input-control" placeholder="Lọc nhanh theo danh tự, chữ Hán, mã số hoặc chủ danh..." />
+        <select id="catalogStatusFilter" class="select-control" style="min-width: 170px;">
+          <option value="ALL">Tất cả trạng thái</option>
+          <option value="Đã độc quyền">Đã độc quyền</option>
+          <option value="Chưa độc quyền">Chưa độc quyền</option>
+        </select>
+      </div>
+
+      <div id="catalogCounterText" style="font-size: 13px; color: var(--ink-muted); margin-bottom: 10px;"></div>
+      <div id="catalogList"></div>
+
+      <div class="load-more-wrap" id="loadMoreWrap" style="display: none;">
+        <button type="button" class="load-more-btn" id="loadMoreBtn">Xem thêm 30 danh tự</button>
+      </div>
+
+      <!-- Công cụ quản lý dữ liệu lớn & sao lưu -->
+      <div class="tools-box">
+        <button type="button" class="mini-btn" id="exportJsonBtn">⬇ Xuất JSON</button>
+        <button type="button" class="mini-btn" id="exportCsvBtn">⬇ Xuất CSV</button>
+        <label class="mini-btn" style="cursor: pointer;">
+          ⬆ Nhập JSON
+          <input type="file" id="importJsonInput" accept=".json,application/json" style="display: none;" />
+        </label>
+        <button type="button" class="mini-btn" id="seedDemoBtn">⚡ Tạo 1.500 dữ liệu mẫu</button>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <div class="footer-brand">GHA · TÀNG DANH NHÃ TẬP</div>
+      <div class="footer-slogan">Danh hữu sở chủ · Tự hữu sở tàng</div>
+    </footer>
+  </div>
+
+  <!-- Modal cấu hình URL Google Apps Script -->
+  <div class="modal-backdrop" id="configModal" role="dialog" aria-modal="true" aria-labelledby="configModalTitle">
+    <div class="modal-card">
+      <h3 id="configModalTitle" style="margin: 0 0 8px; font-family: 'Cormorant Garamond', serif; font-size: 24px; color: var(--crimson-dark);">
+        Cấu hình liên kết Google Sheets (Apps Script)
+      </h3>
+      <p style="margin: 0 0 12px; font-size: 13px; color: var(--ink-muted);">
+        Dán đường link Web App kết thúc bằng <code>/exec</code> của bạn để đồng bộ dữ liệu trực tiếp với Google Sheets.
+      </p>
+      <input
+        type="url"
+        id="scriptUrlInput"
+        class="input-control"
+        placeholder="https://script.google.com/macros/s/.../exec"
+        style="margin-bottom: 14px;"
+      />
+      <div style="display: flex; gap: 10px; justify-content: flex-end;">
+        <button type="button" class="mini-btn" id="closeConfigBtn" style="padding: 8px 14px;">Đóng</button>
+        <button type="button" class="primary-btn" id="saveConfigBtn" style="width: auto; padding: 8px 18px;">Lưu &amp; Đồng bộ</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. CẤU HÌNH KẾT NỐI GOOGLE SHEETS & CACHE LOCALSTORAGE
+    // =========================================================================
+    const DEFAULT_APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwY-u55Rs-tGoooXV-X1bBiizPdiFxMYZnoOPB3lv45HafJ2xJueSa66Mk_5PiXSyWB/exec";
+    const STORAGE_KEY_RECORDS = "gha_tang_danh_records_v1";
+    const STORAGE_KEY_META = "gha_tang_danh_meta_v1";
+    const STORAGE_KEY_URL = "gha_tang_danh_script_url_v1";
+    const PAGE_SIZE = 30;
+    const DEBOUNCE_MS = 250;
+
+    const INITIAL_SEED_DATA = [
+      {
+        code: "NO. 001",
+        name: "Tây Quý Mi",
+        hanzi: "西貴麋",
+        owner: "Tây Quý Mi",
+        fbLink: "https://facebook.com",
+        createdDate: "2024-02-19",
+        exclusiveStatus: "Đã độc quyền",
+        exclusiveDate: "2024-02-20",
+        note: "Danh tự gốc · Đã độc quyền 20/2/2024"
+      },
+      {
+        code: "NO. 002",
+        name: "Miễn Mai Hoài",
+        hanzi: "免梅懷",
+        owner: "Tây Quý Mi",
+        fbLink: "https://facebook.com",
+        createdDate: "2024-02-19",
+        exclusiveStatus: "Đã độc quyền",
+        exclusiveDate: "2024-02-20",
+        note: "Đảo vị trí thành tố của Hoài Ngọc Mai"
+      },
+      {
+        code: "NO. 003",
+        name: "Thự Hinh",
+        hanzi: "曙馨",
+        owner: "Chủ danh 02",
+        fbLink: "",
+        createdDate: "2024-05-08",
+        exclusiveStatus: "Chưa độc quyền",
+        exclusiveDate: "",
+        note: "Ghi nhận tàng danh lục"
+      },
+      {
+        code: "NO. 004",
+        name: "Tiếp Đế Anh",
+        hanzi: "接締瑛",
+        owner: "Chủ danh 03",
+        fbLink: "",
+        createdDate: "2024-07-14",
+        exclusiveStatus: "Chưa độc quyền",
+        exclusiveDate: "",
+        note: "Ghi nhận tàng danh lục"
+      },
+      {
+        code: "NO. 005",
+        name: "Long Sân Khán",
+        hanzi: "隆燊衍",
+        owner: "Chủ danh 04",
+        fbLink: "",
+        createdDate: "2024-09-02",
+        exclusiveStatus: "Chưa độc quyền",
+        exclusiveDate: "",
+        note: "Ghi nhận tàng danh lục"
+      }
+    ];
+
+    let records = [];
+    let visibleCount = PAGE_SIZE;
+
+    function getScriptUrl() {
+      return localStorage.getItem(STORAGE_KEY_URL) || DEFAULT_APPS_SCRIPT_URL;
+    }
+
+    function setScriptUrl(url) {
+      localStorage.setItem(STORAGE_KEY_URL, (url || "").trim());
+    }
+
+    function saveToCache(list) {
+      try {
+        localStorage.setItem(STORAGE_KEY_RECORDS, JSON.stringify(list));
+        const meta = { updatedAt: new Date().toLocaleString("vi-VN") };
+        localStorage.setItem(STORAGE_KEY_META, JSON.stringify(meta));
+        updateSyncBar(`Đã lưu cache (${list.length} danh tự) · Cập nhật: ${meta.updatedAt}`);
+      } catch (err) {
+        updateSyncBar("Cache localStorage đầy hoặc bị hạn chế — vẫn hoạt động trong phiên hiện tại.");
+      }
+    }
+
+    function loadFromCache() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY_RECORDS);
+        const metaRaw = localStorage.getItem(STORAGE_KEY_META);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed) && parsed.length > 0) {
+            const meta = metaRaw ? JSON.parse(metaRaw) : null;
+            return {
+              list: parsed,
+              timeLabel: meta && meta.updatedAt ? meta.updatedAt : "bộ nhớ đệm"
+            };
+          }
+        }
+      } catch (e) {}
+      return null;
+    }
+
+    function updateSyncBar(message) {
+      const el = document.getElementById("syncText");
+      if (el) el.textContent = message;
+    }
+
+    function refreshStats() {
+      const totalEl = document.getElementById("statTotalCount");
+      if (totalEl) {
+        totalEl.textContent = records.length.toLocaleString("vi-VN");
+      }
+    }
+
+    // =========================================================================
+    // 2. BỘ MÁY PHÂN TÍCH NGỮ ÂM & ĐỐI CHIẾU TRÙNG LẶP 5 MỨC ĐỘ
+    // =========================================================================
+    function stripDiacritics(str) {
+      return (str || "")
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .replace(/đ/g, "d")
+        .replace(/Đ/g, "D")
+        .toLowerCase()
+        .trim();
+    }
+
+    function tokenizeSyllables(name) {
+      return (name || "")
+        .trim()
+        .split(/\s+/)
+        .map((s) => s.trim())
+        .filter(Boolean);
+    }
+
+    // Trích xuất vần cơ bản không dấu của từng âm tiết tiếng Việt
+    function extractRhymeBase(syllable) {
+      const clean = stripDiacritics(syllable).replace(/[^a-z]/g, "");
+      if (!clean) return "";
+      // Xử lý phụ âm đầu ghép trước
+      const multiConsonants = ["ngh", "ng", "nh", "ch", "gh", "kh", "ph", "th", "tr", "qu", "gi"];
+      for (const c of multiConsonants) {
+        if (clean.startsWith(c)) {
+          return clean.slice(c.length);
+        }
+      }
+      if (/^[bcdfghjklmnpqrstvwxz]/.test(clean)) {
+        return clean.slice(1);
+      }
+      return clean;
+    }
+
+    // Kiểm tra luyến láy / luyến vần / luyến thanh điệu giữa 2 âm tiết
+    function isSyllableEcho(a, b) {
+      const rawA = (a || "").toLowerCase().trim();
+      const rawB = (b || "").toLowerCase().trim();
+      if (!rawA || !rawB) return false;
+
+      const noToneA = stripDiacritics(rawA);
+      const noToneB = stripDiacritics(rawB);
+
+      // Đồng âm khác dấu / khác chữ (ví dụ: Anh / Ánh, Khan / Khán)
+      if (noToneA === noToneB && rawA !== rawB) {
+        return "Luyến thanh điệu / Đồng âm khác thanh";
+      }
+
+      const rhymeA = extractRhymeBase(rawA);
+      const rhymeB = extractRhymeBase(rawB);
+      if (rhymeA && rhymeB && rhymeA === rhymeB && rawA !== rawB) {
+        return "Luyến vần";
+      }
+
+      // Luyến âm đầu hoặc gần vần
+      if (noToneA.length >= 2 && noToneB.length >= 2) {
+        if (noToneA[0] === noToneB[0] && (noToneA.slice(-2) === noToneB.slice(-2))) {
+          return "Luyến láy tương cận";
+        }
+      }
+
+      return null;
+    }
+
+    // So sánh 1 danh tự đầu vào với 1 bản ghi trong kho -> trả về mức cao nhất (1..5) hoặc null
+    function evaluateMatch(queryName, queryHanzi, record) {
+      const qTokens = tokenizeSyllables(queryName);
+      const rTokens = tokenizeSyllables(record.name);
+      if (qTokens.length === 0 || rTokens.length === 0) return null;
+
+      const qNorm = qTokens.map((t) => stripDiacritics(t));
+      const rNorm = rTokens.map((t) => stripDiacritics(t));
+      const qJoined = qNorm.join(" ");
+      const rJoined = rNorm.join(" ");
+
+      // Trùng chữ Hán chính xác nếu người dùng có nhập chữ Hán
+      const hasHanziMatch =
+        queryHanzi &&
+        record.hanzi &&
+        queryHanzi.trim() !== "" &&
+        record.hanzi.trim() === queryHanzi.trim();
+
+      // Mức 1: Trùng hoàn toàn cùng chữ/âm và thứ tự
+      if (qJoined === rJoined || hasHanziMatch) {
+        return {
+          level: 1,
+          label: "Mức 1 · Trùng hoàn toàn",
+          detail: hasHanziMatch && qJoined !== rJoined
+            ? `Khớp chữ Hán "${record.hanzi.trim()}" với "${record.name}"`
+            : `Trùng khớp toàn bộ ${rTokens.length}/${rTokens.length} thành tố theo đúng thứ tự.`
+        };
+      }
+
+      // Mức 2: Đảo vị trí toàn bộ thành tố
+      if (qNorm.length === rNorm.length && qNorm.length >= 2) {
+        const sortedQ = [...qNorm].sort().join("|");
+        const sortedR = [...rNorm].sort().join("|");
+        if (sortedQ === sortedR) {
+          return {
+            level: 2,
+            label: "Mức 2 · Đảo vị trí thành tố",
+            detail: `Gồm cùng tập thành tố (${rTokens.join(" · ")}) nhưng sắp xếp đảo vị trí.` }; } }  // Tính số lượng thành tố trùng nhau const rPool = [...rNorm]; let commonCount = 0; const matchedParts = []; qTokens.forEach((tok, idx) => { const foundIdx = rPool.indexOf(qNorm[idx]); if (foundIdx !== -1) { commonCount++; matchedParts.push(tok); rPool.splice(foundIdx, 1); } });  // Mức 4: Trùng cụm 2/2 trong tên dài hơn if (qNorm.length >= 2 && rNorm.length > qNorm.length && commonCount === qNorm.length) { return { level: 4, label: "Mức 4 · Trùng 2/2 trong tên dài hơn", detail: `Chứa trọn cụm thành tố "${qTokens.join(" ")}" bên trong danh tự "${record.name}".`
+        };
+      }
+      if (rNorm.length >= 2 && qNorm.length > rNorm.length && commonCount === rNorm.length) {
+        return {
+          level: 4,
+          label: "Mức 4 · Trùng 2/2 trong tên dài hơn",
+          detail: `Danh tự "${record.name}" nằm trọn bên trong tên dài hơn "${queryName.trim()}".`
+        };
+      }
+
+      // Mức 3: Trùng một phần lớn (2/3 hoặc 3/4)
+      const maxLen = Math.max(qNorm.length, rNorm.length);
+      if (maxLen >= 3 && commonCount >= 2 && commonCount >= maxLen - 1) {
+        return {
+          level: 3,
+          label: `Mức 3 · Trùng ${commonCount}/${maxLen} thành tố`,
+          detail: `Trùng các thành tố: ${matchedParts.join(", ")}.` }; }  // Mức 5: Luyến láy / luyến vần / luyến thanh điệu const echoNotes = []; for (const qt of qTokens) { for (const rt of rTokens) { const reason = isSyllableEcho(qt, rt); if (reason) { echoNotes.push(`${qt} ↔ ${rt} (${reason})`);
+          }
+        }
+      }
+
+      if (echoNotes.length > 0) {
+        return {
+          level: 5,
+          label: "Mức 5 · Luyến láy / Tương cận âm vận",
+          detail: echoNotes.slice(0, 3).join("; ")
+        };
+      }
+
+      return null;
+    }
+
+    function runFullSearch(rawQuery) {
+      const q = (rawQuery || "").trim();
+      const resultContainer = document.getElementById("searchResults");
+      if (!q) {
+        resultContainer.innerHTML = `<p style="color: var(--ink-muted); font-size: 13.5px;">Hãy nhập danh tự hoặc tên chủ danh để bắt đầu tra cứu.</p>`;
+        return;
+      }
+
+      const qLower = q.toLowerCase();
+      const qStripped = stripDiacritics(q);
+
+      // Tìm chủ danh khớp tên
+      const ownerMatches = records.filter((rec) => {
+        const owner = rec.owner || "";
+        return (
+          owner.toLowerCase().includes(qLower) ||
+          stripDiacritics(owner).includes(qStripped)
+        );
+      });
+
+      // Phân loại trùng lặp theo 5 mức độ
+      const grouped = { 1: [], 2: [], 3: [], 4: [], 5: [] };
+      records.forEach((rec) => {
+        const res = evaluateMatch(q, q, rec);
+        if (res) {
+          grouped[res.level].push({ record: rec, info: res });
+        }
+      });
+
+      let html = "";
+
+      // Hiển thị kết quả khớp chủ danh nếu có
+      if (ownerMatches.length > 0) {
+        const uniqueOwners = [...new Set(ownerMatches.map((r) => r.owner))];
+        html += `<div class="level-group" style="border-color: var(--gold);">
+          <div class="level-header">
+            <span>🏛 Hồ sơ chủ danh khớp tìm kiếm (${uniqueOwners.length})</span>
+            <span class="pill pill-ok">Chủ danh</span>
+          </div>`;
+
+        uniqueOwners.forEach((ownerName) => {
+          const listOfOwner = records.filter((r) => r.owner === ownerName);
+          const fb = listOfOwner.find((r) => r.fbLink)?.fbLink || "";
+          html += `<div class="match-card">
+            <div><strong>${escapeHtml(ownerName)}</strong>${fb ? `— <a class="fb-link" href="${escapeAttr(fb)}" target="_blank" rel="noopener noreferrer">Liên hệ Facebook</a>` : ""}</div>
+            <ul style="margin: 6px 0 0 18px; padding: 0;">
+              ${listOfOwner
+                .map(
+                  (item) =>
+                    `<li><strong>${escapeHtml(item.name)}</strong> ${item.hanzi ? `<span class="catalog-hanzi">(${escapeHtml(item.hanzi)})</span>` : ""} — Ngày tạo: ${escapeHtml(item.createdDate \vert{}\vert{} "—")} · <em>${escapeHtml(item.exclusiveStatus \vert{}\vert{} "Chưa độc quyền")}</em>${item.note ? ` · ${escapeHtml(item.note)}` : ""}</li>`
+                )
+                .join("")}
+            </ul>
+          </div>`;
+        });
+        html += `</div>`;
+      }
+
+      // Hiển thị từng mức 1 -> 5
+      const levelMeta = {
+        1: { title: "Mức 1 — Trùng hoàn toàn", pillClass: "pill-alert" },
+        2: { title: "Mức 2 — Đảo vị trí thành tố", pillClass: "pill-alert" },
+        3: { title: "Mức 3 — Trùng một phần lớn (2/3, 3/4)", pillClass: "pill-warn" },
+        4: { title: "Mức 4 — Trùng 2/2 trong tên dài hơn", pillClass: "pill-warn" },
+        5: { title: "Mức 5 — Luyến láy / Tương cận âm vận", pillClass: "pill-ok" }
+      };
+
+      let totalNameMatches = 0;
+      [1, 2, 3, 4, 5].forEach((lvl) => {
+        const arr = grouped[lvl];
+        totalNameMatches += arr.length;
+        if (arr.length === 0) return;
+
+        html += `<div class="level-group">
+          <div class="level-header">
+            <span>${levelMeta[lvl].title} (${arr.length})</span>
+            <span class="pill ${levelMeta[lvl].pillClass}">${arr.length} kết quả</span>
+          </div>`;
+
+        arr.forEach(({ record, info }) => {
+          html += `<div class="match-card">
+            <div>
+              <strong>${escapeHtml(record.name)}</strong>${record.hanzi ? `<span class="catalog-hanzi">[${escapeHtml(record.hanzi)}]</span>` : ""}
+              — Chủ danh: <strong>${escapeHtml(record.owner || "Chưa rõ")}</strong>
+              ${record.fbLink ? `(<a class="fb-link" href="${escapeAttr(record.fbLink)}" target="_blank" rel="noopener noreferrer">Facebook</a>)` : ""}
+            </div>
+            <div style="font-size: 12.5px; color: var(--ink-muted); margin-top: 2px;">
+              ${escapeHtml(info.detail)} · Trạng thái: <strong>${escapeHtml(record.exclusiveStatus \vert{}\vert{} "Chưa độc quyền")}</strong>${record.note ? ` · ${escapeHtml(record.note)}` : ""}
+            </div>
+          </div>`;
+        });
+
+        html += `</div>`;
+      });
+
+      if (totalNameMatches === 0 && ownerMatches.length === 0) {
+        html = `<div class="level-group">
+          <div class="level-header">
+            <span>Không phát hiện trùng lặp
