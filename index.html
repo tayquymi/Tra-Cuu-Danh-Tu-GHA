@@ -363,6 +363,13 @@
       color: var(--ink-main);
     }
 
+    .field-hint {
+      font-size: 12px;
+      color: var(--ink-muted);
+      margin-top: 5px;
+      line-height: 1.4;
+    }
+
     .req {
       color: var(--crimson);
     }
@@ -392,6 +399,14 @@
     .textarea-control {
       min-height: 86px;
       resize: vertical;
+    }
+
+    .group-box {
+      background: var(--paper-warm);
+      border: 1px solid var(--paper-border);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 14px;
     }
 
     .primary-btn {
@@ -467,6 +482,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 8px;
       margin-bottom: 8px;
       font-weight: 700;
       font-size: 14px;
@@ -507,9 +523,14 @@
       color: var(--crimson);
     }
 
+    .pill-group {
+      background: #efe6d5;
+      color: var(--crimson-dark);
+    }
+
     .filter-row {
       display: grid;
-      grid-template-columns: 1fr auto;
+      grid-template-columns: 1fr auto auto;
       gap: 10px;
       margin-bottom: 14px;
     }
@@ -716,7 +737,7 @@
       <div class="section-head">
         <span class="section-hanzi">寻 名 ·</span>
         <h2 class="section-title">Tìm kiếm danh tự &amp; chủ danh</h2>
-        <p class="section-sub">Nhập danh tự Hán Việt, chữ Hán hoặc tên chủ danh để đối chiếu trùng lặp theo 5 mức độ quy chuẩn.</p>
+        <p class="section-sub">Nhập danh tự Hán Việt, tên thuộc bộ tập thể hoặc tên chủ danh để đối chiếu trùng lặp theo 5 mức độ quy chuẩn.</p>
       </div>
 
       <div class="field-group">
@@ -725,7 +746,7 @@
           type="text"
           id="searchInput"
           class="input-control"
-          placeholder="Ví dụ: Cát Tường, Quỳnh Mai, Cẩm Thừa..."
+          placeholder="Ví dụ: Lôi Thừa Ân, Hoài Ngọc Mai, Tây Quý Mi..."
         />
       </div>
 
@@ -752,8 +773,30 @@
 
       <form id="registerForm">
         <div class="field-group">
+          <label class="field-label" for="regCategory">Danh loại <span class="req">*</span></label>
+          <select id="regCategory" class="select-control">
+            <option value="Cá nhân">Cá nhân</option>
+            <option value="Tập thể">Tập thể</option>
+          </select>
+        </div>
+
+        <div class="group-box" id="collectiveMembersBox" style="display: none;">
+          <div class="field-group" style="margin-bottom: 0;">
+            <label class="field-label" for="regCollectiveList">Các danh tự khác trong cùng bộ tập thể</label>
+            <textarea
+              id="regCollectiveList"
+              class="textarea-control"
+              placeholder="Ví dụ:&#10;Lôi Thừa Lâm&#10;Lôi Thưa Khâm&#10;(hoặc cách nhau bằng dấu phẩy)"
+            ></textarea>
+            <div class="field-hint">
+              Danh tự chính ở ô bên dưới (ví dụ <em>Lôi Thừa Ân</em>) cùng các tên bạn nhập tại đây sẽ được liên kết cùng một bộ tập thể. Khi tra cứu 1 tên, các tên còn lại cũng hiện ra.
+            </div>
+          </div>
+        </div>
+
+        <div class="field-group">
           <label class="field-label" for="regName">Danh tự Hán Việt <span class="req">*</span></label>
-          <input type="text" id="regName" class="input-control" placeholder="Ví dụ: Thanh Khuê" required />
+          <input type="text" id="regName" class="input-control" placeholder="Ví dụ: Lôi Thừa Ân hoặc Tây Quý Mi" required />
           <div id="liveConflictBox" style="margin-top: 8px;"></div>
         </div>
 
@@ -768,12 +811,12 @@
         </div>
 
         <div class="field-group">
-          <label class="field-label" for="regFb">Link Facebook chủ danh</label>
+          <label class="field-label" for="regFb">Duyên kết / Link Facebook chủ danh</label>
           <input type="url" id="regFb" class="input-control" placeholder="https://facebook.com/..." />
         </div>
 
         <div class="field-group">
-          <label class="field-label" for="regExclusive">Trạng thái độc quyền</label>
+          <label class="field-label" for="regExclusive">Danh trạng / Trạng thái độc quyền</label>
           <select id="regExclusive" class="select-control">
             <option value="Chưa độc quyền">Chưa độc quyền</option>
             <option value="Đã độc quyền">Đã độc quyền</option>
@@ -781,7 +824,7 @@
         </div>
 
         <div class="field-group">
-          <label class="field-label" for="regNote">Ghi chú / xuất xứ danh tự</label>
+          <label class="field-label" for="regNote">Lưu ký / Ghi chú xuất xứ danh tự</label>
           <textarea id="regNote" class="textarea-control" placeholder="Ý nghĩa, nguồn gốc, ngày độc quyền hoặc ghi chú tặng/chuyển nhượng..."></textarea>
         </div>
 
@@ -800,8 +843,13 @@
 
       <div class="filter-row">
         <input type="text" id="catalogFilterInput" class="input-control" placeholder="Lọc nhanh theo danh tự, chữ Hán, mã số hoặc chủ danh..." />
-        <select id="catalogStatusFilter" class="select-control" style="min-width: 170px;">
-          <option value="ALL">Tất cả trạng thái</option>
+        <select id="catalogCategoryFilter" class="select-control" style="min-width: 150px;">
+          <option value="ALL">Tất cả danh loại</option>
+          <option value="Cá nhân">Cá nhân</option>
+          <option value="Tập thể">Tập thể</option>
+        </select>
+        <select id="catalogStatusFilter" class="select-control" style="min-width: 165px;">
+          <option value="ALL">Tất cả danh trạng</option>
           <option value="Đã độc quyền">Đã độc quyền</option>
           <option value="Chưa độc quyền">Chưa độc quyền</option>
         </select>
@@ -883,61 +931,40 @@
     const PAGE_SIZE = 30;
     const DEBOUNCE_MS = 250;
 
+    function normalizeCategoryType(raw) {
+      const val = String(raw || "").trim();
+      if (val === "Tập thể" || val === "Danh tự tập thể") return "Tập thể";
+      return "Cá nhân";
+    }
+
     const INITIAL_SEED_DATA = [
       {
-        code: "N0. 001",
+        code: "NO. 001",
         name: "Tây Quý Mi",
         hanzi: "西貴麋",
         owner: "Tây Quý Mi",
-        fbLink: "https://facebook.com",
-        createdDate: "2024-02-19",
-        exclusiveStatus: "Đã độc quyền",
-        exclusiveDate: "2024-02-20",
-        note: "Danh tự gốc · Đã độc quyền 20/2/2024"
+        categoryType: "Cá nhân",
+        groupId: "",
+        groupMembers: [],
+        fbLink: "https://www.facebook.com/profile.php?id=6",
+        createdDate: "2026-11-19",
+        exclusiveStatus: "Chưa độc quyền",
+        exclusiveDate: "",
+        note: ""
       },
       {
-        code: "NO.02",
+        code: "NO. 002",
         name: "Miễn Mai Hoài",
         hanzi: "免梅懷",
         owner: "Tây Quý Mi",
-        fbLink: "https://facebook.com",
-        createdDate: "2024-02-19",
-        exclusiveStatus: "Đã độc quyền",
-        exclusiveDate: "2024-02-20",
-        note: "Đảo vị trí thành tố của Hoài Ngọc Mai"
-      },
-      {
-        code: "NO. 003",
-        name: "Thự Hinh",
-        hanzi: "曙馨",
-        owner: "Chủ danh 02",
-        fbLink: "",
-        createdDate: "2024-05-08",
+        categoryType: "Cá nhân",
+        groupId: "",
+        groupMembers: [],
+        fbLink: "https://www.facebook.com/profile.php?id=6",
+        createdDate: "2023-02-20",
         exclusiveStatus: "Chưa độc quyền",
         exclusiveDate: "",
-        note: "Ghi nhận tàng danh lục"
-      },
-      {
-        code: "NO. 004",
-        name: "Tiếp Đế Anh",
-        hanzi: "接締瑛",
-        owner: "Chủ danh 03",
-        fbLink: "",
-        createdDate: "2024-07-14",
-        exclusiveStatus: "Chưa độc quyền",
-        exclusiveDate: "",
-        note: "Ghi nhận tàng danh lục"
-      },
-      {
-        code: "NO. 005",
-        name: "Long Sân Khán",
-        hanzi: "隆燊衍",
-        owner: "Chủ danh 04",
-        fbLink: "",
-        createdDate: "2024-09-02",
-        exclusiveStatus: "Chưa độc quyền",
-        exclusiveDate: "",
-        note: "Ghi nhận tàng danh lục"
+        note: ""
       }
     ];
 
@@ -995,7 +1022,10 @@
           const metaRaw = safeStorageGet(STORAGE_KEY_META);
           const meta = metaRaw ? JSON.parse(metaRaw) : null;
           return {
-            list: parsed,
+            list: parsed.map((r) => ({
+              ...r,
+              categoryType: normalizeCategoryType(r.categoryType || r["Danh loại"])
+            })),
             timeLabel: meta && meta.updatedAt ? meta.updatedAt : "bộ nhớ đệm"
           };
         }
@@ -1170,6 +1200,31 @@
       return null;
     }
 
+    function getCollectiveGroupItems(record) {
+      if (!record || normalizeCategoryType(record.categoryType) !== "Tập thể") return [];
+      const recNormName = stripDiacritics(record.name);
+      const declaredMembers = Array.isArray(record.groupMembers)
+        ? record.groupMembers.map((m) => stripDiacritics(m))
+        : [];
+
+      return records.filter((item) => {
+        if (item === record) return false;
+        if (record.groupId && item.groupId && record.groupId === item.groupId) {
+          return true;
+        }
+        const itemMembers = Array.isArray(item.groupMembers)
+          ? item.groupMembers.map((m) => stripDiacritics(m))
+          : [];
+        if (declaredMembers.includes(stripDiacritics(item.name))) {
+          return true;
+        }
+        if (itemMembers.includes(recNormName)) {
+          return true;
+        }
+        return false;
+      });
+    }
+
     function runFullSearch(rawQuery) {
       const q = (rawQuery || "").trim();
       const resultContainer = document.getElementById("searchResults");
@@ -1190,14 +1245,70 @@
       });
 
       const grouped = { 1: [], 2: [], 3: [], 4: [], 5: [] };
+      const relatedGroupMap = new Map();
+
       records.forEach((rec) => {
         const res = evaluateMatch(q, q, rec);
         if (res) {
           grouped[res.level].push({ record: rec, info: res });
+          if (normalizeCategoryType(rec.categoryType) === "Tập thể") {
+            const siblings = getCollectiveGroupItems(rec);
+            siblings.forEach((sib) => {
+              const key = `${sib.code || ""}||${sib.name || ""}`;
+              if (!relatedGroupMap.has(key)) {
+                relatedGroupMap.set(key, { sourceName: rec.name, item: sib });
+              }
+            });
+            if (Array.isArray(rec.groupMembers)) {
+              rec.groupMembers.forEach((memberName) => {
+                const alreadyInRecords = records.some(
+                  (r) => stripDiacritics(r.name) === stripDiacritics(memberName)
+                );
+                const key = `MEMBER||${memberName}`;
+                if (!alreadyInRecords && !relatedGroupMap.has(key)) {
+                  relatedGroupMap.set(key, {
+                    sourceName: rec.name,
+                    item: {
+                      name: memberName,
+                      owner: rec.owner,
+                      categoryType: "Tập thể",
+                      exclusiveStatus: rec.exclusiveStatus,
+                      createdDate: rec.createdDate,
+                      note: rec.note
+                    }
+                  });
+                }
+              });
+            }
+          }
         }
       });
 
       let html = "";
+
+      if (relatedGroupMap.size > 0) {
+        const listArr = [...relatedGroupMap.values()];
+        html += `<div class="level-group" style="border-color: var(--crimson); background: #fffbf4;">
+          <div class="level-header">
+            <span>👥 Danh tự cùng bộ tập thể (${listArr.length})</span>
+            <span class="pill pill-group">Tập thể</span>
+          </div>`;
+
+        listArr.forEach(({ sourceName, item }) => {
+          html += `<div class="match-card">
+            <div>
+              <strong>${escapeHtml(item.name)}</strong>
+              ${item.hanzi ? `<span class="catalog-hanzi">[${escapeHtml(item.hanzi)}]</span>` : ""}
+              — Cùng bộ tập thể với <strong>${escapeHtml(sourceName)}</strong> · Chủ danh: <strong>${escapeHtml(item.owner || "Chưa rõ")}</strong>
+            </div>
+            <div style="font-size: 12.5px; color: var(--ink-muted); margin-top: 2px;">
+              Danh trạng: <strong>${escapeHtml(item.exclusiveStatus || "Chưa độc quyền")}</strong>${item.note ? ` · ${escapeHtml(item.note)}` : ""}
+            </div>
+          </div>`;
+        });
+
+        html += `</div>`;
+      }
 
       if (ownerMatches.length > 0) {
         const uniqueOwners = [...new Set(ownerMatches.map((r) => r.owner))];
@@ -1211,12 +1322,12 @@
           const listOfOwner = records.filter((r) => r.owner === ownerName);
           const fb = listOfOwner.find((r) => r.fbLink)?.fbLink || "";
           html += `<div class="match-card">
-            <div><strong>${escapeHtml(ownerName)}</strong> ${fb ? `— <a class="fb-link" href="${escapeAttr(fb)}" target="_blank" rel="noopener noreferrer">Liên hệ Facebook</a>` : ""}</div>
+            <div><strong>${escapeHtml(ownerName)}</strong> ${fb ? `— <a class="fb-link" href="${escapeAttr(fb)}" target="_blank" rel="noopener noreferrer">Duyên kết / Facebook</a>` : ""}</div>
             <ul style="margin: 6px 0 0 18px; padding: 0;">
               ${listOfOwner
                 .map(
                   (item) =>
-                    `<li><strong>${escapeHtml(item.name)}</strong> ${item.hanzi ? `<span class="catalog-hanzi">(${escapeHtml(item.hanzi)})</span>` : ""} — Ngày tạo: ${escapeHtml(formatDisplayDate(item.createdDate))} · <em>${escapeHtml(item.exclusiveStatus || "Chưa độc quyền")}</em>${item.note ? ` · ${escapeHtml(item.note)}` : ""}</li>`
+                    `<li><strong>${escapeHtml(item.name)}</strong> ${item.hanzi ? `<span class="catalog-hanzi">(${escapeHtml(item.hanzi)})</span>` : ""} [${escapeHtml(normalizeCategoryType(item.categoryType))}] — Khai lập: ${escapeHtml(formatDisplayDate(item.createdDate))} · <em>${escapeHtml(item.exclusiveStatus || "Chưa độc quyền")}</em>${item.note ? ` · ${escapeHtml(item.note)}` : ""}</li>`
                 )
                 .join("")}
             </ul>
@@ -1250,11 +1361,12 @@
             <div>
               <strong>${escapeHtml(record.name)}</strong>
               ${record.hanzi ? `<span class="catalog-hanzi">[${escapeHtml(record.hanzi)}]</span>` : ""}
+              <span class="pill pill-group" style="margin-left: 4px;">${escapeHtml(normalizeCategoryType(record.categoryType))}</span>
               — Chủ danh: <strong>${escapeHtml(record.owner || "Chưa rõ")}</strong>
-              ${record.fbLink ? `(<a class="fb-link" href="${escapeAttr(record.fbLink)}" target="_blank" rel="noopener noreferrer">Facebook</a>)` : ""}
+              ${record.fbLink ? `(<a class="fb-link" href="${escapeAttr(record.fbLink)}" target="_blank" rel="noopener noreferrer">Duyên kết</a>)` : ""}
             </div>
             <div style="font-size: 12.5px; color: var(--ink-muted); margin-top: 2px;">
-              ${escapeHtml(info.detail)} · Trạng thái: <strong>${escapeHtml(record.exclusiveStatus || "Chưa độc quyền")}</strong>${record.note ? ` · ${escapeHtml(record.note)}` : ""}
+              ${escapeHtml(info.detail)} · Danh trạng: <strong>${escapeHtml(record.exclusiveStatus || "Chưa độc quyền")}</strong>${record.note ? ` · ${escapeHtml(record.note)}` : ""}
             </div>
           </div>`;
         });
@@ -1262,7 +1374,7 @@
         html += `</div>`;
       });
 
-      if (totalNameMatches === 0 && ownerMatches.length === 0) {
+      if (totalNameMatches === 0 && ownerMatches.length === 0 && relatedGroupMap.size === 0) {
         html = `<div class="level-group">
           <div class="level-header">
             <span>Không phát hiện trùng lặp ở Mức 1 – Mức 5</span>
@@ -1307,8 +1419,54 @@
       </div>`;
     }
 
+    function parseCollectiveMembers(rawText, primaryName) {
+      if (!rawText || !rawText.trim()) return [];
+      const primaryNorm = stripDiacritics(primaryName);
+      const parts = rawText
+        .split(/[\n,;]+/)
+        .map((s) => s.trim())
+        .filter(Boolean);
+
+      const seen = new Set([primaryNorm]);
+      const result = [];
+      parts.forEach((p) => {
+        const norm = stripDiacritics(p);
+        if (!seen.has(norm)) {
+          seen.add(norm);
+          result.push(p);
+        }
+      });
+      return result;
+    }
+
+    async function postRecordToSheets(scriptUrl, rec) {
+      await fetch(scriptUrl, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({
+          action: "add",
+          record: {
+            ...rec,
+            danhThu: rec.code,
+            danhTuHanViet: rec.name,
+            hanTu: rec.hanzi,
+            chuDanh: rec.owner,
+            duyenKet: rec.fbLink,
+            khaiLap: rec.createdDate,
+            danhTrang: rec.exclusiveStatus,
+            nhapTich: rec.exclusiveDate,
+            danhLoai: rec.categoryType,
+            luuKy: rec.note
+          }
+        })
+      });
+    }
+
     async function handleRegisterSubmit(e) {
       e.preventDefault();
+      const categoryType = normalizeCategoryType(document.getElementById("regCategory").value);
+      const collectiveRaw = document.getElementById("regCollectiveList").value;
       const name = document.getElementById("regName").value.trim();
       const hanzi = document.getElementById("regHanzi").value.trim();
       const owner = document.getElementById("regOwner").value.trim();
@@ -1320,23 +1478,55 @@
 
       if (!name || !owner) return;
 
-      const nextIdx = records.length + 1;
-      const newRecord = {
-        code: `NO. ${String(nextIdx).padStart(3, "0")}`,
+      const isCollective = categoryType === "Tập thể";
+      const extraMembers = isCollective ? parseCollectiveMembers(collectiveRaw, name) : [];
+      const fullGroupMembers = isCollective ? [name, ...extraMembers] : [];
+      const groupId = isCollective ? "GRP-" + Date.now() : "";
+      const todayIso = new Date().toISOString().slice(0, 10);
+      const exclusiveDate = exclusiveStatus === "Đã độc quyền" ? todayIso : "";
+
+      const batchToAdd = [];
+      let idxCounter = records.length;
+
+      idxCounter++;
+      const mainRecord = {
+        code: `NO. ${String(idxCounter).padStart(3, "0")}`,
         name,
         hanzi,
         owner,
+        categoryType,
+        groupId,
+        groupMembers: fullGroupMembers,
         fbLink,
-        createdDate: new Date().toISOString().slice(0, 10),
+        createdDate: todayIso,
         exclusiveStatus,
-        exclusiveDate: exclusiveStatus === "Đã độc quyền" ? new Date().toISOString().slice(0, 10) : "",
+        exclusiveDate,
         note
       };
+      batchToAdd.push(mainRecord);
+
+      extraMembers.forEach((memberName) => {
+        idxCounter++;
+        batchToAdd.push({
+          code: `NO. ${String(idxCounter).padStart(3, "0")}`,
+          name: memberName,
+          hanzi: "",
+          owner,
+          categoryType: "Tập thể",
+          groupId,
+          groupMembers: fullGroupMembers,
+          fbLink,
+          createdDate: todayIso,
+          exclusiveStatus,
+          exclusiveDate,
+          note: note ? `${note} (Bộ tập thể: ${fullGroupMembers.join(", ")})` : `Bộ tập thể: ${fullGroupMembers.join(", ")}`
+        });
+      });
 
       btn.disabled = true;
       btn.textContent = "Đang ghi hồ sơ...";
 
-      records.unshift(newRecord);
+      records = [...batchToAdd.reverse(), ...records];
       saveToCache(records);
       refreshStats();
       visibleCount = Math.max(visibleCount, PAGE_SIZE);
@@ -1345,14 +1535,12 @@
       const scriptUrl = getScriptUrl();
       if (scriptUrl) {
         try {
-          await fetch(scriptUrl, {
-            method: "POST",
-            mode: "no-cors",
-            headers: { "Content-Type": "text/plain;charset=utf-8" },
-            body: JSON.stringify({ action: "add", record: newRecord })
-          });
+          for (const rec of batchToAdd) {
+            await postRecordToSheets(scriptUrl, rec);
+          }
+          const summaryNames = fullGroupMembers.length > 1 ? fullGroupMembers.join(", ") : name;
           feedbackEl.innerHTML = `<div class="level-group" style="border-color: var(--jade); background: var(--jade-bg); color: var(--jade);">
-            <strong>✓ Đã lập hồ sơ "${escapeHtml(name)}"</strong> và gửi yêu cầu đồng bộ lên Google Sheets.
+            <strong>✓ Đã lập hồ sơ "${escapeHtml(summaryNames)}"</strong> (Danh loại: ${escapeHtml(categoryType)}) và gửi đồng bộ lên Google Sheets.
           </div>`;
         } catch (err) {
           feedbackEl.innerHTML = `<div class="level-group" style="border-color: var(--amber); background: var(--amber-bg); color: var(--amber);">
@@ -1368,20 +1556,27 @@
       btn.disabled = false;
       btn.textContent = "📜 Lập hồ sơ lưu danh";
       document.getElementById("registerForm").reset();
+      document.getElementById("collectiveMembersBox").style.display = "none";
       document.getElementById("liveConflictBox").innerHTML = "";
     }
 
     function getFilteredCatalog() {
       const kw = (document.getElementById("catalogFilterInput").value || "").trim().toLowerCase();
       const kwStripped = stripDiacritics(kw);
+      const catFilter = document.getElementById("catalogCategoryFilter").value;
       const status = document.getElementById("catalogStatusFilter").value;
 
       return records.filter((item) => {
+        const itemCat = normalizeCategoryType(item.categoryType);
+        if (catFilter !== "ALL" && itemCat !== catFilter) {
+          return false;
+        }
         if (status !== "ALL" && (item.exclusiveStatus || "Chưa độc quyền") !== status) {
           return false;
         }
         if (!kw) return true;
-        const hay = `${item.code || ""} ${item.name || ""} ${item.hanzi || ""} ${item.owner || ""} ${item.note || ""}`;
+        const membersText = Array.isArray(item.groupMembers) ? item.groupMembers.join(" ") : "";
+        const hay = `${item.code || ""} ${item.name || ""} ${item.hanzi || ""} ${item.owner || ""} ${item.note || ""} ${itemCat} ${membersText}`;
         return hay.toLowerCase().includes(kw) || stripDiacritics(hay).includes(kwStripped);
       });
     }
@@ -1403,8 +1598,13 @@
       }
 
       listEl.innerHTML = slice
-        .map(
-          (item) => `
+        .map((item) => {
+          const catLabel = normalizeCategoryType(item.categoryType);
+          const otherMembers = Array.isArray(item.groupMembers)
+            ? item.groupMembers.filter((m) => stripDiacritics(m) !== stripDiacritics(item.name))
+            : [];
+
+          return `
           <article class="catalog-item">
             <div>
               <div class="catalog-code">${escapeHtml(item.code || "NO. ---")} · ${escapeHtml(formatDisplayDate(item.createdDate))}</div>
@@ -1412,17 +1612,19 @@
               ${item.hanzi ? `<div class="catalog-hanzi">Hán tự: ${escapeHtml(item.hanzi)}</div>` : ""}
               <div class="catalog-meta">
                 Chủ danh: <strong>${escapeHtml(item.owner || "Chưa rõ")}</strong>
-                ${item.fbLink ? `· <a class="fb-link" href="${escapeAttr(item.fbLink)}" target="_blank" rel="noopener noreferrer">Facebook</a>` : ""}
-                ${item.note ? `<br/>Ghi chú: ${escapeHtml(item.note)}` : ""}
+                ${item.fbLink ? `· <a class="fb-link" href="${escapeAttr(item.fbLink)}" target="_blank" rel="noopener noreferrer">Duyên kết</a>` : ""}
+                ${otherMembers.length > 0 ? `<br/>Cùng bộ tập thể: <strong>${escapeHtml(otherMembers.join(", "))}</strong>` : ""}
+                ${item.note ? `<br/>Lưu ký: ${escapeHtml(item.note)}` : ""}
               </div>
             </div>
-            <div>
+            <div style="display: flex; flex-direction: column; gap: 6px; align-items: flex-end;">
+              <span class="pill pill-group">${escapeHtml(catLabel)}</span>
               <span class="pill ${item.exclusiveStatus === "Đã độc quyền" ? "pill-ok" : "pill-warn"}">
                 ${escapeHtml(item.exclusiveStatus || "Chưa độc quyền")}
               </span>
             </div>
-          </article>`
-        )
+          </article>`;
+        })
         .join("");
 
       const remaining = filtered.length - slice.length;
@@ -1448,7 +1650,20 @@
         if (!res.ok) throw new Error("HTTP " + res.status);
         const data = await res.json();
         if (Array.isArray(data) && data.length > 0) {
-          records = data;
+          records = data.map((row) => ({
+            ...row,
+            code: row.code || row["Danh thứ"] || "",
+            name: row.name || row["Danh tự Hán Việt"] || "",
+            hanzi: row.hanzi || row["Hán tự"] || "",
+            owner: row.owner || row["Chủ danh"] || "",
+            fbLink: row.fbLink || row["Duyên kết"] || "",
+            createdDate: row.createdDate || row["Khai lập"] || "",
+            exclusiveStatus: row.exclusiveStatus || row["Danh trạng"] || "Chưa độc quyền",
+            exclusiveDate: row.exclusiveDate || row["Nhập tịch"] || "",
+            categoryType: normalizeCategoryType(row.categoryType || row["Danh loại"] || row.category),
+            note: row.note || row["Lưu ký"] || "",
+            groupMembers: Array.isArray(row.groupMembers) ? row.groupMembers : []
+          }));
           saveToCache(records);
           refreshStats();
           renderCatalog();
@@ -1515,6 +1730,12 @@
       refreshStats();
       renderCatalog();
 
+      const regCategorySelect = document.getElementById("regCategory");
+      const collectiveBox = document.getElementById("collectiveMembersBox");
+      regCategorySelect.addEventListener("change", () => {
+        collectiveBox.style.display = regCategorySelect.value === "Tập thể" ? "block" : "none";
+      });
+
       const searchInput = document.getElementById("searchInput");
       const debouncedSearch = debounce(() => runFullSearch(searchInput.value), DEBOUNCE_MS);
       searchInput.addEventListener("input", debouncedSearch);
@@ -1531,12 +1752,17 @@
       document.getElementById("registerForm").addEventListener("submit", handleRegisterSubmit);
 
       const filterInput = document.getElementById("catalogFilterInput");
+      const catFilterSelect = document.getElementById("catalogCategoryFilter");
       const statusFilter = document.getElementById("catalogStatusFilter");
       const debouncedFilter = debounce(() => {
         visibleCount = PAGE_SIZE;
         renderCatalog();
       }, DEBOUNCE_MS);
       filterInput.addEventListener("input", debouncedFilter);
+      catFilterSelect.addEventListener("change", () => {
+        visibleCount = PAGE_SIZE;
+        renderCatalog();
+      });
       statusFilter.addEventListener("change", () => {
         visibleCount = PAGE_SIZE;
         renderCatalog();
@@ -1580,9 +1806,9 @@
       });
 
       document.getElementById("exportCsvBtn").addEventListener("click", () => {
-        const headers = ["Danh thứ", "Danh tự Hán Việt", "Hán tự", "Chủ danh", "Duyên kết", "Khai lập", "Danh trạng", "Nhập tịch", "Lưu ký"];
+        const headers = ["Danh thứ", "Danh tự Hán Việt", "Hán tự", "Chủ danh", "Duyên kết", "Khai lập", "Danh trạng", "Nhập tịch", "Danh loại", "Lưu ký"];
         const rows = records.map((r) => [
-          r.code, r.name, r.hanzi, r.owner, r.fbLink, r.createdDate, r.exclusiveStatus, r.exclusiveDate, r.note
+          r.code, r.name, r.hanzi, r.owner, r.fbLink, r.createdDate, r.exclusiveStatus, r.exclusiveDate, normalizeCategoryType(r.categoryType), r.note
         ].map((v) => `"${String(v || "").replace(/"/g, '""')}"`).join(","));
         const csvContent = "\uFEFF" + [headers.join(","), ...rows].join("\n");
         const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
@@ -1629,6 +1855,9 @@
             name: `${h} ${m} ${t}`,
             hanzi: "雲華玉",
             owner: `Chủ danh #${(i % 120) + 1}`,
+            categoryType: i % 5 === 0 ? "Tập thể" : "Cá nhân",
+            groupId: "",
+            groupMembers: [],
             fbLink: "",
             createdDate: "2025-11-01",
             exclusiveStatus: i % 4 === 0 ? "Đã độc quyền" : "Chưa độc quyền",
