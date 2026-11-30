@@ -1217,7 +1217,7 @@
               ${listOfOwner
                 .map(
                   (item) =>
-                    `<li><strong>${escapeHtml(item.name)}</strong> ${item.hanzi ? `<span class="catalog-hanzi">(${escapeHtml(item.hanzi)})</span>` : ""} — Ngày tạo: ${escapeHtml(item.createdDate || "—")} · <em>${escapeHtml(item.exclusiveStatus || "Chưa độc quyền")}</em>${item.note ? ` · ${escapeHtml(item.note)}` : ""}</li>`
+                    `<li><strong>${escapeHtml(item.name)}</strong> ${item.hanzi ? `<span class="catalog-hanzi">(${escapeHtml(item.hanzi)})</span>` : ""} — Ngày tạo: ${escapeHtml(formatDisplayDate(item.createdDate))}· <em>${escapeHtml(item.exclusiveStatus || "Chưa độc quyền")}</em>${item.note ? ` · ${escapeHtml(item.note)}` : ""}</li>`
                 )
                 .join("")}
             </ul>
@@ -1474,7 +1474,22 @@
         timer = setTimeout(() => fn.apply(this, args), delay);
       };
     }
-
+function formatDisplayDate(val) {
+  if (!val) return "—";
+  const str = String(val).trim();
+  const isoMatch = str.match(/^(\d{4})-(\d{2})-(\d{2})/);
+  if (isoMatch) {
+    return `${isoMatch[3]}/${isoMatch[2]}/${isoMatch[1]}`;
+  }
+  const parsed = new Date(str);
+  if (!Number.isNaN(parsed.getTime())) {
+    const dd = String(parsed.getDate()).padStart(2, "0");
+    const mm = String(parsed.getMonth() + 1).padStart(2, "0");
+    const yyyy = parsed.getFullYear();
+    return `${dd}/${mm}/${yyyy}`;
+  }
+  return str;
+}
     function escapeHtml(str) {
       return String(str || "")
         .replace(/&/g, "&amp;")
