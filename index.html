@@ -541,12 +541,6 @@
       margin: 2px 0;
     }
 
-    .calligraphy-preview {
-      font-family: 'Ma Shan Zheng', cursive;
-      font-size: 24px;
-      color: var(--crimson-dark);
-      margin-left: 8px;
-    }
 
     .catalog-hanzi {
       font-family: 'Noto Serif SC', serif;
@@ -732,7 +726,7 @@
           type="text"
           id="searchInput"
           class="input-control"
-          placeholder="Ví dụ: Hoài Ngọc Mai, Tây Quý Mi, Cẩm Thừa..."
+          placeholder="Ví dụ: Hoài Ngọc Mai, Nguyệt Nhi, Cẩm Thừa..."
         />
       </div>
 
@@ -1417,7 +1411,7 @@
               <div class="catalog-code">${escapeHtml(item.code || "NO. ---")} · ${escapeHtml(item.createdDate || "—")}</div>
               <div class="catalog-name">
                 ${escapeHtml(item.name)}
-                <span class="calligraphy-preview" aria-hidden="true">${escapeHtml(item.name)}</span>
+              
               </div>
               ${item.hanzi ? `<div class="catalog-hanzi">Hán tự: ${escapeHtml(item.hanzi)}</div>` : ""}
               <div class="catalog-meta">
