@@ -281,6 +281,12 @@
       color: var(--crimson);
     }
 
+    .mini-btn.active-mode {
+      background: var(--crimson);
+      color: #fff8eb;
+      border-color: var(--crimson);
+    }
+
     .tabs-nav {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -363,6 +369,19 @@
       color: var(--ink-main);
     }
 
+    .field-label-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 6px;
+    }
+
+    .field-label-row .field-label {
+      margin-bottom: 0;
+    }
+
     .field-hint {
       font-size: 12px;
       color: var(--ink-muted);
@@ -397,8 +416,18 @@
     }
 
     .textarea-control {
-      min-height: 86px;
+      min-height: 110px;
+      line-height: 1.65;
       resize: vertical;
+    }
+
+    .textarea-control.spaced-lines {
+      line-height: 2.35;
+    }
+
+    .note-display {
+      white-space: pre-line;
+      line-height: 1.75;
     }
 
     .group-box {
@@ -407,6 +436,54 @@
       border-radius: 12px;
       padding: 14px;
       margin-bottom: 14px;
+    }
+
+    .member-pair-card {
+      background: #fffdf9;
+      border: 1px solid var(--paper-border);
+      border-radius: 10px;
+      padding: 12px;
+      margin-bottom: 10px;
+    }
+
+    .member-pair-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--crimson-dark);
+    }
+
+    .remove-pair-btn {
+      background: var(--rose-bg);
+      border: 1px solid #e2b4b4;
+      color: var(--crimson);
+      border-radius: 6px;
+      padding: 2px 8px;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .add-more-btn {
+      background: var(--paper-card);
+      border: 1.5px dashed var(--crimson);
+      color: var(--crimson-dark);
+      border-radius: 10px;
+      padding: 9px 14px;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      width: 100%;
+      margin-top: 2px;
+      transition: background 0.15s ease;
+    }
+
+    .add-more-btn:hover {
+      background: #fffdf9;
     }
 
     .primary-btn {
@@ -492,7 +569,7 @@
       border-top: 1px dashed var(--paper-border);
       padding: 9px 0;
       font-size: 13.5px;
-      line-height: 1.5;
+      line-height: 1.6;
     }
 
     .match-card:first-of-type {
@@ -572,6 +649,7 @@
       font-size: 13px;
       color: var(--ink-muted);
       margin-top: 4px;
+      line-height: 1.65;
     }
 
     .fb-link {
@@ -781,29 +859,26 @@
           </select>
         </div>
 
-        <div class="group-box" id="pairedMembersBox" style="display: none;">
-          <div class="field-group" style="margin-bottom: 0;">
-            <label class="field-label" id="pairedListLabel" for="regPairedList">Danh tự ghép đôi / cùng cặp</label>
-            <textarea
-              id="regPairedList"
-              class="textarea-control"
-              placeholder="Ví dụ:&#10;Lôi Thừa Lâm - Lôi Thừa Ân&#10;(hoặc nhập nhiều tên cách nhau bằng xuống dòng / dấu ghạch ngang)"
-           ></textarea>
-            <div class="field-hint" id="pairedListHint">
-              Danh tự chính ở ô bên dưới cùng các tên bạn nhập tại đây sẽ được liên kết cùng cặp/nhóm. Khi tra cứu 1 tên, các tên còn lại cũng hiện ra.
-            </div>
-          </div>
-        </div>
-
-        <div class="field-group">
-          <label class="field-label" for="regName">Danh tự Hán Việt <span class="req">*</span></label>
-          <input type="text" id="regName" class="input-control" placeholder="Ví dụ: Tây Thi hoặc Cẩm " required />
+        <!-- Khối dành cho Tên đôi / Tập thể (4 ô mặc định + nút + thêm mới khi chọn Tập thể) -->
+        <div class="group-box" id="multiNameBox" style="display: none;">
+          <div class="field-hint" id="multiNameHint" style="margin-top: 0; margin-bottom: 10px; font-weight: 600; color: var(--crimson-dark);"></div>
+          <div id="multiNamePairsContainer"></div>
+          <button type="button" class="add-more-btn" id="addMoreNameBtn" style="display: none;">+ thêm mới</button>
           <div id="liveConflictBox" style="margin-top: 8px;"></div>
         </div>
 
-        <div class="field-group">
-          <label class="field-label" for="regHanzi">Hán tự</label>
-          <input type="text" id="regHanzi" class="input-control" placeholder="Ví dụ: 西貴麋 (có thể để trống nếu chưa giải nghĩa)" />
+        <!-- Khối dành cho Cá nhân -->
+        <div id="singleNameBox">
+          <div class="field-group">
+            <label class="field-label" for="regName">Danh tự Hán Việt <span class="req">*</span></label>
+            <input type="text" id="regName" class="input-control" placeholder="Ví dụ: Lôi Thừa Ân hoặc Tây Quý Mi" />
+            <div id="liveConflictBoxSingle" style="margin-top: 8px;"></div>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="regHanzi">Hán tự</label>
+            <input type="text" id="regHanzi" class="input-control" placeholder="Ví dụ: 西貴麋 (có thể để trống nếu chưa giải nghĩa)" />
+          </div>
         </div>
 
         <div class="field-group">
@@ -831,8 +906,12 @@
         </div>
 
         <div class="field-group">
-          <label class="field-label" for="regNote">Lưu ký / Ghi chú xuất xứ danh tự</label>
+          <div class="field-label-row">
+            <label class="field-label" for="regNote">Lưu ký / Ghi chú xuất xứ danh tự</label>
+            <button type="button" class="mini-btn" id="toggleLineSpacingBtn">↕ Cách dòng: Tắt</button>
+          </div>
           <textarea id="regNote" class="textarea-control" placeholder="Ý nghĩa, nguồn gốc, ngày độc quyền hoặc ghi chú tặng/chuyển nhượng..."></textarea>
+          <div class="field-hint">Bấm <strong>Cách dòng</strong> để tăng khoảng cách giữa các dòng chữ khi soạn hoặc đọc cho đỡ díu dít.</div>
         </div>
 
         <button type="submit" class="primary-btn" id="submitRegBtn">📜 Lập hồ sơ lưu danh</button>
@@ -1336,7 +1415,7 @@
               — ${relationText} <strong>${escapeHtml(sourceName)}</strong> · Chủ danh: <strong>${escapeHtml(item.owner || "Chưa rõ")}</strong>
             </div>
             <div style="font-size: 12.5px; color: var(--ink-muted); margin-top: 2px;">
-              Danh trạng: <strong>${escapeHtml(item.exclusiveStatus || "Chưa độc quyền")}</strong>${item.note ? ` · ${escapeHtml(item.note)}` : ""}
+              Danh trạng: <strong>${escapeHtml(item.exclusiveStatus || "Chưa độc quyền")}</strong>${item.note ? `<div class="note-display" style="margin-top: 4px;">Lưu ký: ${escapeHtml(item.note)}</div>` : ""}
             </div>
           </div>`;
         });
@@ -1361,7 +1440,7 @@
               ${listOfOwner
                 .map(
                   (item) =>
-                    `<li><strong>${escapeHtml(item.name)}</strong> ${item.hanzi ? `<span class="catalog-hanzi">(${escapeHtml(item.hanzi)})</span>` : ""} [${escapeHtml(normalizeCategoryType(item.categoryType))}] — Khai lập: ${escapeHtml(formatDisplayDate(item.createdDate))} · <em>${escapeHtml(item.exclusiveStatus || "Chưa độc quyền")}</em>${item.note ? ` · ${escapeHtml(item.note)}` : ""}</li>`
+                    `<li><strong>${escapeHtml(item.name)}</strong> ${item.hanzi ? `<span class="catalog-hanzi">(${escapeHtml(item.hanzi)})</span>` : ""} [${escapeHtml(normalizeCategoryType(item.categoryType))}] — Khai lập: ${escapeHtml(formatDisplayDate(item.createdDate))} · <em>${escapeHtml(item.exclusiveStatus || "Chưa độc quyền")}</em>${item.note ? `<div class="note-display" style="margin-top: 2px;">${escapeHtml(item.note)}</div>` : ""}</li>`
                 )
                 .join("")}
             </ul>
@@ -1400,7 +1479,7 @@
               ${record.fbLink ? `(<a class="fb-link" href="${escapeAttr(record.fbLink)}" target="_blank" rel="noopener noreferrer">Duyên kết</a>)` : ""}
             </div>
             <div style="font-size: 12.5px; color: var(--ink-muted); margin-top: 2px;">
-              ${escapeHtml(info.detail)} · Danh trạng: <strong>${escapeHtml(record.exclusiveStatus || "Chưa độc quyền")}</strong>${record.note ? ` · ${escapeHtml(record.note)}` : ""}
+              ${escapeHtml(info.detail)} · Danh trạng: <strong>${escapeHtml(record.exclusiveStatus || "Chưa độc quyền")}</strong>${record.note ? `<div class="note-display" style="margin-top: 4px;">Lưu ký: ${escapeHtml(record.note)}</div>` : ""}
             </div>
           </div>`;
         });
@@ -1423,19 +1502,44 @@
       resultContainer.innerHTML = html;
     }
 
-    function checkLiveConflict(nameVal, hanziVal) {
-      const box = document.getElementById("liveConflictBox");
-      if (!nameVal || !nameVal.trim()) {
+    function getAllDraftNamesAndHanzi() {
+      const cat = document.getElementById("regCategory").value;
+      if (cat === "Cá nhân") {
+        const n = (document.getElementById("regName").value || "").trim();
+        const h = (document.getElementById("regHanzi").value || "").trim();
+        return n || h ? [{ name: n, hanzi: h }] : [];
+      }
+      const rows = [...document.querySelectorAll("#multiNamePairsContainer .member-pair-card")];
+      return rows
+        .map((row) => ({
+          name: (row.querySelector(".pair-name-input")?.value || "").trim(),
+          hanzi: (row.querySelector(".pair-hanzi-input")?.value || "").trim()
+        }))
+        .filter((item) => item.name || item.hanzi);
+    }
+
+    function checkLiveConflict() {
+      const cat = document.getElementById("regCategory").value;
+      const box = document.getElementById(cat === "Cá nhân" ? "liveConflictBoxSingle" : "liveConflictBox");
+      const otherBox = document.getElementById(cat === "Cá nhân" ? "liveConflictBox" : "liveConflictBoxSingle");
+      if (otherBox) otherBox.innerHTML = "";
+      if (!box) return;
+
+      const entries = getAllDraftNamesAndHanzi();
+      if (entries.length === 0) {
         box.innerHTML = "";
         return;
       }
 
       const hits = [];
-      records.forEach((rec) => {
-        const res = evaluateMatch(nameVal, hanziVal, rec);
-        if (res && res.level <= 4) {
-          hits.push({ rec, res });
-        }
+      entries.forEach((ent) => {
+        if (!ent.name && !ent.hanzi) return;
+        records.forEach((rec) => {
+          const res = evaluateMatch(ent.name || ent.hanzi, ent.hanzi, rec);
+          if (res && res.level <= 4) {
+            hits.push({ draftName: ent.name || ent.hanzi, rec, res });
+          }
+        });
       });
 
       if (hits.length === 0) {
@@ -1443,8 +1547,8 @@
         return;
       }
 
-      const top = hits.slice(0, 3).map(
-        (h) => `<li><strong>${escapeHtml(h.rec.name)}</strong> (${escapeHtml(h.res.label)}) — Chủ danh: ${escapeHtml(h.rec.owner)}</li>`
+      const top = hits.slice(0, 4).map(
+        (h) => `<li><strong>${escapeHtml(h.draftName)}</strong> → khớp <strong>${escapeHtml(h.rec.name)}</strong> (${escapeHtml(h.res.label)}) — Chủ danh: ${escapeHtml(h.rec.owner)}</li>`
       ).join("");
 
       box.innerHTML = `<div style="background: var(--amber-bg); border: 1px solid #e3b26b; border-radius: 9px; padding: 8px 12px; font-size: 12.5px; color: var(--amber);">
@@ -1453,24 +1557,114 @@
       </div>`;
     }
 
-    function parseLinkedMembers(rawText, primaryName) {
-      if (!rawText || !rawText.trim()) return [];
-      const primaryNorm = stripDiacritics(primaryName);
-      const parts = rawText
-        .split(/[\n,;]+/)
-        .map((s) => s.trim())
-        .filter(Boolean);
+    function createPairCardElement(index, allowRemove) {
+      const card = document.createElement("div");
+      card.className = "member-pair-card";
+      card.dataset.pairIndex = String(index);
 
-      const seen = new Set([primaryNorm]);
-      const result = [];
-      parts.forEach((p) => {
-        const norm = stripDiacritics(p);
-        if (!seen.has(norm)) {
-          seen.add(norm);
-          result.push(p);
+      card.innerHTML = `
+        <div class="member-pair-head">
+          <span class="pair-title">Danh tự #${index}</span>
+          ${allowRemove ? `<button type="button" class="remove-pair-btn" title="Xóa mục này">✕ Xóa</button>` : ""}
+        </div>
+        <div class="field-group" style="margin-bottom: 10px;">
+          <label class="field-label">Danh tự Hán Việt ${index}</label>
+          <input type="text" class="input-control pair-name-input" placeholder="Nhập danh tự Hán Việt ${index}" />
+        </div>
+        <div class="field-group" style="margin-bottom: 0;">
+          <label class="field-label">Hán tự ${index}</label>
+          <input type="text" class="input-control pair-hanzi-input" placeholder="Nhập Hán tự ${index} (có thể để trống)" />
+        </div>
+      `;
+
+      const removeBtn = card.querySelector(".remove-pair-btn");
+      if (removeBtn) {
+        removeBtn.addEventListener("click", () => {
+          card.remove();
+          reindexMultiPairs();
+          checkLiveConflict();
+        });
+      }
+
+      const debouncedCheck = debounce(checkLiveConflict, DEBOUNCE_MS);
+      card.querySelector(".pair-name-input").addEventListener("input", debouncedCheck);
+      card.querySelector(".pair-hanzi-input").addEventListener("input", debouncedCheck);
+
+      return card;
+    }
+
+    function reindexMultiPairs() {
+      const cat = document.getElementById("regCategory").value;
+      const cards = [...document.querySelectorAll("#multiNamePairsContainer .member-pair-card")];
+      cards.forEach((card, idx) => {
+        const num = idx + 1;
+        const titleEl = card.querySelector(".pair-title");
+        if (titleEl) titleEl.textContent = `Danh tự #${num}`;
+
+        const labels = card.querySelectorAll(".field-label");
+        if (labels[0]) labels[0].textContent = `Danh tự Hán Việt ${num}`;
+        if (labels[1]) labels[1].textContent = `Hán tự ${num}`;
+
+        const nameInp = card.querySelector(".pair-name-input");
+        const hanziInp = card.querySelector(".pair-hanzi-input");
+        if (nameInp) nameInp.placeholder = `Nhập danh tự Hán Việt ${num}`;
+        if (hanziInp) hanziInp.placeholder = `Nhập Hán tự ${num} (có thể để trống)`;
+
+        let remBtn = card.querySelector(".remove-pair-btn");
+        if (cat === "Tập thể" && num > 2) {
+          if (!remBtn) {
+            remBtn = document.createElement("button");
+            remBtn.type = "button";
+            remBtn.className = "remove-pair-btn";
+            remBtn.title = "Xóa mục này";
+            remBtn.textContent = "✕ Xóa";
+            remBtn.addEventListener("click", () => {
+              card.remove();
+              reindexMultiPairs();
+              checkLiveConflict();
+            });
+            card.querySelector(".member-pair-head").appendChild(remBtn);
+          }
+        } else if (remBtn) {
+          remBtn.remove();
         }
       });
-      return result;
+    }
+
+    function setupCategoryFormMode() {
+      const cat = document.getElementById("regCategory").value;
+      const singleBox = document.getElementById("singleNameBox");
+      const multiBox = document.getElementById("multiNameBox");
+      const pairsContainer = document.getElementById("multiNamePairsContainer");
+      const addMoreBtn = document.getElementById("addMoreNameBtn");
+      const hintEl = document.getElementById("multiNameHint");
+      const singleNameInp = document.getElementById("regName");
+
+      if (cat === "Cá nhân") {
+        singleBox.style.display = "block";
+        multiBox.style.display = "none";
+        singleNameInp.required = true;
+        pairsContainer.innerHTML = "";
+        addMoreBtn.style.display = "none";
+      } else {
+        singleBox.style.display = "none";
+        multiBox.style.display = "block";
+        singleNameInp.required = false;
+
+        pairsContainer.innerHTML = "";
+        pairsContainer.appendChild(createPairCardElement(1, false));
+        pairsContainer.appendChild(createPairCardElement(2, false));
+
+        if (cat === "Tên đôi") {
+          hintEl.textContent = "Chế độ Tên đôi: Điền đồng thời 2 danh tự và chữ Hán tương ứng để lưu cùng lúc.";
+          addMoreBtn.style.display = "none";
+        } else {
+          hintEl.textContent = "Chế độ Tập thể: Điền các danh tự trong bộ tập thể; bấm '+ thêm mới' để thêm bao nhiêu tên tùy thích.";
+          addMoreBtn.style.display = "block";
+        }
+        reindexMultiPairs();
+      }
+      checkLiveConflict();
     }
 
     async function postRecordToSheets(scriptUrl, rec) {
@@ -1500,9 +1694,6 @@
     async function handleRegisterSubmit(e) {
       e.preventDefault();
       const categoryType = normalizeCategoryType(document.getElementById("regCategory").value);
-      const pairedRaw = document.getElementById("regPairedList").value;
-      const name = document.getElementById("regName").value.trim();
-      const hanzi = document.getElementById("regHanzi").value.trim();
       const owner = document.getElementById("regOwner").value.trim();
       const fbLink = document.getElementById("regFb").value.trim();
       const khaiLapInput = document.getElementById("regCreatedDate").value;
@@ -1511,11 +1702,27 @@
       const feedbackEl = document.getElementById("registerFeedback");
       const btn = document.getElementById("submitRegBtn");
 
-      if (!name || !owner) return;
+      if (!owner) return;
+
+      let entries = [];
+      if (categoryType === "Cá nhân") {
+        const singleName = (document.getElementById("regName").value || "").trim();
+        const singleHanzi = (document.getElementById("regHanzi").value || "").trim();
+        if (!singleName) {
+          alert("Vui lòng nhập Danh tự Hán Việt.");
+          return;
+        }
+        entries = [{ name: singleName, hanzi: singleHanzi }];
+      } else {
+        entries = getAllDraftNamesAndHanzi().filter((item) => item.name);
+        if (entries.length === 0) {
+          alert("Vui lòng nhập ít nhất một Danh tự Hán Việt.");
+          return;
+        }
+      }
 
       const linked = isLinkedCategory(categoryType);
-      const extraMembers = linked ? parseLinkedMembers(pairedRaw, name) : [];
-      const fullGroupMembers = linked ? [name, ...extraMembers] : [];
+      const fullGroupMembers = linked ? entries.map((x) => x.name) : [];
       const groupId = linked ? (categoryType === "Tên đôi" ? "PAIR-" : "GRP-") + Date.now() : "";
       const khaiLapDate = khaiLapInput || getTodayIso();
       const exclusiveDate = exclusiveStatus === "Đã độc quyền" ? getTodayIso() : "";
@@ -1524,29 +1731,13 @@
       const batchToAdd = [];
       let idxCounter = records.length;
 
-      idxCounter++;
-      const mainRecord = {
-        code: `NO. ${String(idxCounter).padStart(3, "0")}`,
-        name,
-        hanzi,
-        owner,
-        categoryType,
-        groupId,
-        groupMembers: fullGroupMembers,
-        fbLink,
-        createdDate: khaiLapDate,
-        exclusiveStatus,
-        exclusiveDate,
-        note
-      };
-      batchToAdd.push(mainRecord);
-
-      extraMembers.forEach((memberName) => {
+      entries.forEach((ent) => {
         idxCounter++;
+        const groupSuffix = linked && fullGroupMembers.length > 1 ? ` (${groupPrefix}: ${fullGroupMembers.join(", ")})` : "";
         batchToAdd.push({
           code: `NO. ${String(idxCounter).padStart(3, "0")}`,
-          name: memberName,
-          hanzi: "",
+          name: ent.name,
+          hanzi: ent.hanzi || "",
           owner,
           categoryType,
           groupId,
@@ -1555,7 +1746,7 @@
           createdDate: khaiLapDate,
           exclusiveStatus,
           exclusiveDate,
-          note: note ? `${note} (${groupPrefix}: ${fullGroupMembers.join(", ")})` : `${groupPrefix}: ${fullGroupMembers.join(", ")}`
+          note: note ? `${note}${groupSuffix}` : groupSuffix.trim()
         });
       });
 
@@ -1568,24 +1759,24 @@
       visibleCount = Math.max(visibleCount, PAGE_SIZE);
       renderCatalog();
 
+      const summaryNames = entries.map((x) => x.name).join(", ");
       const scriptUrl = getScriptUrl();
       if (scriptUrl) {
         try {
           for (const rec of batchToAdd) {
             await postRecordToSheets(scriptUrl, rec);
           }
-          const summaryNames = fullGroupMembers.length > 1 ? fullGroupMembers.join(", ") : name;
           feedbackEl.innerHTML = `<div class="level-group" style="border-color: var(--jade); background: var(--jade-bg); color: var(--jade);">
             <strong>✓ Đã lập hồ sơ "${escapeHtml(summaryNames)}"</strong> (Khai lập: ${escapeHtml(formatDisplayDate(khaiLapDate))} · Danh loại: ${escapeHtml(categoryType)}) và gửi đồng bộ lên Google Sheets.
           </div>`;
         } catch (err) {
           feedbackEl.innerHTML = `<div class="level-group" style="border-color: var(--amber); background: var(--amber-bg); color: var(--amber);">
-            Đã lưu danh tự "<strong>${escapeHtml(name)}</strong>" vào bộ nhớ trình duyệt. Chưa gửi được tới Google Sheets — kiểm tra lại link Web App nếu cần.
+            Đã lưu danh tự "<strong>${escapeHtml(summaryNames)}</strong>" vào bộ nhớ trình duyệt. Chưa gửi được tới Google Sheets — kiểm tra lại link Web App nếu cần.
           </div>`;
         }
       } else {
         feedbackEl.innerHTML = `<div class="level-group" style="border-color: var(--jade); background: var(--jade-bg); color: var(--jade);">
-          ✓ Đã lưu danh tự "<strong>${escapeHtml(name)}</strong>" vào bộ nhớ trình duyệt.
+          ✓ Đã lưu danh tự "<strong>${escapeHtml(summaryNames)}</strong>" vào bộ nhớ trình duyệt.
         </div>`;
       }
 
@@ -1593,8 +1784,9 @@
       btn.textContent = "📜 Lập hồ sơ lưu danh";
       document.getElementById("registerForm").reset();
       setDefaultCreatedDateInput();
-      document.getElementById("pairedMembersBox").style.display = "none";
+      setupCategoryFormMode();
       document.getElementById("liveConflictBox").innerHTML = "";
+      document.getElementById("liveConflictBoxSingle").innerHTML = "";
     }
 
     function getFilteredCatalog() {
@@ -1652,7 +1844,7 @@
                 Chủ danh: <strong>${escapeHtml(item.owner || "Chưa rõ")}</strong>
                 ${item.fbLink ? `· <a class="fb-link" href="${escapeAttr(item.fbLink)}" target="_blank" rel="noopener noreferrer">Duyên kết</a>` : ""}
                 ${otherMembers.length > 0 ? `<br/>${peerTitle}: <strong>${escapeHtml(otherMembers.join(", "))}</strong>` : ""}
-                ${item.note ? `<br/>Lưu ký: ${escapeHtml(item.note)}` : ""}
+                ${item.note ? `<div class="note-display" style="margin-top: 4px;">Lưu ký: ${escapeHtml(item.note)}</div>` : ""}
               </div>
             </div>
             <div style="display: flex; flex-direction: column; gap: 6px; align-items: flex-end;">
@@ -1757,6 +1949,7 @@
 
     document.addEventListener("DOMContentLoaded", () => {
       setDefaultCreatedDateInput();
+      setupCategoryFormMode();
 
       const cached = loadFromCache();
       if (cached) {
@@ -1771,26 +1964,22 @@
       renderCatalog();
 
       const regCategorySelect = document.getElementById("regCategory");
-      const pairedBox = document.getElementById("pairedMembersBox");
-      const pairedLabel = document.getElementById("pairedListLabel");
-      const pairedHint = document.getElementById("pairedListHint");
+      regCategorySelect.addEventListener("change", setupCategoryFormMode);
 
-      function updatePairedBoxByCategory() {
-        const val = regCategorySelect.value;
-        if (val === "Tên đôi") {
-          pairedBox.style.display = "block";
-          pairedLabel.textContent = "Danh tự ghép đôi / tên còn lại trong cặp";
-          pairedHint.textContent = "Nhập tên ghép đôi với danh tự chính bên dưới. Khi tra cứu 1 tên trong cặp, tên còn lại cũng tự động hiện ra.";
-        } else if (val === "Tập thể") {
-          pairedBox.style.display = "block";
-          pairedLabel.textContent = "Các danh tự khác trong cùng bộ tập thể";
-          pairedHint.textContent = "Danh tự chính ở ô bên dưới cùng các tên bạn nhập tại đây sẽ được liên kết cùng một bộ tập thể. Khi tra cứu 1 tên, các tên còn lại cũng hiện ra.";
-        } else {
-          pairedBox.style.display = "none";
-        }
-      }
+      document.getElementById("addMoreNameBtn").addEventListener("click", () => {
+        const container = document.getElementById("multiNamePairsContainer");
+        const nextIndex = container.querySelectorAll(".member-pair-card").length + 1;
+        container.appendChild(createPairCardElement(nextIndex, true));
+        reindexMultiPairs();
+      });
 
-      regCategorySelect.addEventListener("change", updatePairedBoxByCategory);
+      const toggleLineBtn = document.getElementById("toggleLineSpacingBtn");
+      const noteTextarea = document.getElementById("regNote");
+      toggleLineBtn.addEventListener("click", () => {
+        const isSpaced = noteTextarea.classList.toggle("spaced-lines");
+        toggleLineBtn.classList.toggle("active-mode", isSpaced);
+        toggleLineBtn.textContent = isSpaced ? "↕ Cách dòng: Bật" : "↕ Cách dòng: Tắt";
+      });
 
       const searchInput = document.getElementById("searchInput");
       const debouncedSearch = debounce(() => runFullSearch(searchInput.value), DEBOUNCE_MS);
@@ -1799,10 +1988,7 @@
 
       const regNameInput = document.getElementById("regName");
       const regHanziInput = document.getElementById("regHanzi");
-      const debouncedConflict = debounce(
-        () => checkLiveConflict(regNameInput.value, regHanziInput.value),
-        DEBOUNCE_MS
-      );
+      const debouncedConflict = debounce(checkLiveConflict, DEBOUNCE_MS);
       regNameInput.addEventListener("input", debouncedConflict);
       regHanziInput.addEventListener("input", debouncedConflict);
       document.getElementById("registerForm").addEventListener("submit", handleRegisterSubmit);
