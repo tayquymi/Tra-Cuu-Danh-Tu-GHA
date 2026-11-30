@@ -753,13 +753,13 @@
       <form id="registerForm">
         <div class="field-group">
           <label class="field-label" for="regName">Danh tự Hán Việt <span class="req">*</span></label>
-          <input type="text" id="regName" class="input-control" placeholder="Ví dụ: Tây Quý Mi" required />
+          <input type="text" id="regName" class="input-control" placeholder="Ví dụ: Phố Lộng Vi" required />
           <div id="liveConflictBox" style="margin-top: 8px;"></div>
         </div>
 
         <div class="field-group">
-          <label class="field-label" for="regHanzi">Hán tự <span class="req">*</span></label>
-          <input type="text" id="regHanzi" class="input-control" placeholder="Ví dụ: 西貴麋" required />
+          <label class="field-label" for="regHanzi">Hán tự</label>
+          <input type="text" id="regHanzi" class="input-control" placeholder="Ví dụ: 西貴麋 (có thể để trống nếu chưa giải nghĩa)" />
         </div>
 
         <div class="field-group">
@@ -1318,7 +1318,7 @@
       const feedbackEl = document.getElementById("registerFeedback");
       const btn = document.getElementById("submitRegBtn");
 
-      if (!name || !hanzi || !owner) return;
+      if (!name || !owner) return;
 
       const nextIdx = records.length + 1;
       const newRecord = {
@@ -1580,7 +1580,7 @@
       });
 
       document.getElementById("exportCsvBtn").addEventListener("click", () => {
-        const headers = ["Mã số", "Danh tự Hán Việt", "Hán tự", "Chủ danh", "Link Facebook", "Ngày tạo", "Trạng thái độc quyền", "Ngày độc quyền", "Ghi chú"];
+        const headers = ["Danh thứ", "Danh tự Hán Việt", "Hán tự", "Chủ danh", "Duyên kết", "Khai lập", "Danh trạng", "Nhập tịch", "Lưu ký"];
         const rows = records.map((r) => [
           r.code, r.name, r.hanzi, r.owner, r.fbLink, r.createdDate, r.exclusiveStatus, r.exclusiveDate, r.note
         ].map((v) => `"${String(v || "").replace(/"/g, '""')}"`).join(","));
