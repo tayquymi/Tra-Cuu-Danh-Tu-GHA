@@ -652,6 +652,43 @@
       line-height: 1.65;
     }
 
+    .catalog-side {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      align-items: flex-end;
+      flex-shrink: 0;
+    }
+
+    .item-actions {
+      display: flex;
+      gap: 6px;
+      margin-top: 4px;
+    }
+
+    .action-btn {
+      background: var(--paper-warm);
+      border: 1px solid var(--paper-border);
+      color: var(--ink-main);
+      padding: 3px 9px;
+      border-radius: 6px;
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .action-btn:hover {
+      border-color: var(--crimson);
+      color: var(--crimson);
+    }
+
+    .action-btn.delete-btn:hover {
+      background: var(--rose-bg);
+      border-color: var(--crimson);
+      color: var(--crimson-dark);
+    }
+
     .fb-link {
       color: var(--crimson);
       font-weight: 600;
@@ -748,6 +785,7 @@
       align-items: center;
       justify-content: center;
       padding: 16px;
+      overflow-y: auto;
     }
 
     .modal-backdrop.open {
@@ -758,10 +796,23 @@
       background: var(--paper-card);
       border: 2px solid var(--crimson);
       border-radius: 14px;
-      max-width: 520px;
+      max-width: 540px;
       width: 100%;
       padding: 20px;
       box-shadow: 0 18px 40px rgba(0, 0, 0, 0.25);
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+
+    .verify-error {
+      background: var(--rose-bg);
+      border: 1px solid #e2b4b4;
+      color: var(--crimson-dark);
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-size: 12.5px;
+      margin-top: 8px;
+      font-weight: 600;
     }
 
     @media (max-width: 640px) {
@@ -776,6 +827,9 @@
       }
       .catalog-item {
         flex-direction: column;
+      }
+      .catalog-side {
+        align-items: flex-start;
       }
     }
   </style>
@@ -953,7 +1007,7 @@
       <div class="section-head" id="catalogSectionHead">
         <span class="section-hanzi">名 籍 ·</span>
         <h2 class="section-title">Tàng danh lục</h2>
-        <p class="section-sub">Danh sách danh tự đã ghi nhận — hiển thị 30 danh tự mỗi trang để giữ trình duyệt luôn mượt mà.</p>
+        <p class="section-sub">Danh sách danh tự đã ghi nhận — hiển thị 30 danh tự mỗi trang. Muốn sửa hoặc xóa tên đã đăng ký, nhập đúng <strong>Chủ danh</strong> hoặc <strong>Duyên kết (link FB)</strong> khớp hồ sơ.</p>
       </div>
 
       <div class="filter-row">
@@ -971,6 +1025,7 @@
         </select>
       </div>
 
+      <div id="catalogActionNotice" style="margin-bottom: 10px;"></div>
       <div id="catalogCounterText" style="font-size: 13px; color: var(--ink-muted); margin-bottom: 10px;"></div>
       <div id="catalogList"></div>
 
@@ -993,6 +1048,7 @@
     </footer>
   </div>
 
+  <!-- Modal cấu hình Sheets -->
   <div class="modal-backdrop" id="configModal" role="dialog" aria-modal="true" aria-labelledby="configModalTitle">
     <div class="modal-card">
       <h3 id="configModalTitle" style="margin: 0 0 8px; font-family: 'Cormorant Garamond', serif; font-size: 24px; color: var(--crimson-dark);">
@@ -1012,6 +1068,95 @@
         <button type="button" class="mini-btn" id="closeConfigBtn" style="padding: 8px 14px;">Đóng</button>
         <button type="button" class="primary-btn" id="saveConfigBtn" style="width: auto; padding: 8px 18px;">Lưu &amp; Đồng bộ</button>
       </div>
+    </div>
+  </div>
+
+  <!-- Modal xác thực Chủ danh / Duyên kết trước khi Sửa hoặc Xóa -->
+  <div class="modal-backdrop" id="verifyModal" role="dialog" aria-modal="true" aria-labelledby="verifyModalTitle">
+    <div class="modal-card">
+      <h3 id="verifyModalTitle" style="margin: 0 0 6px; font-family: 'Cormorant Garamond', serif; font-size: 24px; color: var(--crimson-dark);">
+        Xác nhận chủ sở hữu hồ sơ
+      </h3>
+      <p id="verifyModalDesc" style="margin: 0 0 12px; font-size: 13px; color: var(--ink-muted); line-height: 1.5;"></p>
+
+      <div class="field-group" style="margin-bottom: 6px;">
+        <label class="field-label" for="verifyCredentialInput">Nhập đúng Chủ danh hoặc Duyên kết (link FB) của hồ sơ</label>
+        <input
+          type="text"
+          id="verifyCredentialInput"
+          class="input-control"
+          placeholder="Ví dụ: Tây Quý Mi hoặc https://facebook.com/..."
+        />
+      </div>
+      <div id="verifyErrorBox"></div>
+
+      <div style="display: flex; gap: 10px; justify-content: flex-end; margin-top: 14px;">
+        <button type="button" class="mini-btn" id="cancelVerifyBtn" style="padding: 8px 14px;">Hủy</button>
+        <button type="button" class="primary-btn" id="confirmVerifyBtn" style="width: auto; padding: 8px 18px;">Tiếp tục</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal chỉnh sửa hồ sơ -->
+  <div class="modal-backdrop" id="editModal" role="dialog" aria-modal="true" aria-labelledby="editModalTitle">
+    <div class="modal-card">
+      <h3 id="editModalTitle" style="margin: 0 0 12px; font-family: 'Cormorant Garamond', serif; font-size: 24px; color: var(--crimson-dark);">
+        Chỉnh sửa hồ sơ danh tự
+      </h3>
+
+      <form id="editRecordForm">
+        <div class="field-group">
+          <label class="field-label" for="editNameInput">Danh tự Hán Việt <span class="req">*</span></label>
+          <input type="text" id="editNameInput" class="input-control" required />
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="editHanziInput">Hán tự</label>
+          <input type="text" id="editHanziInput" class="input-control" />
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="editOwnerInput">Chủ danh <span class="req">*</span></label>
+          <input type="text" id="editOwnerInput" class="input-control" required />
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="editFbInput">Duyên kết / Link Facebook</label>
+          <input type="url" id="editFbInput" class="input-control" />
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="editCreatedInput">Khai lập</label>
+          <input type="date" id="editCreatedInput" class="input-control" />
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="editCategoryInput">Danh loại</label>
+          <select id="editCategoryInput" class="select-control">
+            <option value="Cá nhân">Cá nhân</option>
+            <option value="Tên đôi">Tên đôi</option>
+            <option value="Tập thể">Tập thể</option>
+          </select>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="editStatusInput">Danh trạng</label>
+          <select id="editStatusInput" class="select-control">
+            <option value="Chưa độc quyền">Chưa độc quyền</option>
+            <option value="Đã độc quyền">Đã độc quyền</option>
+          </select>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="editNoteInput">Lưu ký</label>
+          <textarea id="editNoteInput" class="textarea-control"></textarea>
+        </div>
+
+        <div style="display: flex; gap: 10px; justify-content: flex-end; margin-top: 14px;">
+          <button type="button" class="mini-btn" id="cancelEditBtn" style="padding: 8px 14px;">Hủy</button>
+          <button type="submit" class="primary-btn" id="saveEditBtn" style="width: auto; padding: 8px 18px;">Lưu thay đổi</button>
+        </div>
+      </form>
     </div>
   </div>
 
@@ -1099,6 +1244,8 @@
 
     let records = [...INITIAL_SEED_DATA];
     let currentPage = 1;
+    let pendingVerifyContext = null;
+    let activeEditingRecord = null;
 
     function safeStorageGet(key) {
       try {
@@ -1182,6 +1329,239 @@
         .replace(/Đ/g, "D")
         .toLowerCase()
         .trim();
+    }
+
+    function normalizeTextKey(val) {
+      return String(val || "")
+        .trim()
+        .replace(/\s+/g, " ")
+        .toLowerCase();
+    }
+
+    function normalizeUrlKey(url) {
+      const raw = String(url || "").trim().toLowerCase();
+      if (!raw) return "";
+      return raw
+        .replace(/^https?:\/\/(www\.|m\.|web\.)?/, "")
+        .replace(/\/+$/, "");
+    }
+
+    function verifyRecordOwner(record, inputRaw) {
+      const inputTrim = String(inputRaw || "").trim();
+      if (!inputTrim) {
+        return { ok: false, reason: "Vui lòng nhập Chủ danh hoặc Duyên kết (link FB) đã đăng ký." };
+      }
+
+      const ownerClean = String(record.owner || "").trim();
+      const fbClean = String(record.fbLink || "").trim();
+
+      if (!ownerClean && !fbClean) {
+        return {
+          ok: false,
+          reason: "Hồ sơ này chưa có Chủ danh hoặc Duyên kết trên hệ thống. Vui lòng nhắn page hỗ trợ chỉnh sửa/xóa."
+        };
+      }
+
+      const normInput = normalizeTextKey(inputTrim);
+      const normOwner = normalizeTextKey(ownerClean);
+      const ownerMatch = normOwner && normInput === normOwner;
+
+      const normInputUrl = normalizeUrlKey(inputTrim);
+      const normFbUrl = normalizeUrlKey(fbClean);
+      const fbMatch = normFbUrl && (normInputUrl === normFbUrl || normInput === normFbUrl);
+
+      if (ownerMatch || fbMatch) {
+        return { ok: true };
+      }
+
+      return {
+        ok: false,
+        reason: "Chủ danh hoặc Duyên kết chưa khớp với hồ sơ này. Vui lòng kiểm tra lại chính xác thông tin đã đăng ký."
+      };
+    }
+
+    function showCatalogNotice(html) {
+      const el = document.getElementById("catalogActionNotice");
+      if (el) el.innerHTML = html;
+    }
+
+    function openVerifyModal(record, actionType) {
+      const checkEmpty = !String(record.owner || "").trim() && !String(record.fbLink || "").trim();
+      if (checkEmpty) {
+        showCatalogNotice(`<div class="level-group" style="border-color: var(--amber); background: var(--amber-bg); color: var(--amber); margin-bottom: 0;">
+          Hồ sơ "<strong>${escapeHtml(record.name)}</strong>" chưa có Chủ danh hoặc Duyên kết để tự xác thực. Vui lòng liên hệ page để được hỗ trợ.
+        </div>`);
+        return;
+      }
+
+      pendingVerifyContext = { record, actionType };
+      const modal = document.getElementById("verifyModal");
+      const titleEl = document.getElementById("verifyModalTitle");
+      const descEl = document.getElementById("verifyModalDesc");
+      const inputEl = document.getElementById("verifyCredentialInput");
+      const errEl = document.getElementById("verifyErrorBox");
+
+      titleEl.textContent = actionType === "delete"
+        ? "Xác nhận xóa hồ sơ danh tự"
+        : "Xác nhận sửa hồ sơ danh tự";
+
+      descEl.innerHTML = `Danh tự: <strong>${escapeHtml(record.name)}</strong> ${record.code ? `(${escapeHtml(record.code)})` : ""}.<br/>Nhập đúng <strong>Chủ danh</strong> hoặc <strong>Duyên kết (link FB)</strong> khớp với hồ sơ để tiếp tục.`;
+
+      inputEl.value = "";
+      errEl.innerHTML = "";
+      modal.classList.add("open");
+      setTimeout(() => inputEl.focus(), 40);
+    }
+
+    function closeVerifyModal() {
+      pendingVerifyContext = null;
+      document.getElementById("verifyModal").classList.remove("open");
+    }
+
+    function openEditModal(record) {
+      activeEditingRecord = record;
+      document.getElementById("editNameInput").value = record.name || "";
+      document.getElementById("editHanziInput").value = record.hanzi || "";
+      document.getElementById("editOwnerInput").value = record.owner || "";
+      document.getElementById("editFbInput").value = record.fbLink || "";
+      document.getElementById("editCreatedInput").value = (record.createdDate || "").slice(0, 10);
+      document.getElementById("editCategoryInput").value = normalizeCategoryType(record.categoryType);
+      document.getElementById("editStatusInput").value = record.exclusiveStatus || "Chưa độc quyền";
+      document.getElementById("editNoteInput").value = record.note || "";
+      document.getElementById("editModal").classList.add("open");
+    }
+
+    function closeEditModal() {
+      activeEditingRecord = null;
+      document.getElementById("editModal").classList.remove("open");
+    }
+
+    async function postActionToSheets(payloadObj) {
+      const scriptUrl = getScriptUrl();
+      if (!scriptUrl) return false;
+      await fetch(scriptUrl, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify(payloadObj)
+      });
+      return true;
+    }
+
+    async function handleConfirmVerify() {
+      if (!pendingVerifyContext) return;
+      const { record, actionType } = pendingVerifyContext;
+      const inputVal = document.getElementById("verifyCredentialInput").value;
+      const errEl = document.getElementById("verifyErrorBox");
+      const result = verifyRecordOwner(record, inputVal);
+
+      if (!result.ok) {
+        errEl.innerHTML = `<div class="verify-error">${escapeHtml(result.reason)}</div>`;
+        return;
+      }
+
+      if (actionType === "edit") {
+        closeVerifyModal();
+        openEditModal(record);
+        return;
+      }
+
+      if (actionType === "delete") {
+        const targetIndex = records.indexOf(record);
+        const deletedName = record.name;
+        const deletedOwner = record.owner;
+
+        closeVerifyModal();
+
+        if (targetIndex !== -1) {
+          records.splice(targetIndex, 1);
+          saveToCache(records);
+          refreshStats();
+          renderCatalog();
+        }
+
+        try {
+          const sent = await postActionToSheets({
+            action: "delete",
+            name: deletedName,
+            owner: deletedOwner
+          });
+          showCatalogNotice(`<div class="level-group" style="border-color: var(--jade); background: var(--jade-bg); color: var(--jade); margin-bottom: 0;">
+            ✓ Đã xóa hồ sơ "<strong>${escapeHtml(deletedName)}</strong>"${sent ? " và gửi đồng bộ lên Google Sheets" : " khỏi trình duyệt"}.
+          </div>`);
+        } catch (err) {
+          showCatalogNotice(`<div class="level-group" style="border-color: var(--amber); background: var(--amber-bg); color: var(--amber); margin-bottom: 0;">
+            Đã xóa "<strong>${escapeHtml(deletedName)}</strong>" trên web; chưa gửi được lệnh xóa tới Google Sheets.
+          </div>`);
+        }
+      }
+    }
+
+    async function handleEditSubmit(e) {
+      e.preventDefault();
+      if (!activeEditingRecord) return;
+
+      const target = activeEditingRecord;
+      const originalName = target.name;
+      const originalOwner = target.owner;
+
+      const updatedName = document.getElementById("editNameInput").value.trim();
+      const updatedHanzi = document.getElementById("editHanziInput").value.trim();
+      const updatedOwner = document.getElementById("editOwnerInput").value.trim();
+      const updatedFb = document.getElementById("editFbInput").value.trim();
+      const updatedCreated = document.getElementById("editCreatedInput").value.trim() || target.createdDate || "";
+      const updatedCategory = normalizeCategoryType(document.getElementById("editCategoryInput").value);
+      const updatedStatus = document.getElementById("editStatusInput").value;
+      const updatedNote = document.getElementById("editNoteInput").value.trim();
+
+      if (!updatedName || !updatedOwner) return;
+
+      const updatedExclusiveDate =
+        updatedStatus === "Đã độc quyền"
+          ? (target.exclusiveDate || getTodayIso())
+          : "";
+
+      target.name = updatedName;
+      target.hanzi = updatedHanzi;
+      target.owner = updatedOwner;
+      target.fbLink = updatedFb;
+      target.createdDate = updatedCreated;
+      target.categoryType = updatedCategory;
+      target.exclusiveStatus = updatedStatus;
+      target.exclusiveDate = updatedExclusiveDate;
+      target.note = updatedNote;
+
+      saveToCache(records);
+      renderCatalog();
+      closeEditModal();
+
+      try {
+        const sent = await postActionToSheets({
+          action: "update",
+          originalName,
+          originalOwner,
+          record: {
+            ...target,
+            danhThu: target.code,
+            danhTuHanViet: target.name,
+            hanTu: target.hanzi,
+            chuDanh: target.owner,
+            duyenKet: target.fbLink,
+            khaiLap: target.createdDate,
+            danhTrang: target.exclusiveStatus,
+            nhapTich: target.exclusiveDate,
+            danhLoai: target.categoryType,
+            luuKy: target.note
+          }
+        });
+        showCatalogNotice(`<div class="level-group" style="border-color: var(--jade); background: var(--jade-bg); color: var(--jade); margin-bottom: 0;">
+          ✓ Đã cập nhật hồ sơ "<strong>${escapeHtml(updatedName)}</strong>"${sent ? " và gửi đồng bộ lên Google Sheets" : " trong bộ nhớ trình duyệt"}.
+        </div>`);
+      } catch (err) {
+        showCatalogNotice(`<div class="level-group" style="border-color: var(--amber); background: var(--amber-bg); color: var(--amber); margin-bottom: 0;">
+          Đã lưu chỉnh sửa "<strong>${escapeHtml(updatedName)}</strong>" trên trình duyệt; chưa gửi được tới Google Sheets.
+        </div>`);
+      }
     }
 
     function tokenizeSyllables(name) {
@@ -1888,36 +2268,44 @@
       const showTo = startIdx + slice.length;
       counterEl.textContent = `Trang ${currentPage}/${totalPages} · Hiện ${showFrom}–${showTo} / ${filtered.length.toLocaleString("vi-VN")} danh tự (Tổng kho: ${records.length.toLocaleString("vi-VN")})`;
 
-      listEl.innerHTML = slice
-        .map((item) => {
-          const catLabel = normalizeCategoryType(item.categoryType);
-          const otherMembers = Array.isArray(item.groupMembers)
-            ? item.groupMembers.filter((m) => stripDiacritics(m) !== stripDiacritics(item.name))
-            : [];
-          const peerTitle = catLabel === "Tên đôi" ? "Cùng tên đôi" : "Cùng bộ tập thể";
+      listEl.innerHTML = "";
+      slice.forEach((item) => {
+        const catLabel = normalizeCategoryType(item.categoryType);
+        const otherMembers = Array.isArray(item.groupMembers)
+          ? item.groupMembers.filter((m) => stripDiacritics(m) !== stripDiacritics(item.name))
+          : [];
+        const peerTitle = catLabel === "Tên đôi" ? "Cùng tên đôi" : "Cùng bộ tập thể";
 
-          return `
-          <article class="catalog-item">
-            <div>
-              <div class="catalog-code">${escapeHtml(item.code || "NO. ---")} · Khai lập: ${escapeHtml(formatDisplayDate(item.createdDate))}</div>
-              <div class="catalog-name">${escapeHtml(item.name)}</div>
-              ${item.hanzi ? `<div class="catalog-hanzi">Hán tự: ${escapeHtml(item.hanzi)}</div>` : ""}
-              <div class="catalog-meta">
-                Chủ danh: <strong>${escapeHtml(item.owner || "Chưa rõ")}</strong>
-                ${item.fbLink ? `· <a class="fb-link" href="${escapeAttr(item.fbLink)}" target="_blank" rel="noopener noreferrer">Duyên kết</a>` : ""}
-                ${otherMembers.length > 0 ? `<br/>${peerTitle}: <strong>${escapeHtml(otherMembers.join(", "))}</strong>` : ""}
-                ${item.note ? `<div class="note-display" style="margin-top: 4px;">Lưu ký: ${escapeHtml(item.note)}</div>` : ""}
-              </div>
+        const article = document.createElement("article");
+        article.className = "catalog-item";
+        article.innerHTML = `
+          <div>
+            <div class="catalog-code">${escapeHtml(item.code || "NO. ---")} · Khai lập: ${escapeHtml(formatDisplayDate(item.createdDate))}</div>
+            <div class="catalog-name">${escapeHtml(item.name)}</div>
+            ${item.hanzi ? `<div class="catalog-hanzi">Hán tự: ${escapeHtml(item.hanzi)}</div>` : ""}
+            <div class="catalog-meta">
+              Chủ danh: <strong>${escapeHtml(item.owner || "Chưa rõ")}</strong>
+              ${item.fbLink ? `· <a class="fb-link" href="${escapeAttr(item.fbLink)}" target="_blank" rel="noopener noreferrer">Duyên kết</a>` : ""}
+              ${otherMembers.length > 0 ? `<br/>${peerTitle}: <strong>${escapeHtml(otherMembers.join(", "))}</strong>` : ""}
+              ${item.note ? `<div class="note-display" style="margin-top: 4px;">Lưu ký: ${escapeHtml(item.note)}</div>` : ""}
             </div>
-            <div style="display: flex; flex-direction: column; gap: 6px; align-items: flex-end;">
-              <span class="pill pill-group">${escapeHtml(catLabel)}</span>
-              <span class="pill ${item.exclusiveStatus === "Đã độc quyền" ? "pill-ok" : "pill-warn"}">
-                ${escapeHtml(item.exclusiveStatus || "Chưa độc quyền")}
-              </span>
+          </div>
+          <div class="catalog-side">
+            <span class="pill pill-group">${escapeHtml(catLabel)}</span>
+            <span class="pill ${item.exclusiveStatus === "Đã độc quyền" ? "pill-ok" : "pill-warn"}">
+              ${escapeHtml(item.exclusiveStatus || "Chưa độc quyền")}
+            </span>
+            <div class="item-actions">
+              <button type="button" class="action-btn edit-record-btn" title="Sửa hồ sơ">✎ Sửa</button>
+              <button type="button" class="action-btn delete-record-btn delete-btn" title="Xóa hồ sơ">🗑 Xóa</button>
             </div>
-          </article>`;
-        })
-        .join("");
+          </div>
+        `;
+
+        article.querySelector(".edit-record-btn").addEventListener("click", () => openVerifyModal(item, "edit"));
+        article.querySelector(".delete-record-btn").addEventListener("click", () => openVerifyModal(item, "delete"));
+        listEl.appendChild(article);
+      });
 
       renderPagination(totalPages);
     }
@@ -2088,6 +2476,18 @@
         modal.classList.remove("open");
         syncFromGoogleSheets(true);
       });
+
+      document.getElementById("cancelVerifyBtn").addEventListener("click", closeVerifyModal);
+      document.getElementById("confirmVerifyBtn").addEventListener("click", handleConfirmVerify);
+      document.getElementById("verifyCredentialInput").addEventListener("keydown", (ev) => {
+        if (ev.key === "Enter") {
+          ev.preventDefault();
+          handleConfirmVerify();
+        }
+      });
+
+      document.getElementById("cancelEditBtn").addEventListener("click", closeEditModal);
+      document.getElementById("editRecordForm").addEventListener("submit", handleEditSubmit);
 
       document.getElementById("exportJsonBtn").addEventListener("click", () => {
         const blob = new Blob([JSON.stringify(records, null, 2)], { type: "application/json;charset=utf-8" });
