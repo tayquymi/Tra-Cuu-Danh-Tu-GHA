@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>GHA · Bách Danh Thanh Giám — Tra cứu & Đăng ký Danh tự</title>
+  <title>GHA · BÁCH DANH THANH GIÁM — Tra cứu & Đăng ký Danh tự</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Noto+Serif+SC:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -873,28 +873,28 @@
     <header class="hero-frame">
       <div class="hero-top-bar">
         <span class="seal-badge">典藏 · 百名清鉴</span>
-        <span>GHA · TÀNG DANH NHÃ TẬP</span>
+        <span>GHA · BÁCH DANH THANH GIÁM</span>
         <button type="button" class="config-btn" id="openConfigBtn">⚙ Cấu hình Sheets</button>
       </div>
 
       <div class="ornament-divider">✦ 名 籍 ✦</div>
       <h1 class="hero-title">TRA CỨU DANH TỰ GHA</h1>
-      <div class="hero-hanzi">藏 名 雅 集</div>
-      <p class="hero-sub">Tàng danh lưu tự · Tra cứu hữu danh · Minh định chủ danh</p>
+      <div class="hero-hanzi">百 名 清 鉴</div>
+      <p class="hero-sub">Bách danh lưu tự · Tra cứu hữu danh · Minh định chủ danh</p>
       <div class="crimson-rule"></div>
       <p class="hero-desc">
         Nơi lưu danh tự, ghi nhận chủ danh và tra cứu những danh xưng đã được đăng ký — hỗ trợ đối chiếu trùng lặp 4 mức độ và lưu đệm mượt mà trên trình duyệt.
       </p>
     </header>
 
-    <section class="stats-grid" aria-label="Thống kê tàng danh">
+    <section class="stats-grid" aria-label="Thống kê bách danh">
       <div class="stat-card">
         <div class="stat-value" id="statTotalCount">0</div>
         <div class="stat-label">Danh tự ghi nhận</div>
       </div>
       <div class="stat-card">
         <div class="stat-value">GHA</div>
-        <div class="stat-label">Tàng danh các</div>
+        <div class="stat-label">Bách danh các</div>
       </div>
       <div class="stat-card">
         <div class="stat-value">∞</div>
@@ -916,7 +916,7 @@
     <nav class="tabs-nav" aria-label="Chức năng chính">
       <button type="button" class="tab-btn active" data-tab="search">Tra cứu danh tự</button>
       <button type="button" class="tab-btn" data-tab="register">Đăng ký danh tự</button>
-      <button type="button" class="tab-btn" data-tab="catalog">Tàng danh lục</button>
+      <button type="button" class="tab-btn" data-tab="catalog">Bách danh lục</button>
     </nav>
 
     <section class="panel active" id="panel-search">
@@ -1035,7 +1035,7 @@
     <section class="panel" id="panel-catalog">
       <div class="section-head" id="catalogSectionHead">
         <span class="section-hanzi">名 籍 ·</span>
-        <h2 class="section-title">Tàng danh lục</h2>
+        <h2 class="section-title">Bách danh lục</h2>
         <p class="section-sub">Danh sách danh tự đã ghi nhận — hiển thị 30 danh tự mỗi trang. Bấm <strong>✎ Yêu cầu sửa</strong> để sửa trực tiếp như form đăng ký kèm lý do, hoặc <strong>🗑 Yêu cầu xóa</strong> để gửi đơn duyệt lên Google Sheets.</p>
       </div>
 
@@ -1058,7 +1058,7 @@
       <div id="catalogCounterText" style="font-size: 13px; color: var(--ink-muted); margin-bottom: 10px;"></div>
       <div id="catalogList"></div>
 
-      <nav class="pagination-wrap" id="paginationWrap" aria-label="Phân trang tàng danh lục" style="display: none;"></nav>
+      <nav class="pagination-wrap" id="paginationWrap" aria-label="Phân trang bách danh lục" style="display: none;"></nav>
 
       <div class="tools-box">
         <button type="button" class="mini-btn" id="exportJsonBtn">⬇ Xuất JSON</button>
@@ -1072,8 +1072,8 @@
     </section>
 
     <footer class="site-footer">
-      <div class="footer-brand">GHA · TÀNG DANH NHÃ TẬP</div>
-      <div class="footer-slogan">Danh hữu sở chủ · Tự hữu sở tàng</div>
+      <div class="footer-brand">GHA · BÁCH DANH THANH GIÁM</div>
+      <div class="footer-slogan">Danh hữu sở chủ · Tự hữu sở bách danh</div>
     </footer>
   </div>
 
@@ -1234,9 +1234,9 @@
 
   <script>
     const DEFAULT_APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwY-u55Rs-tGoooXV-X1bBiizPdiFxMYZnoOPB3lv45HafJ2xJueSa66Mk_5PiXSyWB/exec";
-    const STORAGE_KEY_RECORDS = "gha_tang_danh_records_v1";
-    const STORAGE_KEY_META = "gha_tang_danh_meta_v1";
-    const STORAGE_KEY_URL = "gha_tang_danh_script_url_v1";
+    const STORAGE_KEY_RECORDS = "gha_bach_danh_records_v1";
+    const STORAGE_KEY_META = "gha_bach_danh_meta_v1";
+    const STORAGE_KEY_URL = "gha_bach_danh_script_url_v1";
     const PAGE_SIZE = 30;
     const DEBOUNCE_MS = 250;
 
@@ -2600,7 +2600,7 @@
         const blob = new Blob([JSON.stringify(records, null, 2)], { type: "application/json;charset=utf-8" });
         const a = document.createElement("a");
         a.href = URL.createObjectURL(blob);
-        a.download = "tang-danh-nha-tap.json";
+        a.download = "bach-danh-thanh-giam.json";
         a.click();
       });
 
@@ -2613,7 +2613,7 @@
         const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
         const a = document.createElement("a");
         a.href = URL.createObjectURL(blob);
-        a.download = "tang-danh-nha-tap.csv";
+        a.download = "bach-danh-thanh-giam.csv";
         a.click();
       });
 
