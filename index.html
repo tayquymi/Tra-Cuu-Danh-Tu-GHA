@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>GHA · TÀNG DANH NHÃ TẬP — Tra cứu & Đăng ký Danh tự</title>
+  <title>GHA · Bách Danh Thanh Giám — Tra cứu & Đăng ký Danh tự</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Noto+Serif+SC:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -425,6 +425,24 @@
       line-height: 2.35;
     }
 
+    .proof-box {
+      background: var(--paper-warm);
+      border: 1px solid var(--gold);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-top: 8px;
+    }
+
+    .proof-preview {
+      margin-top: 8px;
+      max-width: 240px;
+      max-height: 150px;
+      border-radius: 8px;
+      border: 1px solid var(--paper-border);
+      display: none;
+      object-fit: cover;
+    }
+
     .note-display {
       white-space: pre-line;
       line-height: 1.75;
@@ -798,7 +816,7 @@
       background: var(--paper-card);
       border: 2px solid var(--crimson);
       border-radius: 14px;
-      max-width: 540px;
+      max-width: 580px;
       width: 100%;
       padding: 20px;
       box-shadow: 0 18px 40px rgba(0, 0, 0, 0.25);
@@ -990,6 +1008,13 @@
             <option value="Chưa độc quyền">Chưa độc quyền</option>
             <option value="Đã độc quyền">Đã độc quyền</option>
           </select>
+
+          <div class="proof-box" id="regProofBox" style="display: none;">
+            <label class="field-label" style="margin-bottom: 6px;">Minh chứng độc quyền (tải ảnh hoặc dán link ảnh / link bài)</label>
+            <input type="file" id="regProofFile" class="input-control" accept="image/*" style="padding: 8px; margin-bottom: 8px;" />
+            <input type="text" id="regProofLink" class="input-control" placeholder="Hoặc dán link ảnh / link bài đăng minh chứng độc quyền..." />
+            <img id="regProofPreview" class="proof-preview" alt="Xem trước minh chứng độc quyền" />
+          </div>
         </div>
 
         <div class="field-group">
@@ -1011,7 +1036,7 @@
       <div class="section-head" id="catalogSectionHead">
         <span class="section-hanzi">名 籍 ·</span>
         <h2 class="section-title">Tàng danh lục</h2>
-        <p class="section-sub">Danh sách danh tự đã ghi nhận — hiển thị 30 danh tự mỗi trang. Để bảo toàn dữ liệu chung, bấm <strong>✎ Yêu cầu sửa</strong> hoặc <strong>🗑 Yêu cầu xóa</strong> để gửi đơn về Google Sheets cho quản trị duyệt.</p>
+        <p class="section-sub">Danh sách danh tự đã ghi nhận — hiển thị 30 danh tự mỗi trang. Bấm <strong>✎ Yêu cầu sửa</strong> để sửa trực tiếp như form đăng ký kèm lý do, hoặc <strong>🗑 Yêu cầu xóa</strong> để gửi đơn duyệt lên Google Sheets.</p>
       </div>
 
       <div class="filter-row">
@@ -1075,54 +1100,112 @@
     </div>
   </div>
 
-  <!-- Modal gửi yêu cầu sửa / xóa về Google Sheets -->
-  <div class="modal-backdrop" id="requestModal" role="dialog" aria-modal="true" aria-labelledby="requestModalTitle">
+  <!-- Modal yêu cầu sửa trực tiếp giống form đăng ký + lý do + minh chứng -->
+  <div class="modal-backdrop" id="editRequestModal" role="dialog" aria-modal="true" aria-labelledby="editRequestModalTitle">
     <div class="modal-card">
-      <h3 id="requestModalTitle" style="margin: 0 0 8px; font-family: 'Cormorant Garamond', serif; font-size: 24px; color: var(--crimson-dark);">
-        Gửi yêu cầu chỉnh sửa / xóa hồ sơ
+      <h3 id="editRequestModalTitle" style="margin: 0 0 6px; font-family: 'Cormorant Garamond', serif; font-size: 24px; color: var(--crimson-dark);">
+        Sửa thông tin &amp; gửi yêu cầu đăng
       </h3>
-      <p style="margin: 0 0 10px; font-size: 13px; color: var(--ink-muted); line-height: 1.5;">
-        Để tránh người lạ tự ý thay đổi sổ gốc, yêu cầu của bạn sẽ được ghi vào tab <strong>Yêu cầu</strong> trên Google Sheets để quản trị viên đối chiếu và cập nhật.
+      <p style="margin: 0 0 12px; font-size: 13px; color: var(--ink-muted); line-height: 1.5;">
+        Chỉnh sửa trực tiếp nội dung bên dưới giống form đăng ký, ghi rõ <strong>lý do cần sửa</strong> rồi bấm <strong>Gửi yêu cầu đăng</strong>. Khi admin duyệt trên Sheets, hồ sơ sẽ tự động cập nhật theo bản đã sửa.
       </p>
 
-      <div class="summary-snapshot" id="requestTargetSnapshot"></div>
-
-      <form id="changeRequestForm">
+      <form id="directEditRequestForm">
         <div class="field-group">
-          <label class="field-label" for="reqContactInput">Tên chủ sở hữu &amp; Link Facebook đối chiếu <span class="req">*</span></label>
-          <input
-            type="text"
-            id="reqContactInput"
-            class="input-control"
-            placeholder="Ví dụ: Tây Quý Mi — https://facebook.com/..."
-            required
-          />
-        </div>
-
-        <div class="field-group" id="reqProposedGroup">
-          <label class="field-label" for="reqProposedInput">Nội dung đề xuất chỉnh sửa <span class="req">*</span></label>
-          <textarea
-            id="reqProposedInput"
-            class="textarea-control"
-            style="min-height: 85px;"
-            placeholder="Ghi rõ mục muốn đổi (ví dụ: Đổi Hán tự thành ..., Cập nhật link Duyên kết, Đổi Danh trạng thành Đã độc quyền...)"
-          ></textarea>
+          <label class="field-label" for="reqEditCategory">Danh loại <span class="req">*</span></label>
+          <select id="reqEditCategory" class="select-control">
+            <option value="Cá nhân">Cá nhân</option>
+            <option value="Tên đôi">Tên đôi</option>
+            <option value="Tập thể">Tập thể</option>
+          </select>
         </div>
 
         <div class="field-group">
-          <label class="field-label" for="reqReasonInput">Lý do / Ghi chú xác minh <span class="req">*</span></label>
+          <label class="field-label" for="reqEditName">Danh tự Hán Việt <span class="req">*</span></label>
+          <input type="text" id="reqEditName" class="input-control" required />
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="reqEditHanzi">Hán tự</label>
+          <input type="text" id="reqEditHanzi" class="input-control" />
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="reqEditOwner">Chủ danh <span class="req">*</span></label>
+          <input type="text" id="reqEditOwner" class="input-control" required />
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="reqEditFb">Duyên kết / Link Facebook chủ danh</label>
+          <input type="url" id="reqEditFb" class="input-control" />
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="reqEditCreated">Khai lập</label>
+          <input type="date" id="reqEditCreated" class="input-control" />
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="reqEditExclusive">Danh trạng / Trạng thái độc quyền</label>
+          <select id="reqEditExclusive" class="select-control">
+            <option value="Chưa độc quyền">Chưa độc quyền</option>
+            <option value="Đã độc quyền">Đã độc quyền</option>
+          </select>
+
+          <div class="proof-box" id="reqEditProofBox" style="display: none;">
+            <label class="field-label" style="margin-bottom: 6px;">Minh chứng độc quyền (tải ảnh hoặc dán link ảnh / link bài)</label>
+            <input type="file" id="reqEditProofFile" class="input-control" accept="image/*" style="padding: 8px; margin-bottom: 8px;" />
+            <input type="text" id="reqEditProofLink" class="input-control" placeholder="Hoặc dán link ảnh / link bài đăng minh chứng độc quyền..." />
+            <img id="reqEditProofPreview" class="proof-preview" alt="Xem trước minh chứng độc quyền" />
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="reqEditNote">Lưu ký / Ghi chú xuất xứ danh tự</label>
+          <textarea id="reqEditNote" class="textarea-control"></textarea>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="reqEditReason">Lý do cần sửa <span class="req">*</span></label>
           <textarea
-            id="reqReasonInput"
+            id="reqEditReason"
             class="textarea-control"
             style="min-height: 80px;"
-            placeholder="Nêu ngắn gọn lý do sửa hoặc xóa (ví dụ: Gõ nhầm dấu thanh, đã chuyển nhượng danh tự, trùng hồ sơ cũ...)"
+            placeholder="Nêu rõ lý do cần chỉnh sửa để admin đối chiếu khi duyệt..."
             required
           ></textarea>
         </div>
 
         <div style="display: flex; gap: 10px; justify-content: flex-end; margin-top: 14px;">
-          <button type="button" class="mini-btn" id="cancelRequestBtn" style="padding: 8px 14px;">Hủy</button>
-          <button type="submit" class="primary-btn" id="submitRequestBtn" style="width: auto; padding: 8px 18px;">Gửi yêu cầu lên Sheets</button>
+          <button type="button" class="mini-btn" id="cancelEditRequestBtn" style="padding: 8px 14px;">Hủy</button>
+          <button type="submit" class="primary-btn" id="submitEditRequestBtn" style="width: auto; padding: 8px 18px;">Gửi yêu cầu đăng</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal gửi yêu cầu xóa về Google Sheets -->
+  <div class="modal-backdrop" id="deleteRequestModal" role="dialog" aria-modal="true" aria-labelledby="deleteRequestModalTitle">
+    <div class="modal-card">
+      <h3 id="deleteRequestModalTitle" style="margin: 0 0 8px; font-family: 'Cormorant Garamond', serif; font-size: 24px; color: var(--crimson-dark);">
+        Gửi yêu cầu xóa hồ sơ danh tự
+      </h3>
+      <div class="summary-snapshot" id="deleteTargetSnapshot"></div>
+
+      <form id="deleteRequestForm">
+        <div class="field-group">
+          <label class="field-label" for="delContactInput">Tên chủ sở hữu &amp; Link Facebook đối chiếu <span class="req">*</span></label>
+          <input type="text" id="delContactInput" class="input-control" placeholder="Ví dụ: Tây Quý Mi — https://facebook.com/..." required />
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="delReasonInput">Lý do cần xóa <span class="req">*</span></label>
+          <textarea id="delReasonInput" class="textarea-control" style="min-height: 80px;" placeholder="Nêu rõ lý do đề nghị xóa hồ sơ..." required></textarea>
+        </div>
+
+        <div style="display: flex; gap: 10px; justify-content: flex-end; margin-top: 14px;">
+          <button type="button" class="mini-btn" id="cancelDeleteRequestBtn" style="padding: 8px 14px;">Hủy</button>
+          <button type="submit" class="primary-btn" id="submitDeleteRequestBtn" style="width: auto; padding: 8px 18px;">Gửi yêu cầu xóa</button>
         </div>
       </form>
     </div>
@@ -1211,7 +1294,10 @@
 
     let records = [...INITIAL_SEED_DATA];
     let currentPage = 1;
-    let activeRequestContext = null;
+    let activeEditTarget = null;
+    let activeDeleteTarget = null;
+    let regUploadedImageData = "";
+    let reqEditUploadedImageData = "";
 
     function safeStorageGet(key) {
       try {
@@ -1302,53 +1388,114 @@
       if (el) el.innerHTML = html;
     }
 
-    function openRequestModal(record, mode) {
-      activeRequestContext = { record, mode };
-      const isDelete = mode === "delete";
+    function compressImageFileToDataUrl(file, maxWidth = 800, quality = 0.72) {
+      return new Promise((resolve, reject) => {
+        if (!file || !file.type.startsWith("image/")) {
+          reject(new Error("File không phải định dạng ảnh"));
+          return;
+        }
+        const reader = new FileReader();
+        reader.onload = () => {
+          const img = new Image();
+          img.onload = () => {
+            const scale = Math.min(1, maxWidth / (img.width || maxWidth));
+            const canvas = document.createElement("canvas");
+            canvas.width = Math.max(1, Math.round(img.width * scale));
+            canvas.height = Math.max(1, Math.round(img.height * scale));
+            const ctx = canvas.getContext("2d");
+            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+            resolve(canvas.toDataURL("image/jpeg", quality));
+          };
+          img.onerror = reject;
+          img.src = reader.result;
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
 
-      document.getElementById("requestModalTitle").textContent = isDelete
-        ? "Gửi yêu cầu xóa hồ sơ danh tự"
-        : "Gửi yêu cầu chỉnh sửa hồ sơ danh tự";
-
-      document.getElementById("requestTargetSnapshot").innerHTML = `
-        <strong>Hồ sơ đối chiếu:</strong> ${escapeHtml(record.code || "NO. ---")} · <strong>${escapeHtml(record.name)}</strong> ${record.hanzi ? `(${escapeHtml(record.hanzi)})` : ""}<br/>
-        <strong>Chủ danh hiện tại:</strong> ${escapeHtml(record.owner || "Chưa rõ")} · <strong>Danh trạng:</strong> ${escapeHtml(record.exclusiveStatus || "Chưa độc quyền")}
-      `;
-
-      const proposedGroup = document.getElementById("reqProposedGroup");
-      const proposedInput = document.getElementById("reqProposedInput");
-      if (isDelete) {
-        proposedGroup.style.display = "none";
-        proposedInput.required = false;
-        proposedInput.value = "(Đề nghị xóa khỏi Tàng danh lục)";
-      } else {
-        proposedGroup.style.display = "block";
-        proposedInput.required = true;
-        proposedInput.value = "";
+    function syncExclusiveProofUI(selectEl, boxEl, linkEl, previewEl, uploadedData) {
+      const isExclusive = selectEl.value === "Đã độc quyền";
+      boxEl.style.display = isExclusive ? "block" : "none";
+      if (!isExclusive) {
+        previewEl.style.display = "none";
+        previewEl.removeAttribute("src");
+        return;
       }
-
-      document.getElementById("reqContactInput").value = "";
-      document.getElementById("reqReasonInput").value = "";
-      document.getElementById("requestModal").classList.add("open");
+      const linkVal = (linkEl.value || "").trim();
+      const srcToShow = uploadedData || (/^https?:\/\//i.test(linkVal) ? linkVal : "");
+      if (srcToShow) {
+        previewEl.src = srcToShow;
+        previewEl.style.display = "block";
+      } else {
+        previewEl.style.display = "none";
+      }
     }
 
-    function closeRequestModal() {
-      activeRequestContext = null;
-      document.getElementById("requestModal").classList.remove("open");
+    function getProofValue(linkEl, uploadedData) {
+      const linkVal = (linkEl.value || "").trim();
+      if (linkVal) return linkVal;
+      return uploadedData || "";
     }
 
-    async function handleChangeRequestSubmit(e) {
+    function openDirectEditRequestModal(record) {
+      activeEditTarget = record;
+      reqEditUploadedImageData = "";
+
+      document.getElementById("reqEditCategory").value = normalizeCategoryType(record.categoryType);
+      document.getElementById("reqEditName").value = record.name || "";
+      document.getElementById("reqEditHanzi").value = record.hanzi || "";
+      document.getElementById("reqEditOwner").value = record.owner || "";
+      document.getElementById("reqEditFb").value = record.fbLink || "";
+      document.getElementById("reqEditCreated").value = (record.createdDate || "").slice(0, 10) || getTodayIso();
+      document.getElementById("reqEditExclusive").value = record.exclusiveStatus || "Chưa độc quyền";
+      document.getElementById("reqEditProofFile").value = "";
+      document.getElementById("reqEditProofLink").value = "";
+      document.getElementById("reqEditNote").value = record.note || "";
+      document.getElementById("reqEditReason").value = "";
+
+      syncExclusiveProofUI(
+        document.getElementById("reqEditExclusive"),
+        document.getElementById("reqEditProofBox"),
+        document.getElementById("reqEditProofLink"),
+        document.getElementById("reqEditProofPreview"),
+        reqEditUploadedImageData
+      );
+
+      document.getElementById("editRequestModal").classList.add("open");
+    }
+
+    function closeDirectEditRequestModal() {
+      activeEditTarget = null;
+      reqEditUploadedImageData = "";
+      document.getElementById("editRequestModal").classList.remove("open");
+    }
+
+    async function handleDirectEditRequestSubmit(e) {
       e.preventDefault();
-      if (!activeRequestContext) return;
+      if (!activeEditTarget) return;
 
-      const { record, mode } = activeRequestContext;
-      const contact = document.getElementById("reqContactInput").value.trim();
-      const proposed = document.getElementById("reqProposedInput").value.trim();
-      const reason = document.getElementById("reqReasonInput").value.trim();
-      const submitBtn = document.getElementById("submitRequestBtn");
+      const target = activeEditTarget;
+      const updatedRecord = {
+        code: target.code || "",
+        categoryType: normalizeCategoryType(document.getElementById("reqEditCategory").value),
+        name: document.getElementById("reqEditName").value.trim(),
+        hanzi: document.getElementById("reqEditHanzi").value.trim(),
+        owner: document.getElementById("reqEditOwner").value.trim(),
+        fbLink: document.getElementById("reqEditFb").value.trim(),
+        createdDate: document.getElementById("reqEditCreated").value || target.createdDate || getTodayIso(),
+        exclusiveStatus: document.getElementById("reqEditExclusive").value,
+        exclusiveDate: document.getElementById("reqEditExclusive").value === "Đã độc quyền"
+          ? (target.exclusiveDate || getTodayIso())
+          : "",
+        note: document.getElementById("reqEditNote").value.trim(),
+        proof: document.getElementById("reqEditExclusive").value === "Đã độc quyền"
+          ? getProofValue(document.getElementById("reqEditProofLink"), reqEditUploadedImageData)
+          : ""
+      };
+      const reason = document.getElementById("reqEditReason").value.trim();
 
-      if (!contact || !reason) return;
-      if (mode === "edit" && !proposed) return;
+      if (!updatedRecord.name || !updatedRecord.owner || !reason) return;
 
       const scriptUrl = getScriptUrl();
       if (!scriptUrl) {
@@ -1356,8 +1503,9 @@
         return;
       }
 
-      submitBtn.disabled = true;
-      submitBtn.textContent = "Đang gửi yêu cầu...";
+      const btn = document.getElementById("submitEditRequestBtn");
+      btn.disabled = true;
+      btn.textContent = "Đang gửi yêu cầu đăng...";
 
       try {
         await fetch(scriptUrl, {
@@ -1367,29 +1515,94 @@
           body: JSON.stringify({
             action: "request_change",
             request: {
-              requestType: mode === "delete" ? "Yêu cầu xóa" : "Yêu cầu sửa",
-              code: record.code || "",
-              targetName: record.name || "",
-              targetOwner: record.owner || "",
-              requesterContact: contact,
-              proposedChanges: mode === "delete" ? "Đề nghị xóa hồ sơ" : proposed,
-              reason
+              requestType: "Yêu cầu sửa",
+              code: target.code || "",
+              targetName: target.name || "",
+              targetOwner: target.owner || "",
+              reason,
+              proof: updatedRecord.proof,
+              updatedRecordJson: JSON.stringify(updatedRecord)
             }
           })
         });
 
-        const targetName = record.name;
-        const labelType = mode === "delete" ? "xóa" : "chỉnh sửa";
-        closeRequestModal();
-
+        const currentName = target.name;
+        closeDirectEditRequestModal();
         showCatalogNotice(`<div class="level-group" style="border-color: var(--jade); background: var(--jade-bg); color: var(--jade); margin-bottom: 0;">
-          ✓ Đã gửi yêu cầu ${labelType} hồ sơ "<strong>${escapeHtml(targetName)}</strong>" vào tab <strong>Yêu cầu</strong> trên Google Sheets. Quản trị viên sẽ kiểm tra và cập nhật sớm!
+          ✓ Đã gửi yêu cầu sửa hồ sơ "<strong>${escapeHtml(currentName)}</strong>" (đề xuất thành "<strong>${escapeHtml(updatedRecord.name)}</strong>") sang tab <strong>Yêu cầu</strong> trên Google Sheets. Khi admin duyệt, thông tin sẽ tự động được cập nhật.
         </div>`);
       } catch (err) {
-        alert("Gửi yêu cầu chưa thành công, bạn vui lòng thử lại sau ít phút hoặc nhắn trực tiếp cho page.");
+        alert("Gửi yêu cầu chưa thành công, bạn vui lòng thử lại.");
       } finally {
-        submitBtn.disabled = false;
-        submitBtn.textContent = "Gửi yêu cầu lên Sheets";
+        btn.disabled = false;
+        btn.textContent = "Gửi yêu cầu đăng";
+      }
+    }
+
+    function openDeleteRequestModal(record) {
+      activeDeleteTarget = record;
+      document.getElementById("deleteTargetSnapshot").innerHTML = `
+        <strong>Hồ sơ cần xóa:</strong> ${escapeHtml(record.code || "NO. ---")} · <strong>${escapeHtml(record.name)}</strong> ${record.hanzi ? `(${escapeHtml(record.hanzi)})` : ""}<br/>
+        <strong>Chủ danh hiện tại:</strong> ${escapeHtml(record.owner || "Chưa rõ")}
+      `;
+      document.getElementById("delContactInput").value = "";
+      document.getElementById("delReasonInput").value = "";
+      document.getElementById("deleteRequestModal").classList.add("open");
+    }
+
+    function closeDeleteRequestModal() {
+      activeDeleteTarget = null;
+      document.getElementById("deleteRequestModal").classList.remove("open");
+    }
+
+    async function handleDeleteRequestSubmit(e) {
+      e.preventDefault();
+      if (!activeDeleteTarget) return;
+
+      const record = activeDeleteTarget;
+      const contact = document.getElementById("delContactInput").value.trim();
+      const reason = document.getElementById("delReasonInput").value.trim();
+      if (!contact || !reason) return;
+
+      const scriptUrl = getScriptUrl();
+      if (!scriptUrl) {
+        alert("Chưa cấu hình URL Google Apps Script để gửi yêu cầu.");
+        return;
+      }
+
+      const btn = document.getElementById("submitDeleteRequestBtn");
+      btn.disabled = true;
+      btn.textContent = "Đang gửi...";
+
+      try {
+        await fetch(scriptUrl, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({
+            action: "request_change",
+            request: {
+              requestType: "Yêu cầu xóa",
+              code: record.code || "",
+              targetName: record.name || "",
+              targetOwner: record.owner || "",
+              reason: `[Liên hệ: ${contact}] ${reason}`,
+              proof: "",
+              updatedRecordJson: ""
+            }
+          })
+        });
+
+        const delName = record.name;
+        closeDeleteRequestModal();
+        showCatalogNotice(`<div class="level-group" style="border-color: var(--jade); background: var(--jade-bg); color: var(--jade); margin-bottom: 0;">
+          ✓ Đã gửi yêu cầu xóa hồ sơ "<strong>${escapeHtml(delName)}</strong>" vào tab <strong>Yêu cầu</strong> trên Google Sheets để admin kiểm duyệt.
+        </div>`);
+      } catch (err) {
+        alert("Gửi yêu cầu chưa thành công, bạn vui lòng thử lại.");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Gửi yêu cầu xóa";
       }
     }
 
@@ -1873,6 +2086,9 @@
       const fbLink = document.getElementById("regFb").value.trim();
       const khaiLapInput = document.getElementById("regCreatedDate").value;
       const exclusiveStatus = document.getElementById("regExclusive").value;
+      const proofVal = exclusiveStatus === "Đã độc quyền"
+        ? getProofValue(document.getElementById("regProofLink"), regUploadedImageData)
+        : "";
       const note = document.getElementById("regNote").value.trim();
       const feedbackEl = document.getElementById("registerFeedback");
       const btn = document.getElementById("submitRegBtn");
@@ -1909,6 +2125,11 @@
       entries.forEach((ent) => {
         idxCounter++;
         const groupSuffix = linked && fullGroupMembers.length > 1 ? ` (${groupPrefix}: ${fullGroupMembers.join(", ")})` : "";
+        const combinedNoteBase = note ? `${note}${groupSuffix}` : groupSuffix.trim();
+        const combinedNote = proofVal
+          ? `${combinedNoteBase}${combinedNoteBase ? "\n" : ""}Minh chứng độc quyền: ${proofVal}`
+          : combinedNoteBase;
+
         batchToAdd.push({
           code: `NO. ${String(idxCounter).padStart(3, "0")}`,
           name: ent.name,
@@ -1921,7 +2142,8 @@
           createdDate: khaiLapDate,
           exclusiveStatus,
           exclusiveDate,
-          note: note ? `${note}${groupSuffix}` : groupSuffix.trim()
+          proof: proofVal,
+          note: combinedNote
         });
       });
 
@@ -1957,9 +2179,17 @@
 
       btn.disabled = false;
       btn.textContent = "📜 Lập hồ sơ lưu danh";
+      regUploadedImageData = "";
       document.getElementById("registerForm").reset();
       setDefaultCreatedDateInput();
       setupCategoryFormMode();
+      syncExclusiveProofUI(
+        document.getElementById("regExclusive"),
+        document.getElementById("regProofBox"),
+        document.getElementById("regProofLink"),
+        document.getElementById("regProofPreview"),
+        ""
+      );
       document.getElementById("liveConflictBox").innerHTML = "";
       document.getElementById("liveConflictBoxSingle").innerHTML = "";
     }
@@ -2125,14 +2355,14 @@
               ${escapeHtml(item.exclusiveStatus || "Chưa độc quyền")}
             </span>
             <div class="item-actions">
-              <button type="button" class="action-btn req-edit-btn" title="Gửi yêu cầu sửa">✎ Yêu cầu sửa</button>
+              <button type="button" class="action-btn req-edit-btn" title="Sửa trực tiếp và gửi yêu cầu">✎ Yêu cầu sửa</button>
               <button type="button" class="action-btn req-delete-btn delete-btn" title="Gửi yêu cầu xóa">🗑 Yêu cầu xóa</button>
             </div>
           </div>
         `;
 
-        article.querySelector(".req-edit-btn").addEventListener("click", () => openRequestModal(item, "edit"));
-        article.querySelector(".req-delete-btn").addEventListener("click", () => openRequestModal(item, "delete"));
+        article.querySelector(".req-edit-btn").addEventListener("click", () => openDirectEditRequestModal(item));
+        article.querySelector(".req-delete-btn").addEventListener("click", () => openDeleteRequestModal(item));
         listEl.appendChild(article);
       });
 
@@ -2215,7 +2445,7 @@
 
     function escapeAttr(url) {
       const trimmed = String(url || "").trim();
-      if (/^https?:\/\//i.test(trimmed)) return trimmed;
+      if (/^(https?:\/\/|data:image\/)/i.test(trimmed)) return trimmed;
       return "#";
     }
 
@@ -2243,6 +2473,60 @@
         const nextIndex = container.querySelectorAll(".member-pair-card").length + 1;
         container.appendChild(createPairCardElement(nextIndex, true));
         reindexMultiPairs();
+      });
+
+      const regExclusiveSel = document.getElementById("regExclusive");
+      const regProofBox = document.getElementById("regProofBox");
+      const regProofFile = document.getElementById("regProofFile");
+      const regProofLink = document.getElementById("regProofLink");
+      const regProofPreview = document.getElementById("regProofPreview");
+
+      regExclusiveSel.addEventListener("change", () => {
+        syncExclusiveProofUI(regExclusiveSel, regProofBox, regProofLink, regProofPreview, regUploadedImageData);
+      });
+      regProofLink.addEventListener("input", () => {
+        syncExclusiveProofUI(regExclusiveSel, regProofBox, regProofLink, regProofPreview, regUploadedImageData);
+      });
+      regProofFile.addEventListener("change", async (ev) => {
+        const file = ev.target.files?.[0];
+        if (!file) {
+          regUploadedImageData = "";
+          syncExclusiveProofUI(regExclusiveSel, regProofBox, regProofLink, regProofPreview, "");
+          return;
+        }
+        try {
+          regUploadedImageData = await compressImageFileToDataUrl(file);
+          syncExclusiveProofUI(regExclusiveSel, regProofBox, regProofLink, regProofPreview, regUploadedImageData);
+        } catch (err) {
+          alert("Không đọc được file ảnh này.");
+        }
+      });
+
+      const reqEditExclusiveSel = document.getElementById("reqEditExclusive");
+      const reqEditProofBox = document.getElementById("reqEditProofBox");
+      const reqEditProofFile = document.getElementById("reqEditProofFile");
+      const reqEditProofLink = document.getElementById("reqEditProofLink");
+      const reqEditProofPreview = document.getElementById("reqEditProofPreview");
+
+      reqEditExclusiveSel.addEventListener("change", () => {
+        syncExclusiveProofUI(reqEditExclusiveSel, reqEditProofBox, reqEditProofLink, reqEditProofPreview, reqEditUploadedImageData);
+      });
+      reqEditProofLink.addEventListener("input", () => {
+        syncExclusiveProofUI(reqEditExclusiveSel, reqEditProofBox, reqEditProofLink, reqEditProofPreview, reqEditUploadedImageData);
+      });
+      reqEditProofFile.addEventListener("change", async (ev) => {
+        const file = ev.target.files?.[0];
+        if (!file) {
+          reqEditUploadedImageData = "";
+          syncExclusiveProofUI(reqEditExclusiveSel, reqEditProofBox, reqEditProofLink, reqEditProofPreview, "");
+          return;
+        }
+        try {
+          reqEditUploadedImageData = await compressImageFileToDataUrl(file);
+          syncExclusiveProofUI(reqEditExclusiveSel, reqEditProofBox, reqEditProofLink, reqEditProofPreview, reqEditUploadedImageData);
+        } catch (err) {
+          alert("Không đọc được file ảnh này.");
+        }
       });
 
       const toggleLineBtn = document.getElementById("toggleLineSpacingBtn");
@@ -2306,8 +2590,11 @@
         syncFromGoogleSheets(true);
       });
 
-      document.getElementById("cancelRequestBtn").addEventListener("click", closeRequestModal);
-      document.getElementById("changeRequestForm").addEventListener("submit", handleChangeRequestSubmit);
+      document.getElementById("cancelEditRequestBtn").addEventListener("click", closeDirectEditRequestModal);
+      document.getElementById("directEditRequestForm").addEventListener("submit", handleDirectEditRequestSubmit);
+
+      document.getElementById("cancelDeleteRequestBtn").addEventListener("click", closeDeleteRequestModal);
+      document.getElementById("deleteRequestForm").addEventListener("submit", handleDeleteRequestSubmit);
 
       document.getElementById("exportJsonBtn").addEventListener("click", () => {
         const blob = new Blob([JSON.stringify(records, null, 2)], { type: "application/json;charset=utf-8" });
