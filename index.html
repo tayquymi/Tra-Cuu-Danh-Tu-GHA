@@ -992,8 +992,8 @@
         </div>
 
         <div class="field-group">
-          <label class="field-label" for="regFb">Duyên kết / Link Facebook chủ danh</label>
-          <input type="url" id="regFb" class="input-control" placeholder="https://facebook.com/..." />
+          <label class="field-label" for="regFb">Duyên kết / Link Facebook chủ danh <span class="req">*</span></label>
+          <input type="url" id="regFb" class="input-control" placeholder="https://facebook.com/..." required />
         </div>
 
         <div class="field-group">
@@ -1136,8 +1136,8 @@
         </div>
 
         <div class="field-group">
-          <label class="field-label" for="reqEditFb">Duyên kết / Link Facebook chủ danh</label>
-          <input type="url" id="reqEditFb" class="input-control" />
+          <label class="field-label" for="reqEditFb">Duyên kết / Link Facebook chủ danh <span class="req">*</span></label>
+          <input type="url" id="reqEditFb" class="input-control" required />
         </div>
 
         <div class="field-group">
@@ -1495,7 +1495,7 @@
       };
       const reason = document.getElementById("reqEditReason").value.trim();
 
-      if (!updatedRecord.name || !updatedRecord.owner || !reason) return;
+      if (!updatedRecord.name || !updatedRecord.owner || !updatedRecord.fbLink || !reason) return;
 
       const scriptUrl = getScriptUrl();
       if (!scriptUrl) {
@@ -2093,7 +2093,7 @@
       const feedbackEl = document.getElementById("registerFeedback");
       const btn = document.getElementById("submitRegBtn");
 
-      if (!owner) return;
+      if (!owner || !fbLink) return;
 
       let entries = [];
       if (categoryType === "Cá nhân") {
