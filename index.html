@@ -658,25 +658,57 @@
       text-decoration: underline;
     }
 
-    .load-more-wrap {
-      margin-top: 14px;
-      text-align: center;
+    .pagination-wrap {
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px dashed var(--paper-border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 6px;
     }
 
-    .load-more-btn {
+    .page-nav-btn,
+    .page-num-btn {
       background: var(--paper-warm);
-      border: 1.5px solid var(--crimson);
-      color: var(--crimson-dark);
-      font-weight: 700;
-      font-size: 13.5px;
-      padding: 10px 20px;
-      border-radius: 10px;
+      border: 1px solid var(--paper-border);
+      color: var(--ink-main);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 6px 10px;
+      border-radius: 8px;
       cursor: pointer;
+      transition: all 0.15s ease;
     }
 
-    .load-more-btn:hover {
+    .page-nav-btn:hover:not(:disabled),
+    .page-num-btn:hover:not(:disabled) {
+      border-color: var(--crimson);
+      color: var(--crimson);
+      background: #fffdf9;
+    }
+
+    .page-num-btn.active {
       background: var(--crimson);
-      color: #fff;
+      color: #fff8eb;
+      border-color: var(--crimson);
+      font-weight: 700;
+    }
+
+    .page-nav-btn:disabled,
+    .page-num-btn:disabled {
+      opacity: 0.42;
+      cursor: not-allowed;
+    }
+
+    .page-ellipsis {
+      padding: 0 4px;
+      color: var(--ink-muted);
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      user-select: none;
     }
 
     .tools-box {
@@ -775,7 +807,7 @@
       <p class="hero-sub">Tàng danh lưu tự · Tra cứu hữu danh · Minh định chủ danh</p>
       <div class="crimson-rule"></div>
       <p class="hero-desc">
-        Nơi lưu danh tự, ghi nhận chủ danh và tra cứu những danh xưng đã được đăng ký — hỗ trợ đối chiếu trùng lặp 5 mức độ và lưu đệm mượt mà trên trình duyệt.
+        Nơi lưu danh tự, ghi nhận chủ danh và tra cứu những danh xưng đã được đăng ký — hỗ trợ đối chiếu trùng lặp 4 mức độ và lưu đệm mượt mà trên trình duyệt.
       </p>
     </header>
 
@@ -815,7 +847,7 @@
       <div class="section-head">
         <span class="section-hanzi">寻 名 ·</span>
         <h2 class="section-title">Tìm kiếm danh tự &amp; chủ danh</h2>
-        <p class="section-sub">Nhập danh tự Hán Việt, tên thuộc tên đôi / bộ tập thể hoặc tên chủ danh để đối chiếu trùng lặp theo 5 mức độ quy chuẩn.</p>
+        <p class="section-sub">Nhập danh tự Hán Việt, tên thuộc tên đôi / bộ tập thể hoặc tên chủ danh để đối chiếu trùng lặp theo 4 mức độ quy chuẩn.</p>
       </div>
 
       <div class="field-group">
@@ -833,12 +865,11 @@
       <div id="searchResults" class="result-section"></div>
 
       <div class="rules-box">
-        <h3 class="rules-title">Quy chuẩn phân loại trùng lặp (5 mức độ)</h3>
+        <h3 class="rules-title">Quy chuẩn phân loại trùng lặp (4 mức độ)</h3>
         <div class="rule-item"><span class="rule-badge">Mức 1</span><span><strong>Trùng hoàn toàn:</strong> Cùng toàn bộ thành tố và thứ tự sắp xếp (2/2, 3/3, 4/4).</span></div>
         <div class="rule-item"><span class="rule-badge">Mức 2</span><span><strong>Đảo vị trí:</strong> Trùng trọn vẹn các thành tố nhưng đảo thứ tự (ví dụ: <em>Hoài Ngọc Mai</em> ↔ <em>Miễn Mai Hoài</em>).</span></div>
         <div class="rule-item"><span class="rule-badge">Mức 3</span><span><strong>Trùng một phần lớn:</strong> Trùng 2/3 hoặc 3/4 thành tố.</span></div>
         <div class="rule-item"><span class="rule-badge">Mức 4</span><span><strong>Trùng cụm 2/2 trong tên dài hơn:</strong> Chứa trọn cụm 2 thành tố của một danh tự khác.</span></div>
-        <div class="rule-item"><span class="rule-badge">Mức 5</span><span><strong>Luyến láy / Tương cận âm vận:</strong> Luyến vần, luyến thanh điệu hoặc đồng âm khác chữ / đọc gần giống.</span></div>
       </div>
     </section>
 
@@ -859,7 +890,6 @@
           </select>
         </div>
 
-        <!-- Khối dành cho Tên đôi / Tập thể (4 ô mặc định + nút + thêm mới khi chọn Tập thể) -->
         <div class="group-box" id="multiNameBox" style="display: none;">
           <div class="field-hint" id="multiNameHint" style="margin-top: 0; margin-bottom: 10px; font-weight: 600; color: var(--crimson-dark);"></div>
           <div id="multiNamePairsContainer"></div>
@@ -867,7 +897,6 @@
           <div id="liveConflictBox" style="margin-top: 8px;"></div>
         </div>
 
-        <!-- Khối dành cho Cá nhân -->
         <div id="singleNameBox">
           <div class="field-group">
             <label class="field-label" for="regName">Danh tự Hán Việt <span class="req">*</span></label>
@@ -921,10 +950,10 @@
     </section>
 
     <section class="panel" id="panel-catalog">
-      <div class="section-head">
+      <div class="section-head" id="catalogSectionHead">
         <span class="section-hanzi">名 籍 ·</span>
         <h2 class="section-title">Tàng danh lục</h2>
-        <p class="section-sub">Danh sách danh tự đã ghi nhận — hiển thị 30 mục mỗi đợt để giữ trình duyệt luôn mượt mà.</p>
+        <p class="section-sub">Danh sách danh tự đã ghi nhận — hiển thị 30 danh tự mỗi trang để giữ trình duyệt luôn mượt mà.</p>
       </div>
 
       <div class="filter-row">
@@ -945,9 +974,7 @@
       <div id="catalogCounterText" style="font-size: 13px; color: var(--ink-muted); margin-bottom: 10px;"></div>
       <div id="catalogList"></div>
 
-      <div class="load-more-wrap" id="loadMoreWrap" style="display: none;">
-        <button type="button" class="load-more-btn" id="loadMoreBtn">Xem thêm 30 danh tự</button>
-      </div>
+      <nav class="pagination-wrap" id="paginationWrap" aria-label="Phân trang tàng danh lục" style="display: none;"></nav>
 
       <div class="tools-box">
         <button type="button" class="mini-btn" id="exportJsonBtn">⬇ Xuất JSON</button>
@@ -1071,7 +1098,7 @@
     ];
 
     let records = [...INITIAL_SEED_DATA];
-    let visibleCount = PAGE_SIZE;
+    let currentPage = 1;
 
     function safeStorageGet(key) {
       try {
@@ -1165,48 +1192,6 @@
         .filter(Boolean);
     }
 
-    function extractRhymeBase(syllable) {
-      const clean = stripDiacritics(syllable).replace(/[^a-z]/g, "");
-      if (!clean) return "";
-      const multiConsonants = ["ngh", "ng", "nh", "ch", "gh", "kh", "ph", "th", "tr", "qu", "gi"];
-      for (const c of multiConsonants) {
-        if (clean.startsWith(c)) {
-          return clean.slice(c.length);
-        }
-      }
-      if (/^[bcdfghjklmnpqrstvwxz]/.test(clean)) {
-        return clean.slice(1);
-      }
-      return clean;
-    }
-
-    function isSyllableEcho(a, b) {
-      const rawA = (a || "").toLowerCase().trim();
-      const rawB = (b || "").toLowerCase().trim();
-      if (!rawA || !rawB) return false;
-
-      const noToneA = stripDiacritics(rawA);
-      const noToneB = stripDiacritics(rawB);
-
-      if (noToneA === noToneB && rawA !== rawB) {
-        return "Luyến thanh điệu / Đồng âm khác thanh";
-      }
-
-      const rhymeA = extractRhymeBase(rawA);
-      const rhymeB = extractRhymeBase(rawB);
-      if (rhymeA && rhymeB && rhymeA === rhymeB && rawA !== rawB) {
-        return "Luyến vần";
-      }
-
-      if (noToneA.length >= 2 && noToneB.length >= 2) {
-        if (noToneA[0] === noToneB[0] && (noToneA.slice(-2) === noToneB.slice(-2))) {
-          return "Luyến láy tương cận";
-        }
-      }
-
-      return null;
-    }
-
     function evaluateMatch(queryName, queryHanzi, record) {
       const qTokens = tokenizeSyllables(queryName);
       const rTokens = tokenizeSyllables(record.name);
@@ -1281,24 +1266,6 @@
         };
       }
 
-      const echoNotes = [];
-      for (const qt of qTokens) {
-        for (const rt of rTokens) {
-          const reason = isSyllableEcho(qt, rt);
-          if (reason) {
-            echoNotes.push(`${qt} ↔ ${rt} (${reason})`);
-          }
-        }
-      }
-
-      if (echoNotes.length > 0) {
-        return {
-          level: 5,
-          label: "Mức 5 · Luyến láy / Tương cận âm vận",
-          detail: echoNotes.slice(0, 3).join("; ")
-        };
-      }
-
       return null;
     }
 
@@ -1346,7 +1313,7 @@
         );
       });
 
-      const grouped = { 1: [], 2: [], 3: [], 4: [], 5: [] };
+      const grouped = { 1: [], 2: [], 3: [], 4: [] };
       const relatedGroupMap = new Map();
 
       records.forEach((rec) => {
@@ -1453,12 +1420,11 @@
         1: { title: "Mức 1 — Trùng hoàn toàn", pillClass: "pill-alert" },
         2: { title: "Mức 2 — Đảo vị trí thành tố", pillClass: "pill-alert" },
         3: { title: "Mức 3 — Trùng một phần lớn (2/3, 3/4)", pillClass: "pill-warn" },
-        4: { title: "Mức 4 — Trùng 2/2 trong tên dài hơn", pillClass: "pill-warn" },
-        5: { title: "Mức 5 — Luyến láy / Tương cận âm vận", pillClass: "pill-ok" }
+        4: { title: "Mức 4 — Trùng 2/2 trong tên dài hơn", pillClass: "pill-warn" }
       };
 
       let totalNameMatches = 0;
-      [1, 2, 3, 4, 5].forEach((lvl) => {
+      [1, 2, 3, 4].forEach((lvl) => {
         const arr = grouped[lvl];
         totalNameMatches += arr.length;
         if (arr.length === 0) return;
@@ -1490,11 +1456,11 @@
       if (totalNameMatches === 0 && ownerMatches.length === 0 && relatedGroupMap.size === 0) {
         html = `<div class="level-group">
           <div class="level-header">
-            <span>Không phát hiện trùng lặp ở Mức 1 – Mức 5</span>
+            <span>Không phát hiện trùng lặp ở Mức 1 – Mức 4</span>
             <span class="pill pill-ok">Khả dụng</span>
           </div>
           <p style="margin: 0; font-size: 13.5px; color: var(--ink-muted);">
-            Danh tự "<strong>${escapeHtml(q)}</strong>" chưa có trùng lặp mức 1–5 trong kho hiện tại. Bạn có thể chuyển sang tab <strong>Đăng ký danh tự</strong> để lập hồ sơ.
+            Danh tự "<strong>${escapeHtml(q)}</strong>" chưa có trùng lặp mức 1–4 trong kho hiện tại. Bạn có thể chuyển sang tab <strong>Đăng ký danh tự</strong> để lập hồ sơ.
           </p>
         </div>`;
       }
@@ -1756,7 +1722,7 @@
       records = [...batchToAdd.reverse(), ...records];
       saveToCache(records);
       refreshStats();
-      visibleCount = Math.max(visibleCount, PAGE_SIZE);
+      currentPage = 1;
       renderCatalog();
 
       const summaryNames = entries.map((x) => x.name).join(", ");
@@ -1810,21 +1776,117 @@
       });
     }
 
+    function goToCatalogPage(pageNum, totalPages, shouldScroll = false) {
+      const clamped = Math.max(1, Math.min(totalPages || 1, pageNum));
+      if (clamped === currentPage) return;
+      currentPage = clamped;
+      renderCatalog();
+      if (shouldScroll) {
+        const headEl = document.getElementById("catalogSectionHead");
+        if (headEl) headEl.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    }
+
+    function renderPagination(totalPages) {
+      const wrap = document.getElementById("paginationWrap");
+      if (totalPages <= 1) {
+        wrap.style.display = "none";
+        wrap.innerHTML = "";
+        return;
+      }
+
+      wrap.style.display = "flex";
+      wrap.innerHTML = "";
+
+      const prevBtn = document.createElement("button");
+      prevBtn.type = "button";
+      prevBtn.className = "page-nav-btn";
+      prevBtn.textContent = "trang trước";
+      prevBtn.disabled = currentPage <= 1;
+      prevBtn.addEventListener("click", () => goToCatalogPage(currentPage - 1, totalPages, true));
+      wrap.appendChild(prevBtn);
+
+      const firstBtn = document.createElement("button");
+      firstBtn.type = "button";
+      firstBtn.className = "page-nav-btn";
+      firstBtn.textContent = "<trang đầu>";
+      firstBtn.disabled = currentPage <= 1;
+      firstBtn.addEventListener("click", () => goToCatalogPage(1, totalPages, true));
+      wrap.appendChild(firstBtn);
+
+      const pageItems = [];
+      if (totalPages <= 7) {
+        for (let p = 1; p <= totalPages; p++) pageItems.push(p);
+      } else {
+        const windowStart = Math.max(1, Math.min(currentPage - 1, totalPages - 3));
+        const windowEnd = Math.min(totalPages - 1, windowStart + 2);
+        for (let p = windowStart; p <= windowEnd; p++) {
+          pageItems.push(p);
+        }
+        if (windowEnd < totalPages - 1) {
+          pageItems.push("...");
+        }
+        pageItems.push(totalPages);
+      }
+
+      pageItems.forEach((item) => {
+        if (item === "...") {
+          const dots = document.createElement("span");
+          dots.className = "page-ellipsis";
+          dots.textContent = "....";
+          wrap.appendChild(dots);
+        } else {
+          const numBtn = document.createElement("button");
+          numBtn.type = "button";
+          numBtn.className = "page-num-btn" + (item === currentPage ? " active" : "");
+          numBtn.textContent = `[${item}]`;
+          numBtn.setAttribute("aria-label", `Trang ${item}`);
+          if (item === currentPage) {
+            numBtn.setAttribute("aria-current", "page");
+          }
+          numBtn.addEventListener("click", () => goToCatalogPage(item, totalPages, true));
+          wrap.appendChild(numBtn);
+        }
+      });
+
+      const lastBtn = document.createElement("button");
+      lastBtn.type = "button";
+      lastBtn.className = "page-nav-btn";
+      lastBtn.textContent = "<trang cuối>";
+      lastBtn.disabled = currentPage >= totalPages;
+      lastBtn.addEventListener("click", () => goToCatalogPage(totalPages, totalPages, true));
+      wrap.appendChild(lastBtn);
+
+      const nextBtn = document.createElement("button");
+      nextBtn.type = "button";
+      nextBtn.className = "page-nav-btn";
+      nextBtn.textContent = "tiếp theo";
+      nextBtn.disabled = currentPage >= totalPages;
+      nextBtn.addEventListener("click", () => goToCatalogPage(currentPage + 1, totalPages, true));
+      wrap.appendChild(nextBtn);
+    }
+
     function renderCatalog() {
       const filtered = getFilteredCatalog();
       const listEl = document.getElementById("catalogList");
       const counterEl = document.getElementById("catalogCounterText");
-      const loadMoreWrap = document.getElementById("loadMoreWrap");
-      const loadMoreBtn = document.getElementById("loadMoreBtn");
 
-      const slice = filtered.slice(0, visibleCount);
-      counterEl.textContent = `Đang hiện ${slice.length.toLocaleString("vi-VN")} / ${filtered.length.toLocaleString("vi-VN")} danh tự (Tổng kho: ${records.length.toLocaleString("vi-VN")})`;
+      const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
+      if (currentPage > totalPages) currentPage = totalPages;
 
-      if (slice.length === 0) {
+      const startIdx = (currentPage - 1) * PAGE_SIZE;
+      const slice = filtered.slice(startIdx, startIdx + PAGE_SIZE);
+
+      if (filtered.length === 0) {
+        counterEl.textContent = `Hiện 0 / 0 danh tự (Tổng kho: ${records.length.toLocaleString("vi-VN")})`;
         listEl.innerHTML = `<div class="level-group"><p style="margin: 0; color: var(--ink-muted);">Không tìm thấy danh tự nào phù hợp bộ lọc hiện tại.</p></div>`;
-        loadMoreWrap.style.display = "none";
+        renderPagination(1);
         return;
       }
+
+      const showFrom = startIdx + 1;
+      const showTo = startIdx + slice.length;
+      counterEl.textContent = `Trang ${currentPage}/${totalPages} · Hiện ${showFrom}–${showTo} / ${filtered.length.toLocaleString("vi-VN")} danh tự (Tổng kho: ${records.length.toLocaleString("vi-VN")})`;
 
       listEl.innerHTML = slice
         .map((item) => {
@@ -1857,14 +1919,7 @@
         })
         .join("");
 
-      const remaining = filtered.length - slice.length;
-      if (remaining > 0) {
-        const nextBatch = Math.min(PAGE_SIZE, remaining);
-        loadMoreBtn.textContent = `Xem thêm ${nextBatch} danh tự (còn ${remaining.toLocaleString("vi-VN")})`;
-        loadMoreWrap.style.display = "block";
-      } else {
-        loadMoreWrap.style.display = "none";
-      }
+      renderPagination(totalPages);
     }
 
     async function syncFromGoogleSheets(showAlertIfFail = false) {
@@ -1997,21 +2052,16 @@
       const catFilterSelect = document.getElementById("catalogCategoryFilter");
       const statusFilter = document.getElementById("catalogStatusFilter");
       const debouncedFilter = debounce(() => {
-        visibleCount = PAGE_SIZE;
+        currentPage = 1;
         renderCatalog();
       }, DEBOUNCE_MS);
       filterInput.addEventListener("input", debouncedFilter);
       catFilterSelect.addEventListener("change", () => {
-        visibleCount = PAGE_SIZE;
+        currentPage = 1;
         renderCatalog();
       });
       statusFilter.addEventListener("change", () => {
-        visibleCount = PAGE_SIZE;
-        renderCatalog();
-      });
-
-      document.getElementById("loadMoreBtn").addEventListener("click", () => {
-        visibleCount += PAGE_SIZE;
+        currentPage = 1;
         renderCatalog();
       });
 
@@ -2020,7 +2070,7 @@
         safeStorageRemove(STORAGE_KEY_RECORDS);
         safeStorageRemove(STORAGE_KEY_META);
         records = [...INITIAL_SEED_DATA];
-        visibleCount = PAGE_SIZE;
+        currentPage = 1;
         refreshStats();
         renderCatalog();
         updateSyncBar("Đã xóa Cache — khôi phục danh sách khởi tạo.");
@@ -2070,7 +2120,7 @@
             if (Array.isArray(imported)) {
               records = imported;
               saveToCache(records);
-              visibleCount = PAGE_SIZE;
+              currentPage = 1;
               refreshStats();
               renderCatalog();
               alert(`Đã nhập ${imported.length} danh tự vào cache.`);
