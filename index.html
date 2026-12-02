@@ -433,16 +433,6 @@
       margin-top: 8px;
     }
 
-    .proof-preview {
-      margin-top: 8px;
-      max-width: 240px;
-      max-height: 150px;
-      border-radius: 8px;
-      border: 1px solid var(--paper-border);
-      display: none;
-      object-fit: cover;
-    }
-
     .note-display {
       white-space: pre-line;
       line-height: 1.75;
@@ -1010,10 +1000,8 @@
           </select>
 
           <div class="proof-box" id="regProofBox" style="display: none;">
-            <label class="field-label" style="margin-bottom: 6px;">Minh chứng độc quyền (ưu tiên dán link ảnh / link bài; ảnh tải lên sẽ tự nén gọn)</label>
-            <input type="file" id="regProofFile" class="input-control" accept="image/*" style="padding: 8px; margin-bottom: 8px;" />
-            <input type="text" id="regProofLink" class="input-control" placeholder="Hoặc dán link ảnh / link bài đăng minh chứng độc quyền..." />
-            <img id="regProofPreview" class="proof-preview" alt="Xem trước minh chứng độc quyền" />
+            <label class="field-label" for="regProofLink" style="margin-bottom: 6px;">Link minh chứng độc quyền (dán link ảnh hoặc link bài đăng)</label>
+            <input type="url" id="regProofLink" class="input-control" placeholder="https://..." />
           </div>
         </div>
 
@@ -1100,7 +1088,7 @@
     </div>
   </div>
 
-  <!-- Modal yêu cầu sửa trực tiếp giống form đăng ký + lý do + minh chứng -->
+  <!-- Modal yêu cầu sửa trực tiếp giống form đăng ký + lý do + link minh chứng -->
   <div class="modal-backdrop" id="editRequestModal" role="dialog" aria-modal="true" aria-labelledby="editRequestModalTitle">
     <div class="modal-card">
       <h3 id="editRequestModalTitle" style="margin: 0 0 6px; font-family: 'Cormorant Garamond', serif; font-size: 24px; color: var(--crimson-dark);">
@@ -1153,10 +1141,8 @@
           </select>
 
           <div class="proof-box" id="reqEditProofBox" style="display: none;">
-            <label class="field-label" style="margin-bottom: 6px;">Minh chứng độc quyền (ưu tiên dán link ảnh / link bài; ảnh tải lên sẽ tự nén gọn)</label>
-            <input type="file" id="reqEditProofFile" class="input-control" accept="image/*" style="padding: 8px; margin-bottom: 8px;" />
-            <input type="text" id="reqEditProofLink" class="input-control" placeholder="Hoặc dán link ảnh / link bài đăng minh chứng độc quyền..." />
-            <img id="reqEditProofPreview" class="proof-preview" alt="Xem trước minh chứng độc quyền" />
+            <label class="field-label" for="reqEditProofLink" style="margin-bottom: 6px;">Link minh chứng độc quyền (dán link ảnh hoặc link bài đăng)</label>
+            <input type="url" id="reqEditProofLink" class="input-control" placeholder="https://..." />
           </div>
         </div>
 
@@ -1296,8 +1282,6 @@
     let currentPage = 1;
     let activeEditTarget = null;
     let activeDeleteTarget = null;
-    let regUploadedImageData = "";
-    let reqEditUploadedImageData = "";
 
     function safeStorageGet(key) {
       try {
@@ -1388,59 +1372,12 @@
       if (el) el.innerHTML = html;
     }
 
-    function compressImageFileToDataUrl(file, maxWidth = 480, quality = 0.45) {
-      return new Promise((resolve, reject) => {
-        if (!file || !file.type.startsWith("image/")) {
-          reject(new Error("File không phải định dạng ảnh"));
-          return;
-        }
-        const reader = new FileReader();
-        reader.onload = () => {
-          const img = new Image();
-          img.onload = () => {
-            const scale = Math.min(1, maxWidth / (img.width || maxWidth));
-            const canvas = document.createElement("canvas");
-            canvas.width = Math.max(1, Math.round(img.width * scale));
-            canvas.height = Math.max(1, Math.round(img.height * scale));
-            const ctx = canvas.getContext("2d");
-            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-            resolve(canvas.toDataURL("image/jpeg", quality));
-          };
-          img.onerror = reject;
-          img.src = reader.result;
-        };
-        reader.onerror = reject;
-        reader.readAsDataURL(file);
-      });
-    }
-
-    function syncExclusiveProofUI(selectEl, boxEl, linkEl, previewEl, uploadedData) {
-      const isExclusive = selectEl.value === "Đã độc quyền";
-      boxEl.style.display = isExclusive ? "block" : "none";
-      if (!isExclusive) {
-        previewEl.style.display = "none";
-        previewEl.removeAttribute("src");
-        return;
-      }
-      const linkVal = (linkEl.value || "").trim();
-      const srcToShow = uploadedData || (/^https?:\/\//i.test(linkVal) ? linkVal : "");
-      if (srcToShow) {
-        previewEl.src = srcToShow;
-        previewEl.style.display = "block";
-      } else {
-        previewEl.style.display = "none";
-      }
-    }
-
-    function getProofValue(linkEl, uploadedData) {
-      const linkVal = (linkEl.value || "").trim();
-      if (linkVal) return linkVal;
-      return uploadedData || "";
+    function syncExclusiveProofUI(selectEl, boxEl) {
+      boxEl.style.display = selectEl.value === "Đã độc quyền" ? "block" : "none";
     }
 
     function openDirectEditRequestModal(record) {
       activeEditTarget = record;
-      reqEditUploadedImageData = "";
 
       document.getElementById("reqEditCategory").value = normalizeCategoryType(record.categoryType);
       document.getElementById("reqEditName").value = record.name || "";
@@ -1449,17 +1386,13 @@
       document.getElementById("reqEditFb").value = record.fbLink || "";
       document.getElementById("reqEditCreated").value = (record.createdDate || "").slice(0, 10) || getTodayIso();
       document.getElementById("reqEditExclusive").value = record.exclusiveStatus || "Chưa độc quyền";
-      document.getElementById("reqEditProofFile").value = "";
       document.getElementById("reqEditProofLink").value = "";
       document.getElementById("reqEditNote").value = record.note || "";
       document.getElementById("reqEditReason").value = "";
 
       syncExclusiveProofUI(
         document.getElementById("reqEditExclusive"),
-        document.getElementById("reqEditProofBox"),
-        document.getElementById("reqEditProofLink"),
-        document.getElementById("reqEditProofPreview"),
-        reqEditUploadedImageData
+        document.getElementById("reqEditProofBox")
       );
 
       document.getElementById("editRequestModal").classList.add("open");
@@ -1467,7 +1400,6 @@
 
     function closeDirectEditRequestModal() {
       activeEditTarget = null;
-      reqEditUploadedImageData = "";
       document.getElementById("editRequestModal").classList.remove("open");
     }
 
@@ -1476,6 +1408,10 @@
       if (!activeEditTarget) return;
 
       const target = activeEditTarget;
+      const proofLink = document.getElementById("reqEditExclusive").value === "Đã độc quyền"
+        ? (document.getElementById("reqEditProofLink").value || "").trim()
+        : "";
+
       const updatedRecord = {
         code: target.code || "",
         categoryType: normalizeCategoryType(document.getElementById("reqEditCategory").value),
@@ -1489,9 +1425,7 @@
           ? (target.exclusiveDate || getTodayIso())
           : "",
         note: document.getElementById("reqEditNote").value.trim(),
-        proof: document.getElementById("reqEditExclusive").value === "Đã độc quyền"
-          ? getProofValue(document.getElementById("reqEditProofLink"), reqEditUploadedImageData)
-          : ""
+        proof: proofLink
       };
       const reason = document.getElementById("reqEditReason").value.trim();
 
@@ -2087,7 +2021,7 @@
       const khaiLapInput = document.getElementById("regCreatedDate").value;
       const exclusiveStatus = document.getElementById("regExclusive").value;
       const proofVal = exclusiveStatus === "Đã độc quyền"
-        ? getProofValue(document.getElementById("regProofLink"), regUploadedImageData)
+        ? (document.getElementById("regProofLink").value || "").trim()
         : "";
       const note = document.getElementById("regNote").value.trim();
       const feedbackEl = document.getElementById("registerFeedback");
@@ -2179,16 +2113,12 @@
 
       btn.disabled = false;
       btn.textContent = "📜 Lập hồ sơ lưu danh";
-      regUploadedImageData = "";
       document.getElementById("registerForm").reset();
       setDefaultCreatedDateInput();
       setupCategoryFormMode();
       syncExclusiveProofUI(
         document.getElementById("regExclusive"),
-        document.getElementById("regProofBox"),
-        document.getElementById("regProofLink"),
-        document.getElementById("regProofPreview"),
-        ""
+        document.getElementById("regProofBox")
       );
       document.getElementById("liveConflictBox").innerHTML = "";
       document.getElementById("liveConflictBoxSingle").innerHTML = "";
@@ -2445,7 +2375,7 @@
 
     function escapeAttr(url) {
       const trimmed = String(url || "").trim();
-      if (/^(https?:\/\/|data:image\/)/i.test(trimmed)) return trimmed;
+      if (/^https?:\/\//i.test(trimmed)) return trimmed;
       return "#";
     }
 
@@ -2477,56 +2407,14 @@
 
       const regExclusiveSel = document.getElementById("regExclusive");
       const regProofBox = document.getElementById("regProofBox");
-      const regProofFile = document.getElementById("regProofFile");
-      const regProofLink = document.getElementById("regProofLink");
-      const regProofPreview = document.getElementById("regProofPreview");
-
       regExclusiveSel.addEventListener("change", () => {
-        syncExclusiveProofUI(regExclusiveSel, regProofBox, regProofLink, regProofPreview, regUploadedImageData);
-      });
-      regProofLink.addEventListener("input", () => {
-        syncExclusiveProofUI(regExclusiveSel, regProofBox, regProofLink, regProofPreview, regUploadedImageData);
-      });
-      regProofFile.addEventListener("change", async (ev) => {
-        const file = ev.target.files?.[0];
-        if (!file) {
-          regUploadedImageData = "";
-          syncExclusiveProofUI(regExclusiveSel, regProofBox, regProofLink, regProofPreview, "");
-          return;
-        }
-        try {
-          regUploadedImageData = await compressImageFileToDataUrl(file);
-          syncExclusiveProofUI(regExclusiveSel, regProofBox, regProofLink, regProofPreview, regUploadedImageData);
-        } catch (err) {
-          alert("Không đọc được file ảnh này.");
-        }
+        syncExclusiveProofUI(regExclusiveSel, regProofBox);
       });
 
       const reqEditExclusiveSel = document.getElementById("reqEditExclusive");
       const reqEditProofBox = document.getElementById("reqEditProofBox");
-      const reqEditProofFile = document.getElementById("reqEditProofFile");
-      const reqEditProofLink = document.getElementById("reqEditProofLink");
-      const reqEditProofPreview = document.getElementById("reqEditProofPreview");
-
       reqEditExclusiveSel.addEventListener("change", () => {
-        syncExclusiveProofUI(reqEditExclusiveSel, reqEditProofBox, reqEditProofLink, reqEditProofPreview, reqEditUploadedImageData);
-      });
-      reqEditProofLink.addEventListener("input", () => {
-        syncExclusiveProofUI(reqEditExclusiveSel, reqEditProofBox, reqEditProofLink, reqEditProofPreview, reqEditUploadedImageData);
-      });
-      reqEditProofFile.addEventListener("change", async (ev) => {
-        const file = ev.target.files?.[0];
-        if (!file) {
-          reqEditUploadedImageData = "";
-          syncExclusiveProofUI(reqEditExclusiveSel, reqEditProofBox, reqEditProofLink, reqEditProofPreview, "");
-          return;
-        }
-        try {
-          reqEditUploadedImageData = await compressImageFileToDataUrl(file);
-          syncExclusiveProofUI(reqEditExclusiveSel, reqEditProofBox, reqEditProofLink, reqEditProofPreview, reqEditUploadedImageData);
-        } catch (err) {
-          alert("Không đọc được file ảnh này.");
-        }
+        syncExclusiveProofUI(reqEditExclusiveSel, reqEditProofBox);
       });
 
       const toggleLineBtn = document.getElementById("toggleLineSpacingBtn");
