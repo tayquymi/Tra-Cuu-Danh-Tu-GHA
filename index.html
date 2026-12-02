@@ -1010,7 +1010,7 @@
           </select>
 
           <div class="proof-box" id="regProofBox" style="display: none;">
-            <label class="field-label" style="margin-bottom: 6px;">Minh chứng độc quyền (tải ảnh hoặc dán link ảnh / link bài)</label>
+            <label class="field-label" style="margin-bottom: 6px;">Minh chứng độc quyền (ưu tiên dán link ảnh / link bài; ảnh tải lên sẽ tự nén gọn)</label>
             <input type="file" id="regProofFile" class="input-control" accept="image/*" style="padding: 8px; margin-bottom: 8px;" />
             <input type="text" id="regProofLink" class="input-control" placeholder="Hoặc dán link ảnh / link bài đăng minh chứng độc quyền..." />
             <img id="regProofPreview" class="proof-preview" alt="Xem trước minh chứng độc quyền" />
@@ -1153,7 +1153,7 @@
           </select>
 
           <div class="proof-box" id="reqEditProofBox" style="display: none;">
-            <label class="field-label" style="margin-bottom: 6px;">Minh chứng độc quyền (tải ảnh hoặc dán link ảnh / link bài)</label>
+            <label class="field-label" style="margin-bottom: 6px;">Minh chứng độc quyền (ưu tiên dán link ảnh / link bài; ảnh tải lên sẽ tự nén gọn)</label>
             <input type="file" id="reqEditProofFile" class="input-control" accept="image/*" style="padding: 8px; margin-bottom: 8px;" />
             <input type="text" id="reqEditProofLink" class="input-control" placeholder="Hoặc dán link ảnh / link bài đăng minh chứng độc quyền..." />
             <img id="reqEditProofPreview" class="proof-preview" alt="Xem trước minh chứng độc quyền" />
@@ -1388,7 +1388,7 @@
       if (el) el.innerHTML = html;
     }
 
-    function compressImageFileToDataUrl(file, maxWidth = 800, quality = 0.72) {
+    function compressImageFileToDataUrl(file, maxWidth = 480, quality = 0.45) {
       return new Promise((resolve, reject) => {
         if (!file || !file.type.startsWith("image/")) {
           reject(new Error("File không phải định dạng ảnh"));
