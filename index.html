@@ -1000,7 +1000,7 @@
           </select>
 
           <div class="proof-box" id="regProofBox" style="display: none;">
-            <label class="field-label" for="regProofLink" style="margin-bottom: 6px;">Link minh chứng độc quyền (dán link ảnh hoặc link bài đăng)</label>
+            <label class="field-label" for="regProofLink" style="margin-bottom: 6px;">Link bằng chứng độc quyền <span class="req">*</span></label>
             <input type="url" id="regProofLink" class="input-control" placeholder="https://..." />
           </div>
         </div>
@@ -1088,7 +1088,7 @@
     </div>
   </div>
 
-  <!-- Modal yêu cầu sửa trực tiếp giống form đăng ký + lý do + link minh chứng -->
+  <!-- Modal yêu cầu sửa trực tiếp giống form đăng ký + lý do + link bằng chứng -->
   <div class="modal-backdrop" id="editRequestModal" role="dialog" aria-modal="true" aria-labelledby="editRequestModalTitle">
     <div class="modal-card">
       <h3 id="editRequestModalTitle" style="margin: 0 0 6px; font-family: 'Cormorant Garamond', serif; font-size: 24px; color: var(--crimson-dark);">
@@ -1141,7 +1141,7 @@
           </select>
 
           <div class="proof-box" id="reqEditProofBox" style="display: none;">
-            <label class="field-label" for="reqEditProofLink" style="margin-bottom: 6px;">Link minh chứng độc quyền (dán link ảnh hoặc link bài đăng)</label>
+            <label class="field-label" for="reqEditProofLink" style="margin-bottom: 6px;">Link bằng chứng độc quyền <span class="req">*</span></label>
             <input type="url" id="reqEditProofLink" class="input-control" placeholder="https://..." />
           </div>
         </div>
@@ -1260,6 +1260,7 @@
         createdDate: "2026-11-19",
         exclusiveStatus: "Chưa độc quyền",
         exclusiveDate: "",
+        proof: "",
         note: ""
       },
       {
@@ -1274,6 +1275,7 @@
         createdDate: "2023-02-20",
         exclusiveStatus: "Chưa độc quyền",
         exclusiveDate: "",
+        proof: "",
         note: ""
       }
     ];
@@ -1314,6 +1316,51 @@
       safeStorageSet(STORAGE_KEY_URL, (url || "").trim());
     }
 
+    function extractProofAndCleanNote(rawProof, rawNote) {
+      let proof = String(rawProof || "").trim();
+      let note = String(rawNote || "");
+
+      if (!proof && note) {
+        const match = note.match(/(?:^|\n)\s*Minh chứng độc quyền:\s*(https?:\/\/\S+)/i);
+        if (match) {
+          proof = match[1].trim();
+          note = note
+            .replace(/(?:^|\n)\s*Minh chứng độc quyền:\s*https?:\/\/\S+/i, "")
+            .trim();
+        }
+      }
+
+      return { proof, note };
+    }
+
+    function hydrateRecord(row) {
+      const extracted = extractProofAndCleanNote(
+        row.proof || row["Bằng chứng độc quyền"] || row["Minh chứng độc quyền"] || "",
+        row.note || row["Lưu ký"] || ""
+      );
+      return {
+        ...row,
+        code: row.code || row["Danh thứ"] || "",
+        name: row.name || row["Danh tự Hán Việt"] || "",
+        hanzi: row.hanzi || row["Hán tự"] || "",
+        owner: row.owner || row["Chủ danh"] || "",
+        fbLink: row.fbLink || row["Duyên kết"] || "",
+        createdDate: row.createdDate || row["Khai lập"] || "",
+        exclusiveStatus: row.exclusiveStatus || row["Danh trạng"] || "Chưa độc quyền",
+        exclusiveDate: row.exclusiveDate || row["Nhập tịch"] || "",
+        categoryType: normalizeCategoryType(row.categoryType || row["Danh loại"] || row.category),
+        proof: extracted.proof,
+        note: extracted.note,
+        groupMembers: Array.isArray(row.groupMembers) ? row.groupMembers : []
+      };
+    }
+
+    function renderProofLinkHtml(proof) {
+      const clean = String(proof || "").trim();
+      if (!/^https?:\/\//i.test(clean)) return "";
+      return `· <a class="fb-link" href="${escapeAttr(clean)}" target="_blank" rel="noopener noreferrer">Bằng chứng độc quyền</a>`;
+    }
+
     function saveToCache(list) {
       const updatedAt = new Date().toLocaleString("vi-VN");
       const ok = safeStorageSet(STORAGE_KEY_RECORDS, JSON.stringify(list));
@@ -1334,10 +1381,7 @@
           const metaRaw = safeStorageGet(STORAGE_KEY_META);
           const meta = metaRaw ? JSON.parse(metaRaw) : null;
           return {
-            list: parsed.map((r) => ({
-              ...r,
-              categoryType: normalizeCategoryType(r.categoryType || r["Danh loại"])
-            })),
+            list: parsed.map(hydrateRecord),
             timeLabel: meta && meta.updatedAt ? meta.updatedAt : "bộ nhớ đệm"
           };
         }
@@ -1372,8 +1416,15 @@
       if (el) el.innerHTML = html;
     }
 
-    function syncExclusiveProofUI(selectEl, boxEl) {
-      boxEl.style.display = selectEl.value === "Đã độc quyền" ? "block" : "none";
+    function syncExclusiveProofUI(selectEl, boxEl, linkInputEl) {
+      const isExclusive = selectEl.value === "Đã độc quyền";
+      boxEl.style.display = isExclusive ? "block" : "none";
+      if (linkInputEl) {
+        linkInputEl.required = isExclusive;
+        if (!isExclusive) {
+          linkInputEl.value = "";
+        }
+      }
     }
 
     function openDirectEditRequestModal(record) {
@@ -1386,13 +1437,14 @@
       document.getElementById("reqEditFb").value = record.fbLink || "";
       document.getElementById("reqEditCreated").value = (record.createdDate || "").slice(0, 10) || getTodayIso();
       document.getElementById("reqEditExclusive").value = record.exclusiveStatus || "Chưa độc quyền";
-      document.getElementById("reqEditProofLink").value = "";
+      document.getElementById("reqEditProofLink").value = record.proof || "";
       document.getElementById("reqEditNote").value = record.note || "";
       document.getElementById("reqEditReason").value = "";
 
       syncExclusiveProofUI(
         document.getElementById("reqEditExclusive"),
-        document.getElementById("reqEditProofBox")
+        document.getElementById("reqEditProofBox"),
+        document.getElementById("reqEditProofLink")
       );
 
       document.getElementById("editRequestModal").classList.add("open");
@@ -1408,9 +1460,17 @@
       if (!activeEditTarget) return;
 
       const target = activeEditTarget;
-      const proofLink = document.getElementById("reqEditExclusive").value === "Đã độc quyền"
+      const isExclusive = document.getElementById("reqEditExclusive").value === "Đã độc quyền";
+      const proofLink = isExclusive
         ? (document.getElementById("reqEditProofLink").value || "").trim()
         : "";
+      const reason = document.getElementById("reqEditReason").value.trim();
+
+      if (isExclusive && !proofLink) {
+        alert("Vui lòng nhập link bằng chứng độc quyền khi chọn trạng thái Đã độc quyền.");
+        document.getElementById("reqEditProofLink").focus();
+        return;
+      }
 
       const updatedRecord = {
         code: target.code || "",
@@ -1421,13 +1481,12 @@
         fbLink: document.getElementById("reqEditFb").value.trim(),
         createdDate: document.getElementById("reqEditCreated").value || target.createdDate || getTodayIso(),
         exclusiveStatus: document.getElementById("reqEditExclusive").value,
-        exclusiveDate: document.getElementById("reqEditExclusive").value === "Đã độc quyền"
+        exclusiveDate: isExclusive
           ? (target.exclusiveDate || getTodayIso())
           : "",
         note: document.getElementById("reqEditNote").value.trim(),
         proof: proofLink
       };
-      const reason = document.getElementById("reqEditReason").value.trim();
 
       if (!updatedRecord.name || !updatedRecord.owner || !updatedRecord.fbLink || !reason) return;
 
@@ -1705,6 +1764,7 @@
                       categoryType: recCat,
                       exclusiveStatus: rec.exclusiveStatus,
                       createdDate: rec.createdDate,
+                      proof: rec.proof,
                       note: rec.note
                     }
                   });
@@ -1736,6 +1796,7 @@
               <strong>${escapeHtml(item.name)}</strong>
               ${item.hanzi ? `<span class="catalog-hanzi">[${escapeHtml(item.hanzi)}]</span>` : ""}
               — ${relationText} <strong>${escapeHtml(sourceName)}</strong> · Chủ danh: <strong>${escapeHtml(item.owner || "Chưa rõ")}</strong>
+              ${renderProofLinkHtml(item.proof)}
             </div>
             <div style="font-size: 12.5px; color: var(--ink-muted); margin-top: 2px;">
               Danh trạng: <strong>${escapeHtml(item.exclusiveStatus || "Chưa độc quyền")}</strong>${item.note ? `<div class="note-display" style="margin-top: 4px;">Lưu ký: ${escapeHtml(item.note)}</div>` : ""}
@@ -1758,12 +1819,12 @@
           const listOfOwner = records.filter((r) => r.owner === ownerName);
           const fb = listOfOwner.find((r) => r.fbLink)?.fbLink || "";
           html += `<div class="match-card">
-            <div><strong>${escapeHtml(ownerName)}</strong> ${fb ? `— <a class="fb-link" href="${escapeAttr(fb)}" target="_blank" rel="noopener noreferrer">Duyên kết / Facebook</a>` : ""}</div>
+            <div><strong>${escapeHtml(ownerName)}</strong> ${fb ? `— <a class="fb-link" href="${escapeAttr(fb)}" target="_blank" rel="noopener noreferrer">Duyên kết</a>` : ""}</div>
             <ul style="margin: 6px 0 0 18px; padding: 0;">
               ${listOfOwner
                 .map(
                   (item) =>
-                    `<li><strong>${escapeHtml(item.name)}</strong> ${item.hanzi ? `<span class="catalog-hanzi">(${escapeHtml(item.hanzi)})</span>` : ""} [${escapeHtml(normalizeCategoryType(item.categoryType))}] — Khai lập: ${escapeHtml(formatDisplayDate(item.createdDate))} · <em>${escapeHtml(item.exclusiveStatus || "Chưa độc quyền")}</em>${item.note ? `<div class="note-display" style="margin-top: 2px;">${escapeHtml(item.note)}</div>` : ""}</li>`
+                    `<li><strong>${escapeHtml(item.name)}</strong> ${item.hanzi ? `<span class="catalog-hanzi">(${escapeHtml(item.hanzi)})</span>` : ""} [${escapeHtml(normalizeCategoryType(item.categoryType))}] — Khai lập: ${escapeHtml(formatDisplayDate(item.createdDate))} · <em>${escapeHtml(item.exclusiveStatus || "Chưa độc quyền")}</em> ${renderProofLinkHtml(item.proof)}${item.note ? `<div class="note-display" style="margin-top: 2px;">${escapeHtml(item.note)}</div>` : ""}</li>`
                 )
                 .join("")}
             </ul>
@@ -1798,7 +1859,8 @@
               ${record.hanzi ? `<span class="catalog-hanzi">[${escapeHtml(record.hanzi)}]</span>` : ""}
               <span class="pill pill-group" style="margin-left: 4px;">${escapeHtml(normalizeCategoryType(record.categoryType))}</span>
               — Chủ danh: <strong>${escapeHtml(record.owner || "Chưa rõ")}</strong>
-              ${record.fbLink ? `(<a class="fb-link" href="${escapeAttr(record.fbLink)}" target="_blank" rel="noopener noreferrer">Duyên kết</a>)` : ""}
+              ${record.fbLink ? `· <a class="fb-link" href="${escapeAttr(record.fbLink)}" target="_blank" rel="noopener noreferrer">Duyên kết</a>` : ""}
+              ${renderProofLinkHtml(record.proof)}
             </div>
             <div style="font-size: 12.5px; color: var(--ink-muted); margin-top: 2px;">
               ${escapeHtml(info.detail)} · Danh trạng: <strong>${escapeHtml(record.exclusiveStatus || "Chưa độc quyền")}</strong>${record.note ? `<div class="note-display" style="margin-top: 4px;">Lưu ký: ${escapeHtml(record.note)}</div>` : ""}
@@ -2020,7 +2082,8 @@
       const fbLink = document.getElementById("regFb").value.trim();
       const khaiLapInput = document.getElementById("regCreatedDate").value;
       const exclusiveStatus = document.getElementById("regExclusive").value;
-      const proofVal = exclusiveStatus === "Đã độc quyền"
+      const isExclusive = exclusiveStatus === "Đã độc quyền";
+      const proofVal = isExclusive
         ? (document.getElementById("regProofLink").value || "").trim()
         : "";
       const note = document.getElementById("regNote").value.trim();
@@ -2028,6 +2091,11 @@
       const btn = document.getElementById("submitRegBtn");
 
       if (!owner || !fbLink) return;
+      if (isExclusive && !proofVal) {
+        alert("Vui lòng nhập link bằng chứng độc quyền khi chọn trạng thái Đã độc quyền.");
+        document.getElementById("regProofLink").focus();
+        return;
+      }
 
       let entries = [];
       if (categoryType === "Cá nhân") {
@@ -2050,7 +2118,7 @@
       const fullGroupMembers = linked ? entries.map((x) => x.name) : [];
       const groupId = linked ? (categoryType === "Tên đôi" ? "PAIR-" : "GRP-") + Date.now() : "";
       const khaiLapDate = khaiLapInput || getTodayIso();
-      const exclusiveDate = exclusiveStatus === "Đã độc quyền" ? getTodayIso() : "";
+      const exclusiveDate = isExclusive ? getTodayIso() : "";
       const groupPrefix = categoryType === "Tên đôi" ? "Tên đôi" : "Bộ tập thể";
 
       const batchToAdd = [];
@@ -2059,10 +2127,7 @@
       entries.forEach((ent) => {
         idxCounter++;
         const groupSuffix = linked && fullGroupMembers.length > 1 ? ` (${groupPrefix}: ${fullGroupMembers.join(", ")})` : "";
-        const combinedNoteBase = note ? `${note}${groupSuffix}` : groupSuffix.trim();
-        const combinedNote = proofVal
-          ? `${combinedNoteBase}${combinedNoteBase ? "\n" : ""}Minh chứng độc quyền: ${proofVal}`
-          : combinedNoteBase;
+        const combinedNote = note ? `${note}${groupSuffix}` : groupSuffix.trim();
 
         batchToAdd.push({
           code: `NO. ${String(idxCounter).padStart(3, "0")}`,
@@ -2118,7 +2183,8 @@
       setupCategoryFormMode();
       syncExclusiveProofUI(
         document.getElementById("regExclusive"),
-        document.getElementById("regProofBox")
+        document.getElementById("regProofBox"),
+        document.getElementById("regProofLink")
       );
       document.getElementById("liveConflictBox").innerHTML = "";
       document.getElementById("liveConflictBoxSingle").innerHTML = "";
@@ -2140,7 +2206,7 @@
         }
         if (!kw) return true;
         const membersText = Array.isArray(item.groupMembers) ? item.groupMembers.join(" ") : "";
-        const hay = `${item.code || ""} ${item.name || ""} ${item.hanzi || ""} ${item.owner || ""} ${item.note || ""} ${itemCat} ${membersText}`;
+        const hay = `${item.code || ""} ${item.name || ""} ${item.hanzi || ""} ${item.owner || ""} ${item.note || ""} ${item.proof || ""} ${itemCat} ${membersText}`;
         return hay.toLowerCase().includes(kw) || stripDiacritics(hay).includes(kwStripped);
       });
     }
@@ -2275,6 +2341,7 @@
             <div class="catalog-meta">
               Chủ danh: <strong>${escapeHtml(item.owner || "Chưa rõ")}</strong>
               ${item.fbLink ? `· <a class="fb-link" href="${escapeAttr(item.fbLink)}" target="_blank" rel="noopener noreferrer">Duyên kết</a>` : ""}
+              ${renderProofLinkHtml(item.proof)}
               ${otherMembers.length > 0 ? `<br/>${peerTitle}: <strong>${escapeHtml(otherMembers.join(", "))}</strong>` : ""}
               ${item.note ? `<div class="note-display" style="margin-top: 4px;">Lưu ký: ${escapeHtml(item.note)}</div>` : ""}
             </div>
@@ -2312,20 +2379,7 @@
         if (!res.ok) throw new Error("HTTP " + res.status);
         const data = await res.json();
         if (Array.isArray(data) && data.length > 0) {
-          records = data.map((row) => ({
-            ...row,
-            code: row.code || row["Danh thứ"] || "",
-            name: row.name || row["Danh tự Hán Việt"] || "",
-            hanzi: row.hanzi || row["Hán tự"] || "",
-            owner: row.owner || row["Chủ danh"] || "",
-            fbLink: row.fbLink || row["Duyên kết"] || "",
-            createdDate: row.createdDate || row["Khai lập"] || "",
-            exclusiveStatus: row.exclusiveStatus || row["Danh trạng"] || "Chưa độc quyền",
-            exclusiveDate: row.exclusiveDate || row["Nhập tịch"] || "",
-            categoryType: normalizeCategoryType(row.categoryType || row["Danh loại"] || row.category),
-            note: row.note || row["Lưu ký"] || "",
-            groupMembers: Array.isArray(row.groupMembers) ? row.groupMembers : []
-          }));
+          records = data.map(hydrateRecord);
           saveToCache(records);
           refreshStats();
           renderCatalog();
@@ -2407,14 +2461,16 @@
 
       const regExclusiveSel = document.getElementById("regExclusive");
       const regProofBox = document.getElementById("regProofBox");
+      const regProofLink = document.getElementById("regProofLink");
       regExclusiveSel.addEventListener("change", () => {
-        syncExclusiveProofUI(regExclusiveSel, regProofBox);
+        syncExclusiveProofUI(regExclusiveSel, regProofBox, regProofLink);
       });
 
       const reqEditExclusiveSel = document.getElementById("reqEditExclusive");
       const reqEditProofBox = document.getElementById("reqEditProofBox");
+      const reqEditProofLink = document.getElementById("reqEditProofLink");
       reqEditExclusiveSel.addEventListener("change", () => {
-        syncExclusiveProofUI(reqEditExclusiveSel, reqEditProofBox);
+        syncExclusiveProofUI(reqEditExclusiveSel, reqEditProofBox, reqEditProofLink);
       });
 
       const toggleLineBtn = document.getElementById("toggleLineSpacingBtn");
@@ -2493,9 +2549,9 @@
       });
 
       document.getElementById("exportCsvBtn").addEventListener("click", () => {
-        const headers = ["Danh thứ", "Danh tự Hán Việt", "Hán tự", "Chủ danh", "Duyên kết", "Khai lập", "Danh trạng", "Nhập tịch", "Danh loại", "Lưu ký"];
+        const headers = ["Danh thứ", "Danh tự Hán Việt", "Hán tự", "Chủ danh", "Duyên kết", "Khai lập", "Danh trạng", "Nhập tịch", "Danh loại", "Bằng chứng độc quyền", "Lưu ký"];
         const rows = records.map((r) => [
-          r.code, r.name, r.hanzi, r.owner, r.fbLink, r.createdDate, r.exclusiveStatus, r.exclusiveDate, normalizeCategoryType(r.categoryType), r.note
+          r.code, r.name, r.hanzi, r.owner, r.fbLink, r.createdDate, r.exclusiveStatus, r.exclusiveDate, normalizeCategoryType(r.categoryType), r.proof, r.note
         ].map((v) => `"${String(v || "").replace(/"/g, '""')}"`).join(","));
         const csvContent = "\uFEFF" + [headers.join(","), ...rows].join("\n");
         const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
@@ -2513,7 +2569,7 @@
           try {
             const imported = JSON.parse(reader.result);
             if (Array.isArray(imported)) {
-              records = imported;
+              records = imported.map(hydrateRecord);
               saveToCache(records);
               currentPage = 1;
               refreshStats();
@@ -2550,6 +2606,7 @@
             createdDate: "2025-11-01",
             exclusiveStatus: i % 4 === 0 ? "Đã độc quyền" : "Chưa độc quyền",
             exclusiveDate: i % 4 === 0 ? "2025-11-05" : "",
+            proof: "",
             note: "Bản ghi mẫu kiểm thử hiệu năng"
           });
         }
