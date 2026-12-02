@@ -289,7 +289,7 @@
 
     .tabs-nav {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(4, 1fr);
       gap: 8px;
       margin-top: 18px;
       background: var(--paper-warm);
@@ -329,6 +329,111 @@
 
     .panel.active {
       display: block;
+    }
+
+    .notice-doc {
+      line-height: 1.7;
+      font-size: 14px;
+      color: var(--ink-main);
+    }
+
+    .notice-doc-banner {
+      text-align: center;
+      background: var(--paper-warm);
+      border: 1px solid var(--paper-border);
+      border-radius: 12px;
+      padding: 16px 14px;
+      margin-bottom: 16px;
+    }
+
+    .notice-doc-heading {
+      margin: 0 0 8px;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--crimson-dark);
+      letter-spacing: 0.02em;
+    }
+
+    .notice-doc-lead {
+      margin: 0;
+      font-size: 13.5px;
+      color: var(--ink-muted);
+    }
+
+    .notice-chapter {
+      border: 1px solid var(--paper-border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 14px;
+      background: #fffdf9;
+    }
+
+    .notice-chapter-title {
+      margin: 0 0 10px;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--crimson);
+    }
+
+    .notice-list {
+      margin: 0;
+      padding-left: 18px;
+    }
+
+    .notice-list > li {
+      margin-bottom: 8px;
+    }
+
+    .notice-list > li:last-child {
+      margin-bottom: 0;
+    }
+
+    .notice-sublist {
+      margin: 6px 0 2px;
+      padding-left: 18px;
+      list-style-type: circle;
+      color: var(--ink-muted);
+      font-size: 13.5px;
+    }
+
+    .notice-sublist li {
+      margin-bottom: 5px;
+    }
+
+    .notice-sub-label {
+      display: block;
+      font-weight: 700;
+      color: var(--ink-main);
+      margin-bottom: 2px;
+    }
+
+    .notice-closing {
+      background: var(--paper-warm);
+      border: 1px solid var(--paper-border);
+      border-radius: 12px;
+      padding: 16px;
+      margin-top: 4px;
+    }
+
+    .notice-closing p {
+      margin: 0 0 10px;
+    }
+
+    .notice-sign {
+      margin: 12px 0 0;
+      font-weight: 700;
+      color: var(--crimson-dark);
+      text-align: right;
+    }
+
+    .notice-cta-row {
+      margin-top: 16px;
+      display: flex;
+      gap: 10px;
+      justify-content: flex-end;
+      flex-wrap: wrap;
     }
 
     .section-head {
@@ -824,6 +929,12 @@
       line-height: 1.55;
     }
 
+    @media (max-width: 780px) {
+      .tabs-nav {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
     @media (max-width: 640px) {
       .stats-grid {
         grid-template-columns: 1fr;
@@ -904,12 +1015,101 @@
     </div>
 
     <nav class="tabs-nav" aria-label="Chức năng chính">
-      <button type="button" class="tab-btn active" data-tab="search">Tra cứu danh tự</button>
+      <button type="button" class="tab-btn active" data-tab="notice">Lưu ý sử dụng</button>
+      <button type="button" class="tab-btn" data-tab="search">Tra cứu danh tự</button>
       <button type="button" class="tab-btn" data-tab="register">Đăng ký danh tự</button>
       <button type="button" class="tab-btn" data-tab="catalog">Bách danh lục</button>
     </nav>
 
-    <section class="panel active" id="panel-search">
+    <section class="panel active" id="panel-notice">
+      <div class="notice-doc">
+        <div class="notice-doc-banner">
+          <h2 class="notice-doc-heading">LƯU Ý SỬ DỤNG WEBSITE BÁCH DANH THANH GIÁM</h2>
+          <p class="notice-doc-lead">
+            Nhằm đảm bảo việc tra cứu, đăng ký và lưu trữ danh tự được minh bạch, thống nhất, người sử dụng vui lòng đọc kỹ những lưu ý dưới đây trước khi tiến hành đăng ký.
+          </p>
+        </div>
+
+        <div class="notice-chapter">
+          <h3 class="notice-chapter-title">I. Về chức năng của website</h3>
+          <ul class="notice-list">
+            <li>Website đóng vai trò là công cụ tra cứu tham khảo và lưu trữ danh tự minh bạch, giúp người dùng chủ động kiểm tra thông tin trước khi đặt hoặc chốt tên.</li>
+            <li>Kết quả “Chưa thấy trên web” được hiểu là danh tự hiện chưa xuất hiện trong dữ liệu đã lưu trữ trên hệ thống Bách Danh Thanh Giám, không đồng nghĩa tuyệt đối với việc danh tự đó chưa từng được bất kỳ ai sử dụng.</li>
+            <li>Người dùng vẫn cần chủ động đối chiếu thêm thông tin trên Facebook, tại các Phường hoặc trong những nhóm sinh hoạt có liên quan để hạn chế tối đa trường hợp trùng lặp, tranh chấp.</li>
+            <li>Việc tra cứu trên website mang tính chất tham khảo và không thay thế hoàn toàn cho quá trình xác minh độc quyền thực tế.</li>
+          </ul>
+        </div>
+
+        <div class="notice-chapter">
+          <h3 class="notice-chapter-title">II. Quy trình kiểm tra và đăng ký độc quyền</h3>
+          <p style="margin: 0 0 10px; color: var(--ink-muted); font-size: 13.5px;">
+            Để đảm bảo tính minh bạch và hạn chế tranh chấp về danh tự, người dùng vui lòng thực hiện theo đúng trình tự sau:
+          </p>
+          <ul class="notice-list">
+            <li>
+              <span class="notice-sub-label">Kiểm tra trên thanh tìm kiếm Facebook</span>
+              <ul class="notice-sublist">
+                <li>Tìm kiếm danh tự dự định đăng ký trên Facebook để kiểm tra xem đã có cá nhân hoặc tập thể nào sử dụng hay chưa.</li>
+              </ul>
+            </li>
+            <li>
+              <span class="notice-sub-label">Kiểm tra tại các Phường</span>
+              <ul class="notice-sublist">
+                <li>Tiến hành đối chiếu danh tự tại các Phường có liên quan nhằm xác minh tình trạng sử dụng và hạn chế khả năng trùng lặp.</li>
+              </ul>
+            </li>
+            <li>
+              <span class="notice-sub-label">Đăng Top độc quyền</span>
+              <ul class="notice-sublist">
+                <li>Sau khi hoàn tất các bước kiểm tra, tiến hành đăng Top độc quyền danh tự theo quy định. Đây là bước xác lập thời điểm công bố yêu cầu độc quyền.</li>
+              </ul>
+            </li>
+            <li>
+              <span class="notice-sub-label">Đăng ký danh tự trên website</span>
+              <ul class="notice-sublist">
+                <li>Sau khi Top độc quyền có hiệu lực, truy cập website Bách Danh Thanh Giám và tiến hành đăng ký, lưu trữ danh tự theo hướng dẫn.</li>
+              </ul>
+            </li>
+            <li>
+              <span class="notice-sub-label">Tải minh chứng độc quyền</span>
+              <ul class="notice-sublist">
+                <li>Đính kèm hình ảnh hoặc đường dẫn minh chứng Top độc quyền đã được đăng tải và có hiệu lực để đội ngũ quản lý tiến hành đối chiếu thông tin.</li>
+              </ul>
+            </li>
+            <li>
+              <span class="notice-sub-label">Hoàn tất đăng ký</span>
+              <ul class="notice-sublist">
+                <li>Kiểm tra lại toàn bộ thông tin đã cung cấp và hoàn tất quá trình đăng ký danh tự trên hệ thống.</li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+
+        <div class="notice-chapter">
+          <h3 class="notice-chapter-title">III. Một số lưu ý quan trọng</h3>
+          <ul class="notice-list">
+            <li>Vui lòng cung cấp thông tin chính xác, đầy đủ và có minh chứng rõ ràng khi đăng ký danh tự.</li>
+            <li>Không sử dụng kết quả tra cứu trên website làm căn cứ duy nhất để khẳng định quyền độc quyền đối với một danh tự.</li>
+            <li>Trong trường hợp phát hiện thông tin trùng lặp, sai lệch hoặc có tranh chấp, vui lòng liên hệ đội ngũ quản lý để được kiểm tra và hỗ trợ xử lý.</li>
+            <li>Đội ngũ quản lý có quyền yêu cầu bổ sung minh chứng hoặc từ chối những đăng ký không đáp ứng yêu cầu xác minh.</li>
+          </ul>
+        </div>
+
+        <div class="notice-closing">
+          <p>
+            <strong>Lời cuối:</strong> Bách Danh Thanh Giám hướng đến việc xây dựng một hệ thống lưu trữ danh tự có tổ chức, minh bạch và thuận tiện cho cộng đồng. Mong rằng mỗi người dùng sẽ chủ động thực hiện đúng quy trình, tôn trọng danh tự của nhau và cùng góp phần xây dựng một môi trường sinh hoạt văn minh.
+          </p>
+          <p class="notice-sign">Trân trọng, Đội ngũ quản lý Bách Danh Thanh Giám.</p>
+        </div>
+
+        <div class="notice-cta-row">
+          <button type="button" class="mini-btn" id="goSearchFromNoticeBtn" style="padding: 8px 14px;">🔍 Tra cứu danh tự</button>
+          <button type="button" class="primary-btn" id="goRegisterFromNoticeBtn" style="width: auto; padding: 8px 18px;">📜 Chuyển tới Đăng ký danh tự</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel" id="panel-search">
       <div class="section-head">
         <span class="section-hanzi">寻 名 ·</span>
         <h2 class="section-title">Tìm kiếm danh tự &amp; chủ danh</h2>
@@ -990,6 +1190,12 @@
           <label class="field-label" for="regCreatedDate">Khai lập</label>
           <input type="date" id="regCreatedDate" class="input-control" />
           <div class="field-hint">Mặc định lấy ngày hôm nay; bạn có thể chọn lại ngày khác để khớp cột Khai lập trên Google Sheets.</div>
+
+          <div class="proof-box">
+            <label class="field-label" for="regUsageProofLink" style="margin-bottom: 6px;">Link bằng chứng bắt đầu sử dụng danh tự</label>
+            <input type="url" id="regUsageProofLink" class="input-control" placeholder="https://..." />
+            <div class="field-hint">Dán đường dẫn bài viết/hình ảnh chứng minh thời điểm bắt đầu sử dụng danh tự (tùy chọn).</div>
+          </div>
         </div>
 
         <div class="field-group">
@@ -1065,6 +1271,23 @@
     </footer>
   </div>
 
+  <!-- Modal xác nhận hoàn tất hồ sơ trước khi lưu -->
+  <div class="modal-backdrop" id="confirmRegisterModal" role="dialog" aria-modal="true" aria-labelledby="confirmRegisterModalTitle">
+    <div class="modal-card">
+      <h3 id="confirmRegisterModalTitle" style="margin: 0 0 8px; font-family: 'Cormorant Garamond', serif; font-size: 24px; color: var(--crimson-dark);">
+        Xác nhận hoàn tất hồ sơ
+      </h3>
+      <p style="margin: 0 0 12px; font-size: 13.5px; color: var(--ink-main); line-height: 1.6;">
+        Sau khi kiểm tra kỹ toàn bộ thông tin đã kê khai, nếu chắc chắn rằng các nội dung đăng ký đều chính xác và đầy đủ, vui lòng nhấn nút “Xác nhận” để hoàn tất quá trình lập hồ sơ lưu danh trên hệ thống Bách Danh Thanh Giám.
+      </p>
+      <div class="summary-snapshot" id="confirmRegisterSnapshot"></div>
+      <div style="display: flex; gap: 10px; justify-content: flex-end; margin-top: 14px;">
+        <button type="button" class="mini-btn" id="cancelConfirmRegisterBtn" style="padding: 8px 16px;">Hủy bỏ</button>
+        <button type="button" class="primary-btn" id="acceptConfirmRegisterBtn" style="width: auto; padding: 8px 20px;">Xác nhận</button>
+      </div>
+    </div>
+  </div>
+
   <!-- Modal cấu hình Sheets -->
   <div class="modal-backdrop" id="configModal" role="dialog" aria-modal="true" aria-labelledby="configModalTitle">
     <div class="modal-card">
@@ -1131,6 +1354,11 @@
         <div class="field-group">
           <label class="field-label" for="reqEditCreated">Khai lập</label>
           <input type="date" id="reqEditCreated" class="input-control" />
+
+          <div class="proof-box">
+            <label class="field-label" for="reqEditUsageProofLink" style="margin-bottom: 6px;">Link bằng chứng bắt đầu sử dụng danh tự</label>
+            <input type="url" id="reqEditUsageProofLink" class="input-control" placeholder="https://..." />
+          </div>
         </div>
 
         <div class="field-group">
@@ -1215,6 +1443,13 @@
         event.preventDefault();
         activateTab(btn.getAttribute("data-tab"));
       });
+
+      document.getElementById("goSearchFromNoticeBtn")?.addEventListener("click", function () {
+        activateTab("search");
+      });
+      document.getElementById("goRegisterFromNoticeBtn")?.addEventListener("click", function () {
+        activateTab("register");
+      });
     })();
   </script>
 
@@ -1258,6 +1493,7 @@
         groupMembers: [],
         fbLink: "https://www.facebook.com/profile.php?id=6",
         createdDate: "2026-11-19",
+        usageProof: "",
         exclusiveStatus: "Chưa độc quyền",
         exclusiveDate: "",
         proof: "",
@@ -1273,6 +1509,7 @@
         groupMembers: [],
         fbLink: "https://www.facebook.com/profile.php?id=6",
         createdDate: "2023-02-20",
+        usageProof: "",
         exclusiveStatus: "Chưa độc quyền",
         exclusiveDate: "",
         proof: "",
@@ -1284,6 +1521,7 @@
     let currentPage = 1;
     let activeEditTarget = null;
     let activeDeleteTarget = null;
+    let pendingRegistrationPayload = null;
 
     function safeStorageGet(key) {
       try {
@@ -1338,6 +1576,10 @@
         row.proof || row["Bằng chứng độc quyền"] || row["Minh chứng độc quyền"] || "",
         row.note || row["Lưu ký"] || ""
       );
+      const usageProof = String(
+        row.usageProof || row["Bằng chứng khai lập"] || row["Bằng chứng sử dụng"] || ""
+      ).trim();
+
       return {
         ...row,
         code: row.code || row["Danh thứ"] || "",
@@ -1346,6 +1588,7 @@
         owner: row.owner || row["Chủ danh"] || "",
         fbLink: row.fbLink || row["Duyên kết"] || "",
         createdDate: row.createdDate || row["Khai lập"] || "",
+        usageProof,
         exclusiveStatus: row.exclusiveStatus || row["Danh trạng"] || "Chưa độc quyền",
         exclusiveDate: row.exclusiveDate || row["Nhập tịch"] || "",
         categoryType: normalizeCategoryType(row.categoryType || row["Danh loại"] || row.category),
@@ -1359,6 +1602,12 @@
       const clean = String(proof || "").trim();
       if (!/^https?:\/\//i.test(clean)) return "";
       return `· <a class="fb-link" href="${escapeAttr(clean)}" target="_blank" rel="noopener noreferrer">Bằng chứng độc quyền</a>`;
+    }
+
+    function renderUsageProofLinkHtml(usageProof) {
+      const clean = String(usageProof || "").trim();
+      if (!/^https?:\/\//i.test(clean)) return "";
+      return `· <a class="fb-link" href="${escapeAttr(clean)}" target="_blank" rel="noopener noreferrer">Bằng chứng khai lập</a>`;
     }
 
     function saveToCache(list) {
@@ -1436,6 +1685,7 @@
       document.getElementById("reqEditOwner").value = record.owner || "";
       document.getElementById("reqEditFb").value = record.fbLink || "";
       document.getElementById("reqEditCreated").value = (record.createdDate || "").slice(0, 10) || getTodayIso();
+      document.getElementById("reqEditUsageProofLink").value = record.usageProof || "";
       document.getElementById("reqEditExclusive").value = record.exclusiveStatus || "Chưa độc quyền";
       document.getElementById("reqEditProofLink").value = record.proof || "";
       document.getElementById("reqEditNote").value = record.note || "";
@@ -1464,6 +1714,7 @@
       const proofLink = isExclusive
         ? (document.getElementById("reqEditProofLink").value || "").trim()
         : "";
+      const usageProofLink = (document.getElementById("reqEditUsageProofLink").value || "").trim();
       const reason = document.getElementById("reqEditReason").value.trim();
 
       if (isExclusive && !proofLink) {
@@ -1480,6 +1731,7 @@
         owner: document.getElementById("reqEditOwner").value.trim(),
         fbLink: document.getElementById("reqEditFb").value.trim(),
         createdDate: document.getElementById("reqEditCreated").value || target.createdDate || getTodayIso(),
+        usageProof: usageProofLink,
         exclusiveStatus: document.getElementById("reqEditExclusive").value,
         exclusiveDate: isExclusive
           ? (target.exclusiveDate || getTodayIso())
@@ -1514,6 +1766,7 @@
               targetOwner: target.owner || "",
               reason,
               proof: updatedRecord.proof,
+              usageProof: updatedRecord.usageProof,
               updatedRecordJson: JSON.stringify(updatedRecord)
             }
           })
@@ -1764,6 +2017,7 @@
                       categoryType: recCat,
                       exclusiveStatus: rec.exclusiveStatus,
                       createdDate: rec.createdDate,
+                      usageProof: rec.usageProof,
                       proof: rec.proof,
                       note: rec.note
                     }
@@ -1796,6 +2050,7 @@
               <strong>${escapeHtml(item.name)}</strong>
               ${item.hanzi ? `<span class="catalog-hanzi">[${escapeHtml(item.hanzi)}]</span>` : ""}
               — ${relationText} <strong>${escapeHtml(sourceName)}</strong> · Chủ danh: <strong>${escapeHtml(item.owner || "Chưa rõ")}</strong>
+              ${renderUsageProofLinkHtml(item.usageProof)}
               ${renderProofLinkHtml(item.proof)}
             </div>
             <div style="font-size: 12.5px; color: var(--ink-muted); margin-top: 2px;">
@@ -1824,7 +2079,7 @@
               ${listOfOwner
                 .map(
                   (item) =>
-                    `<li><strong>${escapeHtml(item.name)}</strong> ${item.hanzi ? `<span class="catalog-hanzi">(${escapeHtml(item.hanzi)})</span>` : ""} [${escapeHtml(normalizeCategoryType(item.categoryType))}] — Khai lập: ${escapeHtml(formatDisplayDate(item.createdDate))} · <em>${escapeHtml(item.exclusiveStatus || "Chưa độc quyền")}</em> ${renderProofLinkHtml(item.proof)}${item.note ? `<div class="note-display" style="margin-top: 2px;">${escapeHtml(item.note)}</div>` : ""}</li>`
+                    `<li><strong>${escapeHtml(item.name)}</strong> ${item.hanzi ? `<span class="catalog-hanzi">(${escapeHtml(item.hanzi)})</span>` : ""} [${escapeHtml(normalizeCategoryType(item.categoryType))}] — Khai lập: ${escapeHtml(formatDisplayDate(item.createdDate))} · <em>${escapeHtml(item.exclusiveStatus || "Chưa độc quyền")}</em> ${renderUsageProofLinkHtml(item.usageProof)} ${renderProofLinkHtml(item.proof)}${item.note ? `<div class="note-display" style="margin-top: 2px;">${escapeHtml(item.note)}</div>` : ""}</li>`
                 )
                 .join("")}
             </ul>
@@ -1860,6 +2115,7 @@
               <span class="pill pill-group" style="margin-left: 4px;">${escapeHtml(normalizeCategoryType(record.categoryType))}</span>
               — Chủ danh: <strong>${escapeHtml(record.owner || "Chưa rõ")}</strong>
               ${record.fbLink ? `· <a class="fb-link" href="${escapeAttr(record.fbLink)}" target="_blank" rel="noopener noreferrer">Duyên kết</a>` : ""}
+              ${renderUsageProofLinkHtml(record.usageProof)}
               ${renderProofLinkHtml(record.proof)}
             </div>
             <div style="font-size: 12.5px; color: var(--ink-muted); margin-top: 2px;">
@@ -2066,8 +2322,10 @@
             chuDanh: rec.owner,
             duyenKet: rec.fbLink,
             khaiLap: rec.createdDate,
+            bangChungKhaiLap: rec.usageProof,
             danhTrang: rec.exclusiveStatus,
             nhapTich: rec.exclusiveDate,
+            bangChungDocQuyen: rec.proof,
             danhLoai: rec.categoryType,
             luuKy: rec.note
           }
@@ -2075,49 +2333,44 @@
       });
     }
 
-    async function handleRegisterSubmit(e) {
-      e.preventDefault();
-      const categoryType = normalizeCategoryType(document.getElementById("regCategory").value);
-      const owner = document.getElementById("regOwner").value.trim();
-      const fbLink = document.getElementById("regFb").value.trim();
-      const khaiLapInput = document.getElementById("regCreatedDate").value;
-      const exclusiveStatus = document.getElementById("regExclusive").value;
-      const isExclusive = exclusiveStatus === "Đã độc quyền";
-      const proofVal = isExclusive
-        ? (document.getElementById("regProofLink").value || "").trim()
-        : "";
-      const note = document.getElementById("regNote").value.trim();
+    function openConfirmRegisterModal(payload) {
+      pendingRegistrationPayload = payload;
+      const namesLabel = payload.entries.map((x) => x.name).join(", ");
+      document.getElementById("confirmRegisterSnapshot").innerHTML = `
+        <strong>Danh loại:</strong> ${escapeHtml(payload.categoryType)}<br/>
+        <strong>Danh tự:</strong> ${escapeHtml(namesLabel)}<br/>
+        <strong>Chủ danh:</strong> ${escapeHtml(payload.owner)}<br/>
+        <strong>Khai lập:</strong> ${escapeHtml(formatDisplayDate(payload.khaiLapDate))} · <strong>Danh trạng:</strong> ${escapeHtml(payload.exclusiveStatus)}
+      `;
+      document.getElementById("confirmRegisterModal").classList.add("open");
+    }
+
+    function closeConfirmRegisterModal() {
+      pendingRegistrationPayload = null;
+      document.getElementById("confirmRegisterModal").classList.remove("open");
+    }
+
+    async function commitConfirmedRegistration(payload) {
+      if (!payload) return;
+      const {
+        categoryType,
+        owner,
+        fbLink,
+        entries,
+        khaiLapDate,
+        usageProofVal,
+        exclusiveStatus,
+        isExclusive,
+        proofVal,
+        note
+      } = payload;
+
       const feedbackEl = document.getElementById("registerFeedback");
       const btn = document.getElementById("submitRegBtn");
-
-      if (!owner || !fbLink) return;
-      if (isExclusive && !proofVal) {
-        alert("Vui lòng nhập link bằng chứng độc quyền khi chọn trạng thái Đã độc quyền.");
-        document.getElementById("regProofLink").focus();
-        return;
-      }
-
-      let entries = [];
-      if (categoryType === "Cá nhân") {
-        const singleName = (document.getElementById("regName").value || "").trim();
-        const singleHanzi = (document.getElementById("regHanzi").value || "").trim();
-        if (!singleName) {
-          alert("Vui lòng nhập Danh tự Hán Việt.");
-          return;
-        }
-        entries = [{ name: singleName, hanzi: singleHanzi }];
-      } else {
-        entries = getAllDraftNamesAndHanzi().filter((item) => item.name);
-        if (entries.length === 0) {
-          alert("Vui lòng nhập ít nhất một Danh tự Hán Việt.");
-          return;
-        }
-      }
 
       const linked = isLinkedCategory(categoryType);
       const fullGroupMembers = linked ? entries.map((x) => x.name) : [];
       const groupId = linked ? (categoryType === "Tên đôi" ? "PAIR-" : "GRP-") + Date.now() : "";
-      const khaiLapDate = khaiLapInput || getTodayIso();
       const exclusiveDate = isExclusive ? getTodayIso() : "";
       const groupPrefix = categoryType === "Tên đôi" ? "Tên đôi" : "Bộ tập thể";
 
@@ -2139,6 +2392,7 @@
           groupMembers: fullGroupMembers,
           fbLink,
           createdDate: khaiLapDate,
+          usageProof: usageProofVal,
           exclusiveStatus,
           exclusiveDate,
           proof: proofVal,
@@ -2190,6 +2444,58 @@
       document.getElementById("liveConflictBoxSingle").innerHTML = "";
     }
 
+    function handleRegisterSubmit(e) {
+      e.preventDefault();
+      const categoryType = normalizeCategoryType(document.getElementById("regCategory").value);
+      const owner = document.getElementById("regOwner").value.trim();
+      const fbLink = document.getElementById("regFb").value.trim();
+      const khaiLapInput = document.getElementById("regCreatedDate").value;
+      const usageProofVal = (document.getElementById("regUsageProofLink").value || "").trim();
+      const exclusiveStatus = document.getElementById("regExclusive").value;
+      const isExclusive = exclusiveStatus === "Đã độc quyền";
+      const proofVal = isExclusive
+        ? (document.getElementById("regProofLink").value || "").trim()
+        : "";
+      const note = document.getElementById("regNote").value.trim();
+
+      if (!owner || !fbLink) return;
+      if (isExclusive && !proofVal) {
+        alert("Vui lòng nhập link bằng chứng độc quyền khi chọn trạng thái Đã độc quyền.");
+        document.getElementById("regProofLink").focus();
+        return;
+      }
+
+      let entries = [];
+      if (categoryType === "Cá nhân") {
+        const singleName = (document.getElementById("regName").value || "").trim();
+        const singleHanzi = (document.getElementById("regHanzi").value || "").trim();
+        if (!singleName) {
+          alert("Vui lòng nhập Danh tự Hán Việt.");
+          return;
+        }
+        entries = [{ name: singleName, hanzi: singleHanzi }];
+      } else {
+        entries = getAllDraftNamesAndHanzi().filter((item) => item.name);
+        if (entries.length === 0) {
+          alert("Vui lòng nhập ít nhất một Danh tự Hán Việt.");
+          return;
+        }
+      }
+
+      openConfirmRegisterModal({
+        categoryType,
+        owner,
+        fbLink,
+        entries,
+        khaiLapDate: khaiLapInput || getTodayIso(),
+        usageProofVal,
+        exclusiveStatus,
+        isExclusive,
+        proofVal,
+        note
+      });
+    }
+
     function getFilteredCatalog() {
       const kw = (document.getElementById("catalogFilterInput").value || "").trim().toLowerCase();
       const kwStripped = stripDiacritics(kw);
@@ -2206,7 +2512,7 @@
         }
         if (!kw) return true;
         const membersText = Array.isArray(item.groupMembers) ? item.groupMembers.join(" ") : "";
-        const hay = `${item.code || ""} ${item.name || ""} ${item.hanzi || ""} ${item.owner || ""} ${item.note || ""} ${item.proof || ""} ${itemCat} ${membersText}`;
+        const hay = `${item.code || ""} ${item.name || ""} ${item.hanzi || ""} ${item.owner || ""} ${item.note || ""} ${item.usageProof || ""} ${item.proof || ""} ${itemCat} ${membersText}`;
         return hay.toLowerCase().includes(kw) || stripDiacritics(hay).includes(kwStripped);
       });
     }
@@ -2341,6 +2647,7 @@
             <div class="catalog-meta">
               Chủ danh: <strong>${escapeHtml(item.owner || "Chưa rõ")}</strong>
               ${item.fbLink ? `· <a class="fb-link" href="${escapeAttr(item.fbLink)}" target="_blank" rel="noopener noreferrer">Duyên kết</a>` : ""}
+              ${renderUsageProofLinkHtml(item.usageProof)}
               ${renderProofLinkHtml(item.proof)}
               ${otherMembers.length > 0 ? `<br/>${peerTitle}: <strong>${escapeHtml(otherMembers.join(", "))}</strong>` : ""}
               ${item.note ? `<div class="note-display" style="margin-top: 4px;">Lưu ký: ${escapeHtml(item.note)}</div>` : ""}
@@ -2493,6 +2800,13 @@
       regHanziInput.addEventListener("input", debouncedConflict);
       document.getElementById("registerForm").addEventListener("submit", handleRegisterSubmit);
 
+      document.getElementById("cancelConfirmRegisterBtn").addEventListener("click", closeConfirmRegisterModal);
+      document.getElementById("acceptConfirmRegisterBtn").addEventListener("click", async () => {
+        const payload = pendingRegistrationPayload;
+        closeConfirmRegisterModal();
+        await commitConfirmedRegistration(payload);
+      });
+
       const filterInput = document.getElementById("catalogFilterInput");
       const catFilterSelect = document.getElementById("catalogCategoryFilter");
       const statusFilter = document.getElementById("catalogStatusFilter");
@@ -2549,9 +2863,9 @@
       });
 
       document.getElementById("exportCsvBtn").addEventListener("click", () => {
-        const headers = ["Danh thứ", "Danh tự Hán Việt", "Hán tự", "Chủ danh", "Duyên kết", "Khai lập", "Danh trạng", "Nhập tịch", "Danh loại", "Bằng chứng độc quyền", "Lưu ký"];
+        const headers = ["Danh thứ", "Danh tự Hán Việt", "Hán tự", "Chủ danh", "Duyên kết", "Khai lập", "Bằng chứng khai lập", "Danh trạng", "Nhập tịch", "Danh loại", "Bằng chứng độc quyền", "Lưu ký"];
         const rows = records.map((r) => [
-          r.code, r.name, r.hanzi, r.owner, r.fbLink, r.createdDate, r.exclusiveStatus, r.exclusiveDate, normalizeCategoryType(r.categoryType), r.proof, r.note
+          r.code, r.name, r.hanzi, r.owner, r.fbLink, r.createdDate, r.usageProof, r.exclusiveStatus, r.exclusiveDate, normalizeCategoryType(r.categoryType), r.proof, r.note
         ].map((v) => `"${String(v || "").replace(/"/g, '""')}"`).join(","));
         const csvContent = "\uFEFF" + [headers.join(","), ...rows].join("\n");
         const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
@@ -2604,6 +2918,7 @@
             groupMembers: [],
             fbLink: "",
             createdDate: "2025-11-01",
+            usageProof: "",
             exclusiveStatus: i % 4 === 0 ? "Đã độc quyền" : "Chưa độc quyền",
             exclusiveDate: i % 4 === 0 ? "2025-11-05" : "",
             proof: "",
