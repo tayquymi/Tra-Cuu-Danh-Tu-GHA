@@ -929,6 +929,26 @@
       line-height: 1.55;
     }
 
+    .verify-notice-body {
+      font-size: 13.5px;
+      line-height: 1.65;
+      color: var(--ink-main);
+    }
+
+    .verify-notice-body p {
+      margin: 0 0 10px;
+    }
+
+    .verify-notice-highlight {
+      margin: 12px 0 0;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: var(--amber-bg);
+      border: 1px solid #e3b26b;
+      color: var(--amber);
+      font-weight: 600;
+    }
+
     @media (max-width: 780px) {
       .tabs-nav {
         grid-template-columns: repeat(2, 1fr);
@@ -1271,6 +1291,32 @@
     </footer>
   </div>
 
+  <!-- Modal thông báo quy trình xác thực sau khi gửi yêu cầu sửa / xóa -->
+  <div class="modal-backdrop" id="requestVerifyNoticeModal" role="dialog" aria-modal="true" aria-labelledby="requestVerifyNoticeTitle">
+    <div class="modal-card">
+      <h3 id="requestVerifyNoticeTitle" style="margin: 0 0 10px; font-family: 'Cormorant Garamond', serif; font-size: 24px; color: var(--crimson-dark);">
+        THÔNG BÁO VỀ QUY TRÌNH XÁC THỰC YÊU CẦU
+      </h3>
+      <div class="verify-notice-body">
+        <p>
+          Sau khi gửi yêu cầu chỉnh sửa hoặc xóa danh tự trên hệ thống, quý người dùng vui lòng kiểm tra hộp thư Facebook của tài khoản đã đăng ký thông qua đường liên kết cung cấp trước đó.
+        </p>
+        <p>
+          Trong vòng 01 ngày kể từ thời điểm gửi yêu cầu, Admin sẽ chủ động gửi tin nhắn xác thực cuối cùng nhằm xác nhận chính chủ và hoàn tất thủ tục xét duyệt.
+        </p>
+        <p>
+          Kính mong quý người dùng chú ý kiểm tra tin nhắn, bao gồm cả mục tin nhắn chờ, để không bỏ lỡ yêu cầu xác thực từ đội ngũ quản trị.
+        </p>
+        <p class="verify-notice-highlight">
+          Lưu ý: Yêu cầu chỉnh sửa/xóa chỉ được tiến hành xét duyệt sau khi hoàn tất bước xác thực.
+        </p>
+      </div>
+      <div style="display: flex; justify-content: flex-end; margin-top: 16px;">
+        <button type="button" class="primary-btn" id="acceptVerifyNoticeBtn" style="width: auto; padding: 8px 22px;">Đồng ý</button>
+      </div>
+    </div>
+  </div>
+
   <!-- Modal xác nhận hoàn tất hồ sơ trước khi lưu -->
   <div class="modal-backdrop" id="confirmRegisterModal" role="dialog" aria-modal="true" aria-labelledby="confirmRegisterModalTitle">
     <div class="modal-card">
@@ -1522,6 +1568,7 @@
     let activeEditTarget = null;
     let activeDeleteTarget = null;
     let pendingRegistrationPayload = null;
+    let pendingCatalogNoticeHtml = "";
 
     function safeStorageGet(key) {
       try {
@@ -1665,6 +1712,19 @@
       if (el) el.innerHTML = html;
     }
 
+    function openRequestVerifyNotice(noticeHtml) {
+      pendingCatalogNoticeHtml = noticeHtml || "";
+      document.getElementById("requestVerifyNoticeModal").classList.add("open");
+    }
+
+    function closeRequestVerifyNotice() {
+      document.getElementById("requestVerifyNoticeModal").classList.remove("open");
+      if (pendingCatalogNoticeHtml) {
+        showCatalogNotice(pendingCatalogNoticeHtml);
+        pendingCatalogNoticeHtml = "";
+      }
+    }
+
     function syncExclusiveProofUI(selectEl, boxEl, linkInputEl) {
       const isExclusive = selectEl.value === "Đã độc quyền";
       boxEl.style.display = isExclusive ? "block" : "none";
@@ -1774,8 +1834,8 @@
 
         const currentName = target.name;
         closeDirectEditRequestModal();
-        showCatalogNotice(`<div class="level-group" style="border-color: var(--jade); background: var(--jade-bg); color: var(--jade); margin-bottom: 0;">
-          ✓ Đã gửi yêu cầu sửa hồ sơ "<strong>${escapeHtml(currentName)}</strong>" (đề xuất thành "<strong>${escapeHtml(updatedRecord.name)}</strong>") sang tab <strong>Yêu cầu</strong> trên Google Sheets. Khi admin duyệt, thông tin sẽ tự động được cập nhật.
+        openRequestVerifyNotice(`<div class="level-group" style="border-color: var(--jade); background: var(--jade-bg); color: var(--jade); margin-bottom: 0;">
+          ✓ Đã gửi yêu cầu sửa hồ sơ "<strong>${escapeHtml(currentName)}</strong>" (đề xuất thành "<strong>${escapeHtml(updatedRecord.name)}</strong>") sang tab <strong>Yêu cầu</strong> trên Google Sheets. Vui lòng hoàn tất xác thực qua tin nhắn Facebook để yêu cầu được xét duyệt.
         </div>`);
       } catch (err) {
         alert("Gửi yêu cầu chưa thành công, bạn vui lòng thử lại.");
@@ -1841,8 +1901,8 @@
 
         const delName = record.name;
         closeDeleteRequestModal();
-        showCatalogNotice(`<div class="level-group" style="border-color: var(--jade); background: var(--jade-bg); color: var(--jade); margin-bottom: 0;">
-          ✓ Đã gửi yêu cầu xóa hồ sơ "<strong>${escapeHtml(delName)}</strong>" vào tab <strong>Yêu cầu</strong> trên Google Sheets để admin kiểm duyệt.
+        openRequestVerifyNotice(`<div class="level-group" style="border-color: var(--jade); background: var(--jade-bg); color: var(--jade); margin-bottom: 0;">
+          ✓ Đã gửi yêu cầu xóa hồ sơ "<strong>${escapeHtml(delName)}</strong>" vào tab <strong>Yêu cầu</strong> trên Google Sheets. Vui lòng hoàn tất xác thực qua tin nhắn Facebook để yêu cầu được xét duyệt.
         </div>`);
       } catch (err) {
         alert("Gửi yêu cầu chưa thành công, bạn vui lòng thử lại.");
@@ -2799,6 +2859,8 @@
       regNameInput.addEventListener("input", debouncedConflict);
       regHanziInput.addEventListener("input", debouncedConflict);
       document.getElementById("registerForm").addEventListener("submit", handleRegisterSubmit);
+
+      document.getElementById("acceptVerifyNoticeBtn").addEventListener("click", closeRequestVerifyNotice);
 
       document.getElementById("cancelConfirmRegisterBtn").addEventListener("click", closeConfirmRegisterModal);
       document.getElementById("acceptConfirmRegisterBtn").addEventListener("click", async () => {
