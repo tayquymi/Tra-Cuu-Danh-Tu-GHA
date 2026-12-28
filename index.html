@@ -2914,12 +2914,11 @@ body{margin:0!important;background:#102d2b!important}
       }
 
       document.getElementById("openAccountLoginBtn")?.addEventListener("click", function () {
-        document.getElementById("authSignInBtn")?.click();
-        document.getElementById("authModal")?.classList.add("open");
+        document.getElementById("authOpenBtn")?.click();
       });
       document.getElementById("openAccountSignupBtn")?.addEventListener("click", function () {
-        document.getElementById("authSignUpBtn")?.click();
-        document.getElementById("authModal")?.classList.add("open");
+        document.getElementById("authOpenBtn")?.click();
+        document.getElementById("authDisplayName")?.focus();
       });
 
       document.addEventListener("click", function (event) {
