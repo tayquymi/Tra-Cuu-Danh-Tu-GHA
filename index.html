@@ -1780,7 +1780,241 @@
       .scene-actions { flex-direction:column; align-items:flex-start; }
     }
 
-  </style>
+  
+    /* DUNHUANG VISUAL REFRESH — presentation only */
+    :root {
+      --paper-bg:#eee6d4;
+      --paper-card:#f8f1e2;
+      --paper-warm:#e5d6b8;
+      --paper-border:#b99a61;
+      --ink-main:#20352f;
+      --ink-muted:#64736a;
+      --crimson:#a64a38;
+      --crimson-dark:#71352e;
+      --gold:#c8a45b;
+      --gold-soft:#ead9a9;
+      --jade:#245b4d;
+      --jade-bg:#e4eee5;
+    }
+    body {
+      background:
+        radial-gradient(ellipse at 12% 8%,rgba(205,177,117,.22),transparent 30%),
+        radial-gradient(ellipse at 88% 28%,rgba(41,91,76,.10),transparent 32%),
+        linear-gradient(135deg,#e8dfca,#f4eddf 48%,#e7deca);
+      color:var(--ink-main);
+    }
+    .top-fretwork {
+      background:linear-gradient(90deg,#183d36,#28584b 50%,#183d36);
+      border-bottom:1px solid rgba(211,176,102,.75);
+    }
+    .hero-frame {
+      background:linear-gradient(145deg,rgba(250,245,231,.97),rgba(231,218,188,.96));
+      border-color:#b9985c;
+      box-shadow:0 18px 48px rgba(29,54,45,.13),inset 0 0 0 5px rgba(255,255,255,.24);
+    }
+    .hero-frame:before,.hero-frame:after {border-color:rgba(174,139,71,.48)}
+    .hero-title {color:#234b40;text-shadow:0 2px 0 rgba(255,255,255,.5)}
+    .hero-hanzi {color:#a34a38}
+    .tabs-nav {
+      position:relative;
+      background:linear-gradient(110deg,#173d35,#24584b 52%,#173d35);
+      border:1px solid #b89555;
+      box-shadow:0 12px 30px rgba(25,52,43,.18),inset 0 1px rgba(255,255,255,.12);
+      padding:10px 12px;
+    }
+    .nav-brand b {color:#f1e4c4}
+    .nav-brand small {color:#c9b98f}
+    .nav-brand-seal {background:#a74737;border-color:#d5b36c;color:#fff2d4}
+    .nav-links {gap:7px}
+    .tab-btn {
+      position:relative;isolation:isolate;overflow:hidden;
+      border:1px solid transparent;border-radius:3px;
+      color:#eee4ce;background:transparent;
+      transition:color .35s ease,background .35s ease,border-color .35s ease,transform .35s ease,box-shadow .35s ease;
+    }
+    .tab-btn:before {
+      content:"";position:absolute;z-index:-1;inset:0;
+      background:linear-gradient(110deg,transparent 12%,rgba(255,255,255,.24) 48%,transparent 82%);
+      transform:translateX(-130%);transition:transform .65s ease;
+    }
+    .tab-btn:hover:before {transform:translateX(130%)}
+    .tab-btn:hover {color:#fff4d7;border-color:rgba(224,190,119,.45);transform:translateY(-1px)}
+    .tab-btn.active {
+      color:#24483d;background:linear-gradient(135deg,#f2e4bd,#d7b66e);
+      border-color:#f1d99b;box-shadow:0 3px 12px rgba(0,0,0,.18),inset 0 1px rgba(255,255,255,.7);
+      font-weight:700;
+    }
+    .tab-btn.active:after {
+      content:"";position:absolute;left:18%;right:18%;bottom:3px;height:1px;
+      background:rgba(91,61,28,.55);
+    }
+    .panel {
+      border:1px solid rgba(176,145,83,.55);
+      background:linear-gradient(145deg,rgba(250,246,235,.97),rgba(239,231,211,.97));
+      box-shadow:0 16px 42px rgba(32,54,44,.09);
+    }
+    .panel.active {
+      animation:dunhuangPageIn .68s cubic-bezier(.2,.72,.2,1) both;
+      will-change:opacity,transform,filter,clip-path;
+    }
+    @keyframes dunhuangPageIn {
+      0% {opacity:0;transform:translate3d(0,18px,0) scale(.988);filter:blur(5px);clip-path:inset(3% 0 0 0)}
+      58% {opacity:1;filter:blur(0);clip-path:inset(0)}
+      100% {transform:translate3d(0,0,0) scale(1);filter:blur(0);clip-path:inset(0)}
+    }
+    .home-mist-scene {
+      background:
+        radial-gradient(ellipse at 76% 17%,rgba(226,194,126,.25),transparent 19%),
+        linear-gradient(125deg,#163c37 0%,#24564a 52%,#173a36 100%);
+      border:1px solid rgba(195,158,88,.65);
+      box-shadow:0 18px 45px rgba(22,54,44,.2);
+    }
+    .scene-copy h2 {color:#f3e6c8;text-shadow:0 3px 18px rgba(0,0,0,.22)}
+    .scene-copy h2 em {color:#e2bd76}
+    .scene-kicker,.scene-chinese {color:#e0c58d}
+    .scene-intro {color:#eee6d4}
+    .scene-seal {background:#a74737;border-color:#d9b96f;box-shadow:0 5px 18px rgba(0,0,0,.2)}
+    .scene-primary {background:linear-gradient(135deg,#d7b66e,#f0dfad);color:#24483d;border-color:#f0d99f}
+    .scene-secondary {background:rgba(15,43,37,.28);border-color:#d4b36e;color:#f2e6ca}
+    .home-intro {background:linear-gradient(180deg,#f7f0e1,#eee3cb)}
+    .intro-columns article {border-color:#c6aa70;background:rgba(255,252,242,.78)}
+    .intro-number,.intro-icon {color:#a34a38}
+    .home-dark-band {background:linear-gradient(115deg,#173b35,#244e44 56%,#16372f)}
+    .home-bottom-cta {background:linear-gradient(135deg,#e8d9b5,#d8c18f)}
+    .site-footer {background:linear-gradient(110deg,#142f2b,#21483d,#142f2b);border-top:1px solid #b89555}
+    .site-footer .footer-brand {color:#ead6a1}
+    .section-title,.panel .section-title {color:#24483d}
+    .panel .section-head:after {background:linear-gradient(90deg,#a64a38,#c9a45d,#245b4d)}
+    .panel .primary-btn {background:linear-gradient(135deg,#8d3e34,#a9503c);border-color:#c89e5a}
+    .panel .catalog-item {border-color:#d2bd91;border-left-color:#b78e4d;background:rgba(255,253,246,.92)}
+    .panel .input-control:focus,.panel .textarea-control:focus,.panel .select-control:focus {border-color:#b18c4c;outline:2px solid rgba(177,140,76,.16)}
+    @media (prefers-reduced-motion:reduce) {
+      .panel.active {animation:none;will-change:auto}
+      .tab-btn,.tab-btn:before {transition:none}
+    }
+    @media(max-width:760px) {
+      .tabs-nav {box-shadow:0 8px 22px rgba(25,52,43,.16)}
+      .nav-links {grid-template-columns:repeat(3,minmax(0,1fr))}
+      .tab-btn.active {transform:none}
+    }
+
+  
+    /* DUNHUANG DETAILS — silk ribbons, mural glow and refined typography */
+    .home-mist-scene {
+      isolation:isolate;
+      overflow:hidden;
+      background:
+        radial-gradient(ellipse at 78% 15%,rgba(233,198,123,.25),transparent 20%),
+        radial-gradient(ellipse at 12% 92%,rgba(184,138,45,.13),transparent 30%),
+        linear-gradient(125deg,#153a35 0%,#285b4d 48%,#173b35 100%);
+    }
+    .home-mist-scene:before,.home-mist-scene:after {
+      content:"";position:absolute;pointer-events:none;z-index:1;
+      width:58%;height:42%;border:1px solid rgba(226,190,119,.3);
+      border-radius:58% 42% 63% 37%/55% 48% 52% 45%;
+      transform:rotate(-17deg);filter:drop-shadow(0 0 12px rgba(222,186,112,.12));
+    }
+    .home-mist-scene:before {top:-19%;right:-13%;box-shadow:0 0 0 12px rgba(226,190,119,.045),0 0 0 26px rgba(226,190,119,.035)}
+    .home-mist-scene:after {bottom:-29%;left:-17%;width:66%;height:50%;transform:rotate(18deg);box-shadow:0 0 0 14px rgba(226,190,119,.04),0 0 0 30px rgba(226,190,119,.025)}
+    .scene-art {opacity:.8;filter:saturate(.78) sepia(.13)}
+    .scene-moon {
+      background:radial-gradient(circle at 38% 35%,#f5e6bd 0,#d8b66e 52%,rgba(216,182,110,.08) 72%,transparent 74%);
+      box-shadow:0 0 50px rgba(222,190,122,.19);
+    }
+    .scene-copy {z-index:3}
+    .scene-copy h2 {letter-spacing:.075em}
+    .scene-seal {transform:rotate(-5deg);border-radius:3px;outline:1px solid rgba(239,215,163,.5);outline-offset:4px}
+    .scene-bottom-note,.scene-side-note {z-index:3;color:#e3cb98}
+    .home-intro,.intro-columns article,.home-bottom-cta {position:relative}
+    .intro-columns article:before {
+      content:"";position:absolute;top:0;left:18px;right:18px;height:2px;
+      background:linear-gradient(90deg,transparent,#c6a15b,transparent);opacity:.8
+    }
+    .home-dark-band {position:relative;overflow:hidden}
+    .home-dark-band:after {
+      content:"";position:absolute;right:-65px;top:-95px;width:260px;height:260px;
+      border:1px solid rgba(221,190,124,.2);border-radius:50%;
+      box-shadow:0 0 0 15px rgba(221,190,124,.035),0 0 0 32px rgba(221,190,124,.025);
+      pointer-events:none
+    }
+    .home-bottom-cta {border:1px solid rgba(170,135,72,.6);box-shadow:inset 0 0 0 5px rgba(255,255,255,.15)}
+    .stats-grid .stat-card {border-color:rgba(179,147,86,.55)}
+    .sync-bar {border-color:rgba(179,147,86,.5)}
+    @media(max-width:760px) {
+      .scene-copy h2 {letter-spacing:.035em}
+      .home-mist-scene:before {width:80%;right:-28%}
+    }
+
+  
+    /* REFINED PANELS — search, registration, member and administration */
+    .panel .field-group { margin: 20px 0 23px; }
+    .panel .field-label {
+      display:block; margin:0 0 9px; color:#40564d;
+      font:600 14px/1.65 'Noto Serif SC',serif; letter-spacing:.025em;
+    }
+    .panel .field-hint { color:#827965; font-size:12px; line-height:1.8; margin-top:7px; }
+    .panel .input-control,.panel .textarea-control,.panel .select-control {
+      width:100%; min-height:48px; padding:12px 15px;
+      color:#303b36; background:rgba(255,254,249,.96);
+      border:1px solid #d6c7a7; border-radius:5px;
+      font:14px/1.65 'Plus Jakarta Sans',sans-serif;
+      box-shadow:inset 0 1px 2px rgba(57,47,29,.035);
+      transition:border-color .2s,box-shadow .2s,background .2s;
+    }
+    .panel .textarea-control { min-height:126px; resize:vertical; }
+    .panel .input-control:hover,.panel .textarea-control:hover,.panel .select-control:hover {
+      border-color:#b99b65; background:#fffefa;
+    }
+    .panel .input-control:focus,.panel .textarea-control:focus,.panel .select-control:focus {
+      border-color:#9b7942; outline:0; background:#fffefa;
+      box-shadow:0 0 0 3px rgba(185,151,87,.17),0 4px 14px rgba(60,49,30,.045);
+    }
+    .panel .primary-btn {
+      min-height:46px; padding:12px 23px; border:1px solid #c39b5c;
+      border-radius:5px; box-shadow:0 5px 14px rgba(105,48,38,.13);
+      letter-spacing:.035em; transition:transform .18s,box-shadow .18s,filter .18s;
+    }
+    .panel .primary-btn:hover { transform:translateY(-1px);filter:brightness(1.045);box-shadow:0 8px 18px rgba(105,48,38,.17); }
+    .panel .primary-btn:active { transform:translateY(0); }
+    #panel-search #searchInput { min-height:56px; font-size:15px; }
+    #panel-search #searchBtn { min-width:210px; }
+    #panel-search .rules-box {
+      margin-top:34px; padding:22px 24px; border:1px solid #d8c69e;
+      border-radius:7px; background:linear-gradient(135deg,rgba(244,237,219,.9),rgba(250,247,237,.95));
+    }
+    #panel-search .rules-title { color:#315344; font:600 18px 'Noto Serif SC',serif; }
+    #panel-search .rule-item { padding:10px 0; border-bottom:1px dashed rgba(157,129,77,.25); line-height:1.8; }
+    #panel-search .rule-item:last-child { border-bottom:0; }
+    #panel-register form { max-width:900px; }
+    #panel-register .group-box,#panel-register .proof-box {
+      padding:17px 19px; border:1px solid #d9c9a8; border-radius:6px;
+      background:rgba(245,239,224,.72);
+    }
+    #panel-register .proof-box { margin-top:15px; }
+    #panel-register .req { color:#a04437; }
+    #panel-register #submitRegBtn { min-width:240px; margin-top:8px; }
+    #searchResults:empty,#registerFeedback:empty { display:none; }
+    .panel .catalog-item,.panel .member-pair-card,.panel .level-group,
+    #panel-admin .admin-request-card {
+      border-radius:7px; box-shadow:0 5px 16px rgba(55,49,34,.045);
+    }
+    #panel-admin .admin-request-card { padding:19px 21px; }
+    #panel-admin .admin-request-detail { border-radius:5px; }
+    #panel-admin .admin-status { padding:5px 11px; border:1px solid rgba(180,145,78,.25); }
+    #panel-history .section-head,#panel-notifications .section-head { margin-bottom:24px; }
+    .panel button:focus-visible,.tab-btn:focus-visible {
+      outline:3px solid rgba(180,143,75,.55); outline-offset:3px;
+    }
+    @media(max-width:760px) {
+      .panel .field-group { margin:17px 0 20px; }
+      .panel .input-control,.panel .textarea-control,.panel .select-control { min-height:46px; }
+      #panel-search .rules-box { padding:17px 15px; }
+      #panel-search #searchBtn,#panel-register #submitRegBtn { width:100%;min-width:0; }
+      #panel-register .group-box,#panel-register .proof-box { padding:14px; }
+      #panel-admin .admin-request-card { padding:15px; }
+    }
+
+    </style>
 </head>
 <body>
   <div class="top-fretwork"></div>
@@ -1878,7 +2112,7 @@
             <div class="scene-seal">百<br/><small>名</small></div>
             <h2>BÁCH DANH<br/><em>THANH GIÁM</em></h2>
             <p class="scene-chinese">山河入卷 · 名字 lưu truyền</p>
-            <p class="scene-intro">Chữ ví ngọc lành - Rạng ngời bách danh - Tên tựa hoa nở - Gin giữ thanh danh</p>
+            <p class="scene-intro">Chữ ví ngọc lành - Rạng ngời bách danh - Tên tựa hoa nở - Gìn giữ thanh danh</p>
             <div class="scene-actions">
               <button type="button" class="scene-primary" data-tab="search">Bắt đầu tra cứu <span>↗</span></button>
               <button type="button" class="scene-secondary" data-tab="register">Thỉnh danh đăng ký</button>
@@ -2525,12 +2759,28 @@
     (function bindTabNavigation() {
       function activateTab(tabName) {
         if (!tabName) return;
+        const nextPanel = document.getElementById("panel-" + tabName);
+        if (!nextPanel) return;
+        const currentPanel = document.querySelector(".panel.active");
+        if (currentPanel === nextPanel) return;
+
         document.querySelectorAll(".tab-btn").forEach(function (btn) {
           btn.classList.toggle("active", btn.getAttribute("data-tab") === tabName);
         });
-        document.querySelectorAll(".panel").forEach(function (panel) {
-          panel.classList.toggle("active", panel.id === "panel-" + tabName);
-        });
+
+        if (currentPanel) {
+          currentPanel.classList.remove("active");
+          currentPanel.setAttribute("aria-hidden", "true");
+        }
+        nextPanel.classList.remove("active");
+        nextPanel.setAttribute("aria-hidden", "false");
+        void nextPanel.offsetWidth;
+        nextPanel.classList.add("active");
+
+        const nav = document.querySelector(".tabs-nav");
+        if (nav && window.matchMedia("(max-width: 760px)").matches) {
+          nav.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        }
       }
 
       document.addEventListener("click", function (event) {
@@ -5307,3 +5557,5 @@
       // Không tự động ghi đè dữ liệu Supabase bằng Google Sheets trong giai đoạn chuyển đổi.
     });
   </script>
+</body>
+</html>
