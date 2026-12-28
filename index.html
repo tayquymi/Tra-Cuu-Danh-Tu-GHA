@@ -1945,7 +1945,76 @@
       .home-mist-scene:before {width:80%;right:-28%}
     }
 
-  </style>
+  
+    /* REFINED PANELS — search, registration, member and administration */
+    .panel .field-group { margin: 20px 0 23px; }
+    .panel .field-label {
+      display:block; margin:0 0 9px; color:#40564d;
+      font:600 14px/1.65 'Noto Serif SC',serif; letter-spacing:.025em;
+    }
+    .panel .field-hint { color:#827965; font-size:12px; line-height:1.8; margin-top:7px; }
+    .panel .input-control,.panel .textarea-control,.panel .select-control {
+      width:100%; min-height:48px; padding:12px 15px;
+      color:#303b36; background:rgba(255,254,249,.96);
+      border:1px solid #d6c7a7; border-radius:5px;
+      font:14px/1.65 'Plus Jakarta Sans',sans-serif;
+      box-shadow:inset 0 1px 2px rgba(57,47,29,.035);
+      transition:border-color .2s,box-shadow .2s,background .2s;
+    }
+    .panel .textarea-control { min-height:126px; resize:vertical; }
+    .panel .input-control:hover,.panel .textarea-control:hover,.panel .select-control:hover {
+      border-color:#b99b65; background:#fffefa;
+    }
+    .panel .input-control:focus,.panel .textarea-control:focus,.panel .select-control:focus {
+      border-color:#9b7942; outline:0; background:#fffefa;
+      box-shadow:0 0 0 3px rgba(185,151,87,.17),0 4px 14px rgba(60,49,30,.045);
+    }
+    .panel .primary-btn {
+      min-height:46px; padding:12px 23px; border:1px solid #c39b5c;
+      border-radius:5px; box-shadow:0 5px 14px rgba(105,48,38,.13);
+      letter-spacing:.035em; transition:transform .18s,box-shadow .18s,filter .18s;
+    }
+    .panel .primary-btn:hover { transform:translateY(-1px);filter:brightness(1.045);box-shadow:0 8px 18px rgba(105,48,38,.17); }
+    .panel .primary-btn:active { transform:translateY(0); }
+    #panel-search #searchInput { min-height:56px; font-size:15px; }
+    #panel-search #searchBtn { min-width:210px; }
+    #panel-search .rules-box {
+      margin-top:34px; padding:22px 24px; border:1px solid #d8c69e;
+      border-radius:7px; background:linear-gradient(135deg,rgba(244,237,219,.9),rgba(250,247,237,.95));
+    }
+    #panel-search .rules-title { color:#315344; font:600 18px 'Noto Serif SC',serif; }
+    #panel-search .rule-item { padding:10px 0; border-bottom:1px dashed rgba(157,129,77,.25); line-height:1.8; }
+    #panel-search .rule-item:last-child { border-bottom:0; }
+    #panel-register form { max-width:900px; }
+    #panel-register .group-box,#panel-register .proof-box {
+      padding:17px 19px; border:1px solid #d9c9a8; border-radius:6px;
+      background:rgba(245,239,224,.72);
+    }
+    #panel-register .proof-box { margin-top:15px; }
+    #panel-register .req { color:#a04437; }
+    #panel-register #submitRegBtn { min-width:240px; margin-top:8px; }
+    #searchResults:empty,#registerFeedback:empty { display:none; }
+    .panel .catalog-item,.panel .member-pair-card,.panel .level-group,
+    #panel-admin .admin-request-card {
+      border-radius:7px; box-shadow:0 5px 16px rgba(55,49,34,.045);
+    }
+    #panel-admin .admin-request-card { padding:19px 21px; }
+    #panel-admin .admin-request-detail { border-radius:5px; }
+    #panel-admin .admin-status { padding:5px 11px; border:1px solid rgba(180,145,78,.25); }
+    #panel-history .section-head,#panel-notifications .section-head { margin-bottom:24px; }
+    .panel button:focus-visible,.tab-btn:focus-visible {
+      outline:3px solid rgba(180,143,75,.55); outline-offset:3px;
+    }
+    @media(max-width:760px) {
+      .panel .field-group { margin:17px 0 20px; }
+      .panel .input-control,.panel .textarea-control,.panel .select-control { min-height:46px; }
+      #panel-search .rules-box { padding:17px 15px; }
+      #panel-search #searchBtn,#panel-register #submitRegBtn { width:100%;min-width:0; }
+      #panel-register .group-box,#panel-register .proof-box { padding:14px; }
+      #panel-admin .admin-request-card { padding:15px; }
+    }
+
+    </style>
 </head>
 <body>
   <div class="top-fretwork"></div>
