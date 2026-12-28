@@ -2131,6 +2131,50 @@ body{margin:0!important;background:#102d2b!important}
 }
 @media(prefers-reduced-motion:reduce){.panel.active,.panel.leaving{animation:none!important}}
 </style>
+
+<style id="dunhuang-layout-hotfix-20261228">
+/* Final viewport layout: keep the navigation visible and move only the chapter panels. */
+html,body{position:relative!important;width:100%!important;height:100%!important;min-height:0!important;margin:0!important;padding:0!important;overflow:hidden!important}
+body{background:#102d2b!important}
+.container{position:fixed!important;inset:0!important;width:100%!important;height:100%!important;min-height:0!important;max-width:none!important;margin:0!important;padding:0!important;overflow:hidden!important}
+.container>.palace-roof-wrap{display:none!important}
+.container>.hero-frame{position:fixed!important;display:flex!important;top:0!important;left:0!important;right:0!important;bottom:auto!important;width:100%!important;height:56px!important;margin:0!important;padding:0 28px!important;z-index:100!important}
+.container>.tabs-nav{position:fixed!important;display:flex!important;top:56px!important;left:0!important;right:0!important;bottom:auto!important;width:100%!important;height:64px!important;min-height:64px!important;margin:0!important;padding:0 28px!important;z-index:99!important}
+.container>.tabs-nav .nav-links{display:flex!important;visibility:visible!important;opacity:1!important;flex:1 1 auto!important;min-width:0!important;overflow-x:auto!important;white-space:nowrap!important}
+.container>.tabs-nav .tab-btn{display:inline-flex!important;align-items:center!important;justify-content:center!important;visibility:visible!important;opacity:1!important}
+.container>.panel{position:fixed!important;display:none!important;top:120px!important;left:0!important;right:0!important;bottom:0!important;width:100%!important;height:calc(100dvh - 120px)!important;min-height:0!important;max-height:none!important;margin:0!important;padding:24px clamp(16px,4vw,64px) 36px!important;overflow-x:hidden!important;overflow-y:auto!important;overscroll-behavior:contain!important;box-sizing:border-box!important;z-index:10!important;transform:none}
+.container>.panel.active{display:block!important;animation:ghaChapterIn .55s cubic-bezier(.2,.75,.2,1) both!important}
+.container>.panel.leaving{display:block!important;pointer-events:none!important;animation:ghaChapterOut .38s ease both!important}
+@keyframes ghaChapterIn{from{opacity:0;transform:translate3d(7vw,0,0)}to{opacity:1;transform:translate3d(0,0,0)}}
+@keyframes ghaChapterOut{from{opacity:1;transform:translate3d(0,0,0)}to{opacity:0;transform:translate3d(-5vw,0,0)}}
+#panel-notice{padding:0!important;overflow:hidden!important;background:#102d2b!important}
+#panel-notice>.home-landing{display:block!important;width:100%!important;max-width:none!important;height:100%!important;margin:0!important;overflow:hidden!important;background:#102d2b!important}
+#panel-notice .home-mist-scene{width:100%!important;height:100%!important;min-height:0!important;max-height:none!important;margin:0!important;border:0!important;box-shadow:none!important}
+#panel-notice .home-intro,#panel-notice .home-dark-band,#panel-notice .home-bottom-cta{display:none!important}
+#panel-account{overflow:hidden!important}
+#panel-account .chapter-account{width:100%!important;height:100%!important;min-height:0!important;max-width:none!important;margin:0!important;box-sizing:border-box!important}
+#panel-usage{background:#eee4ce!important;color:#293e34!important}
+#panel-usage .notice-doc{display:block!important;max-width:1050px!important;margin:0 auto!important;color:#293e34!important}
+#panel-usage .notice-doc-heading,#panel-usage .notice-chapter-title{color:#315344!important}
+@media(max-width:850px){
+ .container>.hero-frame{height:48px!important;padding:0 12px!important}
+ .container>.hero-frame .hero-top-bar>span:nth-child(2){display:none!important}
+ .container>.tabs-nav{top:48px!important;height:64px!important;min-height:64px!important;padding:0 8px!important}
+ .container>.tabs-nav .nav-brand{display:none!important}
+ .container>.tabs-nav .nav-links{justify-content:flex-start!important}
+ .container>.tabs-nav .tab-btn{padding:10px 12px!important;font-size:11px!important}
+ .container>.panel{top:112px!important;height:calc(100dvh - 112px)!important;padding:18px 12px 28px!important}
+ #panel-notice{padding:0!important}
+ #panel-notice .scene-copy{width:100%!important;padding:28px 22px!important}
+ #panel-notice .scene-copy h2{font-size:clamp(42px,12vw,76px)!important}
+ #panel-notice .scene-seal{right:20px!important;top:12%!important;width:46px!important;height:58px!important}
+ #panel-account{padding:14px!important}
+ #panel-account .chapter-account{padding:30px 22px!important}
+ #panel-account .chapter-account h2{font-size:clamp(46px,12vw,76px)!important}
+}
+@media(prefers-reduced-motion:reduce){.container>.panel.active,.container>.panel.leaving{animation:none!important}}
+</style>
+
 </head>
 <body>
   <div class="top-fretwork"></div>
