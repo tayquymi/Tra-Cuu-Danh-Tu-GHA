@@ -2014,7 +2014,30 @@
       #panel-admin .admin-request-card { padding:15px; }
     }
 
-    </style>
+     
+/* Horizontal chapter navigation: each screen is a full-width scene. */
+.chapter-account{position:relative;min-height:calc(100dvh - 190px);max-width:1500px;margin:0 auto;display:flex;flex-direction:column;justify-content:center;padding:clamp(34px,8vw,110px);overflow:hidden;border:1px solid #b9985b;background:radial-gradient(circle at 78% 24%,#a78a5544 0 9%,transparent 10%),linear-gradient(115deg,#102e29 0%,#214b40 56%,#102a26 100%);color:#f2e6c9;box-shadow:0 25px 70px #071b18a8}
+.chapter-account:before{content:"";position:absolute;inset:14px;border:1px solid #d6b77555;pointer-events:none}
+.chapter-account:after{content:"百名清鑑";position:absolute;right:5%;bottom:8%;font:clamp(70px,13vw,190px) 'Noto Serif SC',serif;color:#fff;opacity:.035;writing-mode:vertical-rl}
+.chapter-overline{font-size:11px;letter-spacing:.38em;color:#d8bd7d}
+.chapter-account h2{margin:24px 0 14px;font:clamp(56px,8vw,108px)/.9 'Cormorant Garamond',serif;color:#f2e6c9}
+.chapter-account h2 em{font-style:normal;color:#d8b66e}
+.chapter-lead{max-width:590px;line-height:2;color:#d8d0bb;font-size:15px}
+.chapter-seal{position:absolute;right:13%;top:22%;width:72px;height:88px;display:grid;place-content:center;text-align:center;border:2px solid #d2a75d;background:#7e2b26;color:#f5dca1;font:30px/1.1 'Noto Serif SC',serif;transform:rotate(5deg)}
+.chapter-seal small{font-size:14px}
+.chapter-account-actions{display:flex;gap:14px;flex-wrap:wrap;margin-top:28px}
+.chapter-account-note{margin-top:28px;color:#d8bd8a;font-size:12px;letter-spacing:.08em}
+.panel.leaving.reverse{animation:chapterDepartReverse .42s cubic-bezier(.4,0,.8,.3) both}
+.panel.active.reverse{animation:chapterArriveReverse .65s cubic-bezier(.2,.75,.2,1) both}
+@keyframes chapterArriveReverse{from{opacity:0;transform:translate3d(-7vw,0,0) scale(.985);filter:blur(5px)}to{opacity:1;transform:translate3d(0,0,0) scale(1);filter:blur(0)}}
+@keyframes chapterDepartReverse{from{opacity:1;transform:translate3d(0,0,0) scale(1)}to{opacity:0;transform:translate3d(5vw,0,0) scale(.985)}}
+#panel-notice .notice-doc{display:none}
+#panel-usage .notice-doc{display:block;margin:0 auto;max-width:1050px}
+#panel-usage{background:#eee4ce!important;color:#293e34!important}
+#panel-usage .notice-doc{color:#293e34}
+#panel-usage .notice-doc-heading,#panel-usage .notice-chapter-title{color:#315344}
+@media(max-width:850px){.chapter-account{min-height:calc(100dvh - 150px);padding:35px 25px}.chapter-seal{right:25px;top:14%;width:48px;height:60px;font-size:20px}.chapter-account h2{font-size:clamp(48px,13vw,82px)}.chapter-lead{max-width:95%}}
+</style>
 
 <style id="dunhuang-fullscreen-redesign">
 /* Full-screen chapter layout: the document itself never scrolls vertically. */
@@ -2152,9 +2175,11 @@ body{margin:0!important;background:#102d2b!important}
     <nav class="tabs-nav" aria-label="Điều hướng Bách Danh Thanh Giám">
       <div class="nav-brand"><span class="nav-brand-seal">百</span><span><b>BÁCH DANH THANH GIÁM</b><small>山河入卷 · 百名 lưu truyền</small></span></div>
       <div class="nav-links">
-        <button type="button" class="tab-btn active" data-tab="notice">Trang chủ</button>
-        <button type="button" class="tab-btn" data-tab="search">Tra cứu</button>
-                <button type="button" class="tab-btn" data-tab="register">Đăng ký lưu danh</button>
+        <button type="button" class="tab-btn active" data-tab="notice">01 · Bách Danh</button>
+        <button type="button" class="tab-btn" data-tab="account">02 · Tài khoản</button>
+        <button type="button" class="tab-btn" data-tab="usage">03 · Lưu ý</button>
+        <button type="button" class="tab-btn" data-tab="search">04 · Tra cứu</button>
+        <button type="button" class="tab-btn" data-tab="register">05 · Đăng ký danh tự</button>
         <button type="button" class="tab-btn" data-tab="history" id="memberHistoryTabBtn" style="display:none;">Danh tự của tôi</button>
         <button type="button" class="tab-btn" data-tab="notifications" id="memberNotificationsTabBtn" style="display:none;">Thông tin mới</button>
         <button type="button" class="tab-btn" data-tab="admin" id="adminTabBtn" style="display:none;">Quản trị</button>
@@ -2211,6 +2236,23 @@ body{margin:0!important;background:#102d2b!important}
         <div class="home-bottom-cta"><span>百名清鑑</span><h3>Hãy để danh tự được lưu truyền.</h3><button type="button" data-tab="register">Bắt đầu đăng ký lưu danh</button></div>
       </div>
 
+    </section>
+
+    <section class="panel" id="panel-account">
+      <div class="chapter-account">
+        <div class="chapter-overline">GHA · 入籍登錄</div>
+        <div class="chapter-seal">帳<br/><small>戶</small></div>
+        <h2>Thỉnh nhập<br/><em>Danh Các</em></h2>
+        <p class="chapter-lead">Đăng nhập để quản lý danh tự đã lưu, theo dõi hồ sơ và nhận thông báo từ Bách Danh Thanh Giám. Người mới có thể tạo tài khoản ngay tại đây.</p>
+        <div class="chapter-account-actions">
+          <button type="button" class="scene-primary" id="openAccountLoginBtn">Đăng nhập tài khoản</button>
+          <button type="button" class="scene-secondary" id="openAccountSignupBtn">Tạo tài khoản mới</button>
+        </div>
+        <p class="chapter-account-note" id="accountPanelStatus">Chưa đăng nhập · Tài khoản giúp quản lý hồ sơ danh tự của bạn.</p>
+      </div>
+    </section>
+
+    <section class="panel" id="panel-usage">
       <div class="notice-doc">
         <div class="notice-doc-banner">
           <h2 class="notice-doc-heading">LƯU Ý SỬ DỤNG WEBSITE BÁCH DANH THANH GIÁM</h2>
@@ -2296,6 +2338,7 @@ body{margin:0!important;background:#102d2b!important}
           <button type="button" class="primary-btn" id="goRegisterFromNoticeBtn" style="width: auto; padding: 8px 18px;">📜 Chuyển tới Đăng ký danh tự</button>
         </div>
       </div>
+
     </section>
 
     <section class="panel" id="panel-search">
@@ -2839,20 +2882,26 @@ body{margin:0!important;background:#102d2b!important}
         if (!nextPanel) return;
         const currentPanel = document.querySelector(".panel.active");
         if (currentPanel === nextPanel) return;
+        const panels = Array.from(document.querySelectorAll(".panel"));
+        const forward = !currentPanel || panels.indexOf(nextPanel) >= panels.indexOf(currentPanel);
+        const directionClass = forward ? "" : "reverse";
 
         document.querySelectorAll(".tab-btn").forEach(function (btn) {
           btn.classList.toggle("active", btn.getAttribute("data-tab") === tabName);
         });
 
         if (currentPanel) {
-          currentPanel.classList.remove("active");
+          currentPanel.classList.remove("active", "reverse");
           currentPanel.classList.add("leaving");
+          if (!forward) currentPanel.classList.add("reverse");
           currentPanel.setAttribute("aria-hidden", "true");
-          window.setTimeout(function () { currentPanel.classList.remove("leaving"); }, 460);
+          window.setTimeout(function () { currentPanel.classList.remove("leaving", "reverse"); }, 480);
         }
-        nextPanel.classList.remove("leaving");
+        nextPanel.classList.remove("leaving", "reverse");
         nextPanel.setAttribute("aria-hidden", "false");
+        void nextPanel.offsetWidth;
         nextPanel.classList.add("active");
+        if (directionClass) nextPanel.classList.add(directionClass);
 
         const nav = document.querySelector(".tabs-nav");
         if (nav) {
@@ -2861,7 +2910,17 @@ body{margin:0!important;background:#102d2b!important}
             activeButton.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "center" });
           }
         }
+        if (tabName === "account") document.getElementById("accountPanelStatus").textContent = document.getElementById("authStatusText")?.textContent || "Chưa đăng nhập";
       }
+
+      document.getElementById("openAccountLoginBtn")?.addEventListener("click", function () {
+        document.getElementById("authSignInBtn")?.click();
+        document.getElementById("authModal")?.classList.add("open");
+      });
+      document.getElementById("openAccountSignupBtn")?.addEventListener("click", function () {
+        document.getElementById("authSignUpBtn")?.click();
+        document.getElementById("authModal")?.classList.add("open");
+      });
 
       document.addEventListener("click", function (event) {
         var btn = event.target.closest(".tab-btn, [data-tab]");
