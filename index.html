@@ -1780,317 +1780,7 @@
       .scene-actions { flex-direction:column; align-items:flex-start; }
     }
 
-  
-    /* DUNHUANG VISUAL REFRESH — presentation only */
-    :root {
-      --paper-bg:#eee6d4;
-      --paper-card:#f8f1e2;
-      --paper-warm:#e5d6b8;
-      --paper-border:#b99a61;
-      --ink-main:#20352f;
-      --ink-muted:#64736a;
-      --crimson:#a64a38;
-      --crimson-dark:#71352e;
-      --gold:#c8a45b;
-      --gold-soft:#ead9a9;
-      --jade:#245b4d;
-      --jade-bg:#e4eee5;
-    }
-    body {
-      background:
-        radial-gradient(ellipse at 12% 8%,rgba(205,177,117,.22),transparent 30%),
-        radial-gradient(ellipse at 88% 28%,rgba(41,91,76,.10),transparent 32%),
-        linear-gradient(135deg,#e8dfca,#f4eddf 48%,#e7deca);
-      color:var(--ink-main);
-    }
-    .top-fretwork {
-      background:linear-gradient(90deg,#183d36,#28584b 50%,#183d36);
-      border-bottom:1px solid rgba(211,176,102,.75);
-    }
-    .hero-frame {
-      background:linear-gradient(145deg,rgba(250,245,231,.97),rgba(231,218,188,.96));
-      border-color:#b9985c;
-      box-shadow:0 18px 48px rgba(29,54,45,.13),inset 0 0 0 5px rgba(255,255,255,.24);
-    }
-    .hero-frame:before,.hero-frame:after {border-color:rgba(174,139,71,.48)}
-    .hero-title {color:#234b40;text-shadow:0 2px 0 rgba(255,255,255,.5)}
-    .hero-hanzi {color:#a34a38}
-    .tabs-nav {
-      position:relative;
-      background:linear-gradient(110deg,#173d35,#24584b 52%,#173d35);
-      border:1px solid #b89555;
-      box-shadow:0 12px 30px rgba(25,52,43,.18),inset 0 1px rgba(255,255,255,.12);
-      padding:10px 12px;
-    }
-    .nav-brand b {color:#f1e4c4}
-    .nav-brand small {color:#c9b98f}
-    .nav-brand-seal {background:#a74737;border-color:#d5b36c;color:#fff2d4}
-    .nav-links {gap:7px}
-    .tab-btn {
-      position:relative;isolation:isolate;overflow:hidden;
-      border:1px solid transparent;border-radius:3px;
-      color:#eee4ce;background:transparent;
-      transition:color .35s ease,background .35s ease,border-color .35s ease,transform .35s ease,box-shadow .35s ease;
-    }
-    .tab-btn:before {
-      content:"";position:absolute;z-index:-1;inset:0;
-      background:linear-gradient(110deg,transparent 12%,rgba(255,255,255,.24) 48%,transparent 82%);
-      transform:translateX(-130%);transition:transform .65s ease;
-    }
-    .tab-btn:hover:before {transform:translateX(130%)}
-    .tab-btn:hover {color:#fff4d7;border-color:rgba(224,190,119,.45);transform:translateY(-1px)}
-    .tab-btn.active {
-      color:#24483d;background:linear-gradient(135deg,#f2e4bd,#d7b66e);
-      border-color:#f1d99b;box-shadow:0 3px 12px rgba(0,0,0,.18),inset 0 1px rgba(255,255,255,.7);
-      font-weight:700;
-    }
-    .tab-btn.active:after {
-      content:"";position:absolute;left:18%;right:18%;bottom:3px;height:1px;
-      background:rgba(91,61,28,.55);
-    }
-    .panel {
-      border:1px solid rgba(176,145,83,.55);
-      background:linear-gradient(145deg,rgba(250,246,235,.97),rgba(239,231,211,.97));
-      box-shadow:0 16px 42px rgba(32,54,44,.09);
-    }
-    .panel.active {
-      animation:dunhuangPageIn .68s cubic-bezier(.2,.72,.2,1) both;
-      will-change:opacity,transform,filter,clip-path;
-    }
-    @keyframes dunhuangPageIn {
-      0% {opacity:0;transform:translate3d(0,18px,0) scale(.988);filter:blur(5px);clip-path:inset(3% 0 0 0)}
-      58% {opacity:1;filter:blur(0);clip-path:inset(0)}
-      100% {transform:translate3d(0,0,0) scale(1);filter:blur(0);clip-path:inset(0)}
-    }
-    .home-mist-scene {
-      background:
-        radial-gradient(ellipse at 76% 17%,rgba(226,194,126,.25),transparent 19%),
-        linear-gradient(125deg,#163c37 0%,#24564a 52%,#173a36 100%);
-      border:1px solid rgba(195,158,88,.65);
-      box-shadow:0 18px 45px rgba(22,54,44,.2);
-    }
-    .scene-copy h2 {color:#f3e6c8;text-shadow:0 3px 18px rgba(0,0,0,.22)}
-    .scene-copy h2 em {color:#e2bd76}
-    .scene-kicker,.scene-chinese {color:#e0c58d}
-    .scene-intro {color:#eee6d4}
-    .scene-seal {background:#a74737;border-color:#d9b96f;box-shadow:0 5px 18px rgba(0,0,0,.2)}
-    .scene-primary {background:linear-gradient(135deg,#d7b66e,#f0dfad);color:#24483d;border-color:#f0d99f}
-    .scene-secondary {background:rgba(15,43,37,.28);border-color:#d4b36e;color:#f2e6ca}
-    .home-intro {background:linear-gradient(180deg,#f7f0e1,#eee3cb)}
-    .intro-columns article {border-color:#c6aa70;background:rgba(255,252,242,.78)}
-    .intro-number,.intro-icon {color:#a34a38}
-    .home-dark-band {background:linear-gradient(115deg,#173b35,#244e44 56%,#16372f)}
-    .home-bottom-cta {background:linear-gradient(135deg,#e8d9b5,#d8c18f)}
-    .site-footer {background:linear-gradient(110deg,#142f2b,#21483d,#142f2b);border-top:1px solid #b89555}
-    .site-footer .footer-brand {color:#ead6a1}
-    .section-title,.panel .section-title {color:#24483d}
-    .panel .section-head:after {background:linear-gradient(90deg,#a64a38,#c9a45d,#245b4d)}
-    .panel .primary-btn {background:linear-gradient(135deg,#8d3e34,#a9503c);border-color:#c89e5a}
-    .panel .catalog-item {border-color:#d2bd91;border-left-color:#b78e4d;background:rgba(255,253,246,.92)}
-    .panel .input-control:focus,.panel .textarea-control:focus,.panel .select-control:focus {border-color:#b18c4c;outline:2px solid rgba(177,140,76,.16)}
-    @media (prefers-reduced-motion:reduce) {
-      .panel.active {animation:none;will-change:auto}
-      .tab-btn,.tab-btn:before {transition:none}
-    }
-    @media(max-width:760px) {
-      .tabs-nav {box-shadow:0 8px 22px rgba(25,52,43,.16)}
-      .nav-links {grid-template-columns:repeat(3,minmax(0,1fr))}
-      .tab-btn.active {transform:none}
-    }
-
-  
-    /* DUNHUANG DETAILS — silk ribbons, mural glow and refined typography */
-    .home-mist-scene {
-      isolation:isolate;
-      overflow:hidden;
-      background:
-        radial-gradient(ellipse at 78% 15%,rgba(233,198,123,.25),transparent 20%),
-        radial-gradient(ellipse at 12% 92%,rgba(184,138,45,.13),transparent 30%),
-        linear-gradient(125deg,#153a35 0%,#285b4d 48%,#173b35 100%);
-    }
-    .home-mist-scene:before,.home-mist-scene:after {
-      content:"";position:absolute;pointer-events:none;z-index:1;
-      width:58%;height:42%;border:1px solid rgba(226,190,119,.3);
-      border-radius:58% 42% 63% 37%/55% 48% 52% 45%;
-      transform:rotate(-17deg);filter:drop-shadow(0 0 12px rgba(222,186,112,.12));
-    }
-    .home-mist-scene:before {top:-19%;right:-13%;box-shadow:0 0 0 12px rgba(226,190,119,.045),0 0 0 26px rgba(226,190,119,.035)}
-    .home-mist-scene:after {bottom:-29%;left:-17%;width:66%;height:50%;transform:rotate(18deg);box-shadow:0 0 0 14px rgba(226,190,119,.04),0 0 0 30px rgba(226,190,119,.025)}
-    .scene-art {opacity:.8;filter:saturate(.78) sepia(.13)}
-    .scene-moon {
-      background:radial-gradient(circle at 38% 35%,#f5e6bd 0,#d8b66e 52%,rgba(216,182,110,.08) 72%,transparent 74%);
-      box-shadow:0 0 50px rgba(222,190,122,.19);
-    }
-    .scene-copy {z-index:3}
-    .scene-copy h2 {letter-spacing:.075em}
-    .scene-seal {transform:rotate(-5deg);border-radius:3px;outline:1px solid rgba(239,215,163,.5);outline-offset:4px}
-    .scene-bottom-note,.scene-side-note {z-index:3;color:#e3cb98}
-    .home-intro,.intro-columns article,.home-bottom-cta {position:relative}
-    .intro-columns article:before {
-      content:"";position:absolute;top:0;left:18px;right:18px;height:2px;
-      background:linear-gradient(90deg,transparent,#c6a15b,transparent);opacity:.8
-    }
-    .home-dark-band {position:relative;overflow:hidden}
-    .home-dark-band:after {
-      content:"";position:absolute;right:-65px;top:-95px;width:260px;height:260px;
-      border:1px solid rgba(221,190,124,.2);border-radius:50%;
-      box-shadow:0 0 0 15px rgba(221,190,124,.035),0 0 0 32px rgba(221,190,124,.025);
-      pointer-events:none
-    }
-    .home-bottom-cta {border:1px solid rgba(170,135,72,.6);box-shadow:inset 0 0 0 5px rgba(255,255,255,.15)}
-    .stats-grid .stat-card {border-color:rgba(179,147,86,.55)}
-    .sync-bar {border-color:rgba(179,147,86,.5)}
-    @media(max-width:760px) {
-      .scene-copy h2 {letter-spacing:.035em}
-      .home-mist-scene:before {width:80%;right:-28%}
-    }
-
-  
-    /* REFINED PANELS — search, registration, member and administration */
-    .panel .field-group { margin: 20px 0 23px; }
-    .panel .field-label {
-      display:block; margin:0 0 9px; color:#40564d;
-      font:600 14px/1.65 'Noto Serif SC',serif; letter-spacing:.025em;
-    }
-    .panel .field-hint { color:#827965; font-size:12px; line-height:1.8; margin-top:7px; }
-    .panel .input-control,.panel .textarea-control,.panel .select-control {
-      width:100%; min-height:48px; padding:12px 15px;
-      color:#303b36; background:rgba(255,254,249,.96);
-      border:1px solid #d6c7a7; border-radius:5px;
-      font:14px/1.65 'Plus Jakarta Sans',sans-serif;
-      box-shadow:inset 0 1px 2px rgba(57,47,29,.035);
-      transition:border-color .2s,box-shadow .2s,background .2s;
-    }
-    .panel .textarea-control { min-height:126px; resize:vertical; }
-    .panel .input-control:hover,.panel .textarea-control:hover,.panel .select-control:hover {
-      border-color:#b99b65; background:#fffefa;
-    }
-    .panel .input-control:focus,.panel .textarea-control:focus,.panel .select-control:focus {
-      border-color:#9b7942; outline:0; background:#fffefa;
-      box-shadow:0 0 0 3px rgba(185,151,87,.17),0 4px 14px rgba(60,49,30,.045);
-    }
-    .panel .primary-btn {
-      min-height:46px; padding:12px 23px; border:1px solid #c39b5c;
-      border-radius:5px; box-shadow:0 5px 14px rgba(105,48,38,.13);
-      letter-spacing:.035em; transition:transform .18s,box-shadow .18s,filter .18s;
-    }
-    .panel .primary-btn:hover { transform:translateY(-1px);filter:brightness(1.045);box-shadow:0 8px 18px rgba(105,48,38,.17); }
-    .panel .primary-btn:active { transform:translateY(0); }
-    #panel-search #searchInput { min-height:56px; font-size:15px; }
-    #panel-search #searchBtn { min-width:210px; }
-    #panel-search .rules-box {
-      margin-top:34px; padding:22px 24px; border:1px solid #d8c69e;
-      border-radius:7px; background:linear-gradient(135deg,rgba(244,237,219,.9),rgba(250,247,237,.95));
-    }
-    #panel-search .rules-title { color:#315344; font:600 18px 'Noto Serif SC',serif; }
-    #panel-search .rule-item { padding:10px 0; border-bottom:1px dashed rgba(157,129,77,.25); line-height:1.8; }
-    #panel-search .rule-item:last-child { border-bottom:0; }
-    #panel-register form { max-width:900px; }
-    #panel-register .group-box,#panel-register .proof-box {
-      padding:17px 19px; border:1px solid #d9c9a8; border-radius:6px;
-      background:rgba(245,239,224,.72);
-    }
-    #panel-register .proof-box { margin-top:15px; }
-    #panel-register .req { color:#a04437; }
-    #panel-register #submitRegBtn { min-width:240px; margin-top:8px; }
-    #searchResults:empty,#registerFeedback:empty { display:none; }
-    .panel .catalog-item,.panel .member-pair-card,.panel .level-group,
-    #panel-admin .admin-request-card {
-      border-radius:7px; box-shadow:0 5px 16px rgba(55,49,34,.045);
-    }
-    #panel-admin .admin-request-card { padding:19px 21px; }
-    #panel-admin .admin-request-detail { border-radius:5px; }
-    #panel-admin .admin-status { padding:5px 11px; border:1px solid rgba(180,145,78,.25); }
-    #panel-history .section-head,#panel-notifications .section-head { margin-bottom:24px; }
-    .panel button:focus-visible,.tab-btn:focus-visible {
-      outline:3px solid rgba(180,143,75,.55); outline-offset:3px;
-    }
-    @media(max-width:760px) {
-      .panel .field-group { margin:17px 0 20px; }
-      .panel .input-control,.panel .textarea-control,.panel .select-control { min-height:46px; }
-      #panel-search .rules-box { padding:17px 15px; }
-      #panel-search #searchBtn,#panel-register #submitRegBtn { width:100%;min-width:0; }
-      #panel-register .group-box,#panel-register .proof-box { padding:14px; }
-      #panel-admin .admin-request-card { padding:15px; }
-    }
-
-     
-/* Horizontal chapter navigation: each screen is a full-width scene. */
-
-/* Correct the first chapter: one full-screen cover, no stacked homepage sections. */
-#panel-notice{overflow:hidden!important;padding:0!important;top:120px!important;height:calc(100dvh - 120px)!important}
-#panel-notice .home-landing{height:100%;width:100%;max-width:none;margin:0}
-#panel-notice .home-intro,#panel-notice .home-dark-band,#panel-notice .home-bottom-cta{display:none!important}
-#panel-notice .home-mist-scene{width:100%;height:100%;min-height:0!important;max-width:none;margin:0;border:0;box-shadow:none}
-#panel-notice .scene-copy{padding-left:clamp(40px,10vw,160px)}
-#panel-notice .scene-copy h2{font-size:clamp(64px,10vw,138px)}
-#panel-account{overflow:hidden!important;padding-top:34px!important}
-#panel-account .chapter-account{height:100%;min-height:0;box-sizing:border-box}
-#panel-usage{overflow-y:auto!important}
-@media(max-width:850px){
- #panel-notice{top:112px!important;height:calc(100dvh - 112px)!important}
- #panel-notice .scene-copy{padding:30px 26px}
- #panel-notice .scene-copy h2{font-size:clamp(50px,13vw,86px)}
-}
-
-.chapter-account{position:relative;min-height:calc(100dvh - 190px);max-width:1500px;margin:0 auto;display:flex;flex-direction:column;justify-content:center;padding:clamp(34px,8vw,110px);overflow:hidden;border:1px solid #b9985b;background:radial-gradient(circle at 78% 24%,#a78a5544 0 9%,transparent 10%),linear-gradient(115deg,#102e29 0%,#214b40 56%,#102a26 100%);color:#f2e6c9;box-shadow:0 25px 70px #071b18a8}
-.chapter-account:before{content:"";position:absolute;inset:14px;border:1px solid #d6b77555;pointer-events:none}
-.chapter-account:after{content:"百名清鑑";position:absolute;right:5%;bottom:8%;font:clamp(70px,13vw,190px) 'Noto Serif SC',serif;color:#fff;opacity:.035;writing-mode:vertical-rl}
-.chapter-overline{font-size:11px;letter-spacing:.38em;color:#d8bd7d}
-.chapter-account h2{margin:24px 0 14px;font:clamp(56px,8vw,108px)/.9 'Cormorant Garamond',serif;color:#f2e6c9}
-.chapter-account h2 em{font-style:normal;color:#d8b66e}
-.chapter-lead{max-width:590px;line-height:2;color:#d8d0bb;font-size:15px}
-.chapter-seal{position:absolute;right:13%;top:22%;width:72px;height:88px;display:grid;place-content:center;text-align:center;border:2px solid #d2a75d;background:#7e2b26;color:#f5dca1;font:30px/1.1 'Noto Serif SC',serif;transform:rotate(5deg)}
-.chapter-seal small{font-size:14px}
-.chapter-account-actions{display:flex;gap:14px;flex-wrap:wrap;margin-top:28px}
-.chapter-account-note{margin-top:28px;color:#d8bd8a;font-size:12px;letter-spacing:.08em}
-.panel.leaving.reverse{animation:chapterDepartReverse .42s cubic-bezier(.4,0,.8,.3) both}
-.panel.active.reverse{animation:chapterArriveReverse .65s cubic-bezier(.2,.75,.2,1) both}
-@keyframes chapterArriveReverse{from{opacity:0;transform:translate3d(-7vw,0,0) scale(.985);filter:blur(5px)}to{opacity:1;transform:translate3d(0,0,0) scale(1);filter:blur(0)}}
-@keyframes chapterDepartReverse{from{opacity:1;transform:translate3d(0,0,0) scale(1)}to{opacity:0;transform:translate3d(5vw,0,0) scale(.985)}}
-#panel-notice .notice-doc{display:none}
-#panel-usage .notice-doc{display:block;margin:0 auto;max-width:1050px}
-#panel-usage{background:#eee4ce!important;color:#293e34!important}
-#panel-usage .notice-doc{color:#293e34}
-#panel-usage .notice-doc-heading,#panel-usage .notice-chapter-title{color:#315344}
-@media(max-width:850px){.chapter-account{min-height:calc(100dvh - 150px);padding:35px 25px}.chapter-seal{right:25px;top:14%;width:48px;height:60px;font-size:20px}.chapter-account h2{font-size:clamp(48px,13vw,82px)}.chapter-lead{max-width:95%}}
-</style>
-
-
-<style id="gha-clean-horizontal-shell">
-html,body{width:100%!important;height:100%!important;margin:0!important;padding:0!important;overflow:hidden!important}
-body{background:#102d2b!important}
-body>.top-fretwork{display:none!important}
-.container{position:fixed!important;inset:0!important;display:block!important;width:100vw!important;height:100vh!important;height:100dvh!important;max-width:none!important;min-height:0!important;margin:0!important;padding:0!important;overflow:hidden!important;transform:none!important;filter:none!important;perspective:none!important;contain:layout!important}
-.container>.palace-roof-wrap,.container>.stats-grid,.container>.sync-bar{display:none!important}
-.container>.hero-frame{position:absolute!important;top:0!important;left:0!important;right:0!important;bottom:auto!important;display:flex!important;width:100%!important;height:58px!important;min-height:58px!important;max-height:58px!important;margin:0!important;padding:0 26px!important;box-sizing:border-box!important;z-index:50!important;background:#102d2b!important;border:0!important;border-bottom:1px solid rgba(184,138,45,.6)!important;box-shadow:none!important;transform:none!important}
-.container>.hero-frame .hero-top-bar{display:flex!important;align-items:center!important;justify-content:space-between!important;width:100%!important;max-width:none!important;margin:0!important}
-.container>.hero-frame .ornament-divider,.container>.hero-frame .hero-title,.container>.hero-frame .hero-hanzi,.container>.hero-frame .hero-sub,.container>.hero-frame .crimson-rule,.container>.hero-frame .hero-desc{display:none!important}
-.container>.tabs-nav{position:absolute!important;top:58px!important;left:0!important;right:0!important;bottom:auto!important;display:flex!important;width:100%!important;height:62px!important;min-height:62px!important;max-height:62px!important;margin:0!important;padding:0 24px!important;box-sizing:border-box!important;z-index:49!important;background:#173a35!important;border:0!important;border-bottom:1px solid #b88a2d!important;box-shadow:none!important;transform:none!important}
-.container>.tabs-nav .nav-links{display:flex!important;align-items:center!important;justify-content:flex-end!important;flex:1 1 auto!important;min-width:0!important;height:100%!important;overflow-x:auto!important;overflow-y:hidden!important;white-space:nowrap!important}
-.container>.tabs-nav .tab-btn{display:inline-flex!important;flex:0 0 auto!important;align-items:center!important;justify-content:center!important;visibility:visible!important;opacity:1!important}
-.container>.panel{position:absolute!important;top:120px!important;left:0!important;right:0!important;bottom:0!important;display:none!important;width:100%!important;height:calc(100% - 120px)!important;min-height:0!important;max-height:none!important;margin:0!important;padding:26px clamp(16px,4vw,64px) 36px!important;box-sizing:border-box!important;overflow-x:hidden!important;overflow-y:auto!important;overscroll-behavior:contain!important;z-index:1!important;transform:none!important;filter:none!important;background:#eee4ce!important}
-.container>.panel.active{display:block!important;z-index:2!important;animation:ghaCleanEnter .45s ease both!important}
-.container>.panel.leaving{display:block!important;z-index:1!important;pointer-events:none!important;animation:ghaCleanExit .32s ease both!important}
-@keyframes ghaCleanEnter{from{opacity:0;transform:translateX(6vw)}to{opacity:1;transform:translateX(0)}}
-@keyframes ghaCleanExit{from{opacity:1;transform:translateX(0)}to{opacity:0;transform:translateX(-4vw)}}
-#panel-notice{padding:0!important;overflow:hidden!important;background:#102d2b!important}
-#panel-notice>.home-landing{display:block!important;width:100%!important;height:100%!important;max-width:none!important;margin:0!important;overflow:hidden!important;background:#102d2b!important}
-#panel-notice .home-mist-scene{position:relative!important;width:100%!important;height:100%!important;min-height:0!important;max-height:none!important;margin:0!important;border:0!important;box-shadow:none!important}
-#panel-notice .home-intro,#panel-notice .home-dark-band,#panel-notice .home-bottom-cta{display:none!important}
-@media(max-width:850px){
- .container>.hero-frame{height:50px!important;min-height:50px!important;max-height:50px!important;padding:0 10px!important}
- .container>.hero-frame .hero-top-bar>span:nth-child(2){display:none!important}
- .container>.tabs-nav{top:50px!important;height:60px!important;min-height:60px!important;max-height:60px!important;padding:0 6px!important}
- .container>.tabs-nav .nav-brand{display:none!important}
- .container>.tabs-nav .nav-links{justify-content:flex-start!important}
- .container>.tabs-nav .tab-btn{padding:0 11px!important;font-size:11px!important}
- .container>.panel{top:110px!important;height:calc(100% - 110px)!important;padding:16px 12px 24px!important}
- #panel-notice{padding:0!important}
-}
-@media(prefers-reduced-motion:reduce){.container>.panel.active,.container>.panel.leaving{animation:none!important}}
-</style>
-
+  </style>
 </head>
 <body>
   <div class="top-fretwork"></div>
@@ -2152,11 +1842,9 @@ body>.top-fretwork{display:none!important}
     <nav class="tabs-nav" aria-label="Điều hướng Bách Danh Thanh Giám">
       <div class="nav-brand"><span class="nav-brand-seal">百</span><span><b>BÁCH DANH THANH GIÁM</b><small>山河入卷 · 百名 lưu truyền</small></span></div>
       <div class="nav-links">
-        <button type="button" class="tab-btn active" data-tab="notice">01 · Bách Danh</button>
-        <button type="button" class="tab-btn" data-tab="account">02 · Tài khoản</button>
-        <button type="button" class="tab-btn" data-tab="usage">03 · Lưu ý</button>
-        <button type="button" class="tab-btn" data-tab="search">04 · Tra cứu</button>
-        <button type="button" class="tab-btn" data-tab="register">05 · Đăng ký danh tự</button>
+        <button type="button" class="tab-btn active" data-tab="notice">Trang chủ</button>
+        <button type="button" class="tab-btn" data-tab="search">Tra cứu</button>
+                <button type="button" class="tab-btn" data-tab="register">Đăng ký lưu danh</button>
         <button type="button" class="tab-btn" data-tab="history" id="memberHistoryTabBtn" style="display:none;">Danh tự của tôi</button>
         <button type="button" class="tab-btn" data-tab="notifications" id="memberNotificationsTabBtn" style="display:none;">Thông tin mới</button>
         <button type="button" class="tab-btn" data-tab="admin" id="adminTabBtn" style="display:none;">Quản trị</button>
@@ -2190,7 +1878,7 @@ body>.top-fretwork{display:none!important}
             <div class="scene-seal">百<br/><small>名</small></div>
             <h2>BÁCH DANH<br/><em>THANH GIÁM</em></h2>
             <p class="scene-chinese">山河入卷 · 名字 lưu truyền</p>
-            <p class="scene-intro">Chữ ví ngọc lành - Rạng ngời bách danh - Tên tựa hoa nở - Gìn giữ thanh danh</p>
+            <p class="scene-intro">Chữ ví ngọc lành - Rạng ngời bách danh - Tên tựa hoa nở - Gin giữ thanh danh</p>
             <div class="scene-actions">
               <button type="button" class="scene-primary" data-tab="search">Bắt đầu tra cứu <span>↗</span></button>
               <button type="button" class="scene-secondary" data-tab="register">Thỉnh danh đăng ký</button>
@@ -2213,23 +1901,6 @@ body>.top-fretwork{display:none!important}
         <div class="home-bottom-cta"><span>百名清鑑</span><h3>Hãy để danh tự được lưu truyền.</h3><button type="button" data-tab="register">Bắt đầu đăng ký lưu danh</button></div>
       </div>
 
-    </section>
-
-    <section class="panel" id="panel-account">
-      <div class="chapter-account">
-        <div class="chapter-overline">GHA · 入籍登錄</div>
-        <div class="chapter-seal">帳<br/><small>戶</small></div>
-        <h2>Thỉnh nhập<br/><em>Danh Các</em></h2>
-        <p class="chapter-lead">Đăng nhập để quản lý danh tự đã lưu, theo dõi hồ sơ và nhận thông báo từ Bách Danh Thanh Giám. Người mới có thể tạo tài khoản ngay tại đây.</p>
-        <div class="chapter-account-actions">
-          <button type="button" class="scene-primary" id="openAccountLoginBtn">Đăng nhập tài khoản</button>
-          <button type="button" class="scene-secondary" id="openAccountSignupBtn">Tạo tài khoản mới</button>
-        </div>
-        <p class="chapter-account-note" id="accountPanelStatus">Chưa đăng nhập · Tài khoản giúp quản lý hồ sơ danh tự của bạn.</p>
-      </div>
-    </section>
-
-    <section class="panel" id="panel-usage">
       <div class="notice-doc">
         <div class="notice-doc-banner">
           <h2 class="notice-doc-heading">LƯU Ý SỬ DỤNG WEBSITE BÁCH DANH THANH GIÁM</h2>
@@ -2315,7 +1986,6 @@ body>.top-fretwork{display:none!important}
           <button type="button" class="primary-btn" id="goRegisterFromNoticeBtn" style="width: auto; padding: 8px 18px;">📜 Chuyển tới Đăng ký danh tự</button>
         </div>
       </div>
-
     </section>
 
     <section class="panel" id="panel-search">
@@ -2855,48 +2525,13 @@ body>.top-fretwork{display:none!important}
     (function bindTabNavigation() {
       function activateTab(tabName) {
         if (!tabName) return;
-        const nextPanel = document.getElementById("panel-" + tabName);
-        if (!nextPanel) return;
-        const currentPanel = document.querySelector(".panel.active");
-        if (currentPanel === nextPanel) return;
-        const panels = Array.from(document.querySelectorAll(".panel"));
-        const forward = !currentPanel || panels.indexOf(nextPanel) >= panels.indexOf(currentPanel);
-        const directionClass = forward ? "" : "reverse";
-
         document.querySelectorAll(".tab-btn").forEach(function (btn) {
           btn.classList.toggle("active", btn.getAttribute("data-tab") === tabName);
         });
-
-        if (currentPanel) {
-          currentPanel.classList.remove("active", "reverse");
-          currentPanel.classList.add("leaving");
-          if (!forward) currentPanel.classList.add("reverse");
-          currentPanel.setAttribute("aria-hidden", "true");
-          window.setTimeout(function () { currentPanel.classList.remove("leaving", "reverse"); }, 480);
-        }
-        nextPanel.classList.remove("leaving", "reverse");
-        nextPanel.setAttribute("aria-hidden", "false");
-        void nextPanel.offsetWidth;
-        nextPanel.classList.add("active");
-        if (directionClass) nextPanel.classList.add(directionClass);
-
-        const nav = document.querySelector(".tabs-nav");
-        if (nav) {
-          const activeButton = nav.querySelector('.tab-btn[data-tab="' + tabName + '"]');
-          if (activeButton && window.matchMedia("(max-width: 850px)").matches) {
-            activeButton.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "center" });
-          }
-        }
-        if (tabName === "account") document.getElementById("accountPanelStatus").textContent = document.getElementById("authStatusText")?.textContent || "Chưa đăng nhập";
+        document.querySelectorAll(".panel").forEach(function (panel) {
+          panel.classList.toggle("active", panel.id === "panel-" + tabName);
+        });
       }
-
-      document.getElementById("openAccountLoginBtn")?.addEventListener("click", function () {
-        document.getElementById("authOpenBtn")?.click();
-      });
-      document.getElementById("openAccountSignupBtn")?.addEventListener("click", function () {
-        document.getElementById("authOpenBtn")?.click();
-        document.getElementById("authDisplayName")?.focus();
-      });
 
       document.addEventListener("click", function (event) {
         var btn = event.target.closest(".tab-btn, [data-tab]");
@@ -5672,5 +5307,3 @@ body>.top-fretwork{display:none!important}
       // Không tự động ghi đè dữ liệu Supabase bằng Google Sheets trong giai đoạn chuyển đổi.
     });
   </script>
-</body>
-</html>
